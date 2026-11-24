@@ -1,0 +1,33 @@
+{
+ "title": "4편 · 여유분과 비용 실험실 | 인슈어테크 #3",
+ "number": "05",
+ "series": "인슈어테크 #3",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:concept/estimation",
+  "lab:concept/mean",
+  "lab:concept/prompt",
+  "lab:concept/training-development",
+  "lab:concept/cross-validation"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/4_margin_lab.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 4편 · 여유분과 비용 실험실 | 인슈어테크 #3. 인슈어테크 #3, v1.1."
+}

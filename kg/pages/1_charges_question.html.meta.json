@@ -1,0 +1,33 @@
+{
+ "title": "1편 · 모두에게 평균만: 평균의 함정 | 인슈어테크 #3",
+ "number": "01",
+ "series": "인슈어테크 #3",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:concept/mean",
+  "lab:concept/estimation",
+  "lab:concept/prompt",
+  "lab:concept/training-development",
+  "lab:method/s10-01"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/1_charges_question.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 1편 · 모두에게 평균만: 평균의 함정 | 인슈어테크 #3. 인슈어테크 #3, v1.1."
+}

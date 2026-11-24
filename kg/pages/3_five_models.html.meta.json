@@ -1,0 +1,33 @@
+{
+ "title": "3편 · 모델 다섯, 곡선 다섯 | 인슈어테크 #3",
+ "number": "03",
+ "series": "인슈어테크 #3",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:method/knn",
+  "lab:concept/mean",
+  "lab:method/gradient-boosting",
+  "lab:concept/decision-tree",
+  "lab:metric/r2"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/3_five_models.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 3편 · 모델 다섯, 곡선 다섯 | 인슈어테크 #3. 인슈어테크 #3, v1.1."
+}

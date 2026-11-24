@@ -1,0 +1,33 @@
+{
+ "title": "5편 · 최고 모델을 흉내 내는 나무 | 인슈어테크 #3",
+ "number": "06",
+ "series": "인슈어테크 #3",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:metric/accuracy",
+  "lab:concept/prompt",
+  "lab:concept/training-development",
+  "lab:method/s10-01",
+  "lab:concept/cross-validation"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/5_surrogate_tree.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 5편 · 최고 모델을 흉내 내는 나무 | 인슈어테크 #3. 인슈어테크 #3, v1.1."
+}
