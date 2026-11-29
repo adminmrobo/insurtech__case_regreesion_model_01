@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "insurtech_case_regreesio_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it3_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Bản ngôn ngữ này vẫn đang được chuẩn bị ('+l+'). Hiển thị bản tiếng Hàn.'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Không tìm thấy tệp ngôn ngữ: '+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Insurtech #3 | Trang đầu</title>
+<meta name="description" content="Sách tương tác 6 tập xây mô hình hồi quy từ đầu đến cuối với 1.337 người có bảo hiểm y tế.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.crew{align-content:start}
+.crew .faces{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:var(--r)}
+.crew .cf{position:absolute;inset:0;display:none;border-radius:var(--r);flex-direction:column;gap:4px}
+.crew .cf.on{display:grid;align-content:center}
+.crew .moods{display:flex;flex-wrap:wrap;gap:6px}
+.crew .moods button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--sunken);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1.1;color:var(--avc)}
+.crew .moods button small{font-size:.58rem;color:var(--muted)}
+.crew .moods button[aria-pressed="true"]{border-color:var(--avc)}
+.cline{font-weight:500}
+.keyvis{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.stop{border-top:4px solid var(--kc)}
+.stop .pic{aspect-ratio:480/440;border-radius:6px}
+.stop .no{font-family:var(--f-pixel);color:var(--kc)}
+.bigq{font-size:1.15rem;font-weight:600;border-left:4px solid var(--accent);padding:6px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+
+:root{--c-under:var(--c-claim);--c-over:var(--c-no)}
+.say .sbub p b,.say .sbub li b,.say .sbub p strong{display:inline;font-size:inherit;color:inherit}
+.review{text-decoration:none;color:inherit;border-left:4px solid var(--seq)}
+.review:hover{border-color:var(--accent)}
+.scene.placeholder{width:100%;max-width:720px;aspect-ratio:9/5;border-radius:var(--r)}
+.keyvis.placeholder{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.pic.placeholder{width:100%;aspect-ratio:720/660;border-radius:6px}
+.otherpart{font-size:.78rem;text-decoration:none;border:1px dashed var(--seq);color:var(--seq);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.box{border:1px solid var(--seq);background:var(--surface);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.box .tt{font-family:var(--f-pixel);font-size:.78rem;color:var(--seq)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:.84rem;font-weight:500}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}
+.path span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--sunken)}
+.path span.leaf{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.big{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mono{overflow-wrap:anywhere}
+@media (max-width:640px){nav.top .links{order:3;flex-basis:100%}}
+td.r.under{color:var(--c-under);font-weight:600}td.r.over{color:var(--c-over)}
+
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Insurtech #3 | Trang đầu">
+<meta name="dc.title" content="Insurtech #3 | Trang đầu">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Insurtech #3 | Trang đầu">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Insurtech #3</a><div class="links"><a href="#crew">Các nhân vật</a><a href="#data">Dữ liệu chung</a><a href="#map">Bản đồ nghiên cứu: sáu tập</a><a href="#how">Cách xem</a><a href="answers.html">Đáp án cho giáo viên</a></div><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">Phần 2 Thực chiến →</a><select id="lang-sel" aria-label="Chọn ngôn ngữ" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><img class="keyvis" src="assets/hero.webp" alt="Trợ giảng, AbaBot, Tiến sĩ và nhà nghiên cứu ruồi giấm của Phòng nghiên cứu dữ liệu bảo hiểm y tế. Trên màn hình là hình chấm của ba dải." width="1100" height="320">
+<p class="kicker">AI x BUSINESS #1 · INSURTECH 03 · REGRESSION</p><h1>AI (Trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy</h1>
+<p class="lead">Xây <b>mô hình hồi quy</b> từ đầu đến cuối để dự đoán <b>chi phí y tế 1 năm (số tiền yêu cầu bồi thường)</b> từ tuổi, giới tính, BMI, số con, hút thuốc và khu vực của 1.337 người có bảo hiểm y tế. Sáu tập gồm: cái bẫy của trung bình → xử lý dữ liệu giữ lại phần đuôi → đường cong của năm mô hình → phần dự phòng và chi phí → chuyển mô hình tốt nhất thành bảng quy tắc → ứng dụng báo giá tại quầy tư vấn. Có thể bấm nút để làm theo, và chạy cùng mã trên Colab. Câu hỏi “có yêu cầu bồi thường không?” (phân loại) của Insurtech_01 · 02 chuyển thành “bao nhiêu?” (hồi quy).</p>
+<p class="bigq">Chỉ nhìn thông tin người có bảo hiểm có thể đoán trước chi phí y tế 1 năm (số tiền yêu cầu bồi thường) không?</p>
+<div class="chat"><div class="say bomi"><div class="av" data-face="smile" aria-hidden="true"><img src="assets/av_bomi_smile.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Trợ giảng</b><p>Chào, em là trợ giảng của phòng Tiến sĩ. Lần này không phải “ai sẽ yêu cầu bồi thường?” mà là “sẽ yêu cầu bao nhiêu?”. Cũng đoán được số tiền à?</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Tiến sĩ<span class="npc" title="NPC">NPC</span></b><p>(Giơ lòng bàn tay) …Có thể đoán đúng. Nhưng trước tiên phải thắng việc nói cùng một mức trung bình $13,279 cho mọi người. Hãy xem mốc trước.</p></div></div></div><div class="say robo robo-w" id="robo-i" data-st="idle" aria-live="polite"><div class="av" data-rs="idle" aria-hidden="true"><img src="assets/av_robo_idle.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="thinking" hidden aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="wrong" hidden aria-hidden="true"><img src="assets/av_robo_wrong.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="confused" hidden aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="success" hidden aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>AbaBot</b><p data-rs="idle">Bíp. AbaBot đây. Lần này là đoán số tiền. Đoán thiếu là màn hình của tôi đỏ lên.</p><p data-rs="thinking" hidden>Bíp bíp, đang báo giá…</p><p data-rs="wrong" hidden>Báo thiếu khoản yêu cầu lớn!</p><p data-rs="confused" hidden>Chỉ nói trung bình cho mọi người…</p><p data-rs="success" hidden>Sai số giảm mạnh!</p></div></div><div class="btns"><a class="btn primary" href="1_charges_question.html">Bắt đầu từ tập 1</a><a class="btn" href="#map">Bản đồ nghiên cứu</a><a class="btn" href="data/insurance.csv">CSV dữ liệu</a><a class="btn" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">Phần 2 thực hành: Insurtech_04</a></div>
+<p class="byline">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · CC BY-NC 4.0</p></div></header><main><section class="part" id="crew"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">♥</div><h2>Các nhân vật<span class="en">The crew</span></h2><p>Đây là các nhân vật quen thuộc từ Insurtech_01 · 02. Bấm nút hình để đổi dáng.</p></div><div class="body"><div class="crewgrid"><div class="card crew bomi"><div class="faces"><div class="cf on" data-face="smile"><img src="assets/bomi_smile.webp" alt="Trợ giảng · cười" width="320" height="440" loading="lazy"></div><div class="cf" data-face="curious"><img src="assets/bomi_curious.webp" alt="Trợ giảng · tò mò" width="320" height="440" loading="lazy"></div><div class="cf" data-face="surprised"><img src="assets/bomi_surprised.webp" alt="Trợ giảng · ngạc nhiên" width="320" height="440" loading="lazy"></div><div class="cf" data-face="worried"><img src="assets/bomi_worried.webp" alt="Trợ giảng · lúng túng" width="320" height="440" loading="lazy"></div><div class="cf" data-face="proud"><img src="assets/bomi_proud.webp" alt="Trợ giảng · tự hào" width="320" height="440" loading="lazy"></div></div><h3>Trợ giảng · trợ giảng phòng Tiến sĩ</h3>
+<p><span class="tagx">Vai trò</span> Hỏi &quot;Tại sao ạ?&quot; thay cho người học, và là người phản ứng đầu tiên với lời của Tiến sĩ</p><p><span class="tagx">Tính cách</span> Trợ giảng nhớ khuôn mặt khách hàng hơn con số. Tò mò không chịu nổi, và khi Tiến sĩ nói lại điều cũ là bật ngay “lại nữa ạ?”.</p><p class="cline">“Trung bình là $13,279 nhưng hầu như không ai trả đúng số đó sao? …Thầy ơi, không lẽ lại là mốc nữa à?”</p>
+<div class="moods" role="group" aria-label="Đổi dáng trợ giảng"><button data-fb="smile" aria-pressed="true" title="Cười"><img src="assets/av_bomi_smile.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="curious" aria-pressed="false" title="Tò mò"><img src="assets/av_bomi_curious.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="surprised" aria-pressed="false" title="Ngạc nhiên"><img src="assets/av_bomi_surprised.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="worried" aria-pressed="false" title="Lúng túng"><img src="assets/av_bomi_worried.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="proud" aria-pressed="false" title="Tự hào"><img src="assets/av_bomi_proud.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew actuary"><div class="faces"><div class="cf on" data-face="front"><img src="assets/actuary_front.webp" alt="Tiến sĩ · mặt trước" width="320" height="440" loading="lazy"></div><div class="cf" data-face="explain"><img src="assets/actuary_explain.webp" alt="Tiến sĩ · giải thích" width="320" height="440" loading="lazy"></div><div class="cf" data-face="calc"><img src="assets/actuary_calc.webp" alt="Tiến sĩ · tính toán" width="320" height="440" loading="lazy"></div><div class="cf" data-face="note"><img src="assets/actuary_note.webp" alt="Tiến sĩ · ghi chép" width="320" height="440" loading="lazy"></div></div><h3>Tiến sĩ<span class="npc" title="NPC">NPC</span> · Tiến sĩ Phòng nghiên cứu dữ liệu bảo hiểm</h3>
+<p><span class="tagx">Vai trò</span> Giải thích bằng ví dụ và con số thực, cuối tập tóm tắt ba ý chính</p><p><span class="tagx">Tính cách</span> NPC luôn đứng ở vị trí của phòng nghiên cứu. Mỗi lần bắt chuyện đều nhắc lại một nguyên tắc một cách bình tĩnh. Giơ lòng bàn tay là bắt đầu giải thích.</p><p class="cline">“(bắt chuyện) …con số đó, hãy xem mức cơ sở trước. (bắt chuyện lần nữa) …hãy xem mức cơ sở trước.”</p>
+<div class="moods" role="group" aria-label="Đổi dáng Tiến sĩ"><button data-fb="front" aria-pressed="true" title="Mặt trước"><img src="assets/av_actuary_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="explain" aria-pressed="false" title="Giải thích"><img src="assets/av_actuary_explain.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="calc" aria-pressed="false" title="Phép tính"><img src="assets/av_actuary_calc.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="note" aria-pressed="false" title="Ghi chép"><img src="assets/av_actuary_note.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew fly"><div class="faces"><div class="cf on" data-face="front"><img src="assets/fly_front.webp" alt="Nhà nghiên cứu ruồi giấm · mặt trước" width="320" height="440" loading="lazy"></div><div class="cf" data-face="side"><img src="assets/fly_side.webp" alt="Nhà nghiên cứu ruồi giấm · mặt bên" width="320" height="440" loading="lazy"></div><div class="cf" data-face="idea"><img src="assets/fly_idea.webp" alt="Nhà nghiên cứu ruồi giấm · sáng ý" width="320" height="440" loading="lazy"></div><div class="cf" data-face="cry"><img src="assets/fly_cry.webp" alt="Nhà nghiên cứu ruồi giấm · rơm rớm" width="320" height="440" loading="lazy"></div></div><h3>Nhà nghiên cứu ruồi giấm · phụ trách câu hỏi tiếp theo</h3>
+<p><span class="tagx">Vai trò</span> Cuối mỗi tập đưa ra câu hỏi cho tập tiếp theo</p><p><span class="tagx">Tính cách</span> Vốn là đối tượng thí nghiệm nhưng được thăng lên làm nhà nghiên cứu. Ngắn gọn và hơi lạc đề, nhưng câu hỏi luôn đánh trúng trọng tâm.</p><p class="cline">“Thế số tiền đó có ghi được lên một tờ giấy không?”</p>
+<div class="moods" role="group" aria-label="Đổi dáng nhà nghiên cứu ruồi giấm"><button data-fb="front" aria-pressed="true" title="Mặt trước"><img src="assets/av_fly_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="side" aria-pressed="false" title="Mặt bên"><img src="assets/av_fly_side.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="idea" aria-pressed="false" title="Sáng ý"><img src="assets/av_fly_idea.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="cry" aria-pressed="false" title="Rơm rớm"><img src="assets/av_fly_cry.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew robo"><div class="faces"><div class="cf on" data-face="idle"><img src="assets/robo_idle.webp" alt="AbaBot · chờ" width="320" height="440" loading="lazy"></div><div class="cf" data-face="thinking"><img src="assets/robo_thinking.webp" alt="AbaBot · đang tính" width="320" height="440" loading="lazy"></div><div class="cf" data-face="wrong"><img src="assets/robo_wrong.webp" alt="AbaBot · báo thiếu" width="320" height="440" loading="lazy"></div><div class="cf" data-face="confused"><img src="assets/robo_confused.webp" alt="AbaBot · chỉ trung bình" width="320" height="440" loading="lazy"></div><div class="cf" data-face="success"><img src="assets/robo_success.webp" alt="AbaBot · sai số giảm" width="320" height="440" loading="lazy"></div></div><h3>AbaBot · AbaBot · robot báo giá (nhân vật trạng thái)</h3>
+<p><span class="tagx">Vai trò</span> Cho thấy trạng thái mô hình hiện tại qua màn hình khuôn mặt</p><p><span class="tagx">Tính cách</span> Bíp. Hạt bàn tính lách cách nhưng không nhận tiền. Chỉ cần nói tới “chi phí” là đèn sáng lên, và khi báo thiếu khoản lớn thì màn hình chuyển đỏ.</p><p class="cline">“Bíp bíp, đang báo giá… Cảnh báo báo thiếu!”</p>
+<div class="moods" role="group" aria-label="Đổi dáng AbaBot"><button data-fb="idle" aria-pressed="true" title="Chờ"><img src="assets/av_robo_idle.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="thinking" aria-pressed="false" title="Đang tính"><img src="assets/av_robo_thinking.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="wrong" aria-pressed="false" title="Báo thiếu"><img src="assets/av_robo_wrong.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="confused" aria-pressed="false" title="Chỉ trung bình"><img src="assets/av_robo_confused.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="success" aria-pressed="false" title="Sai số giảm"><img src="assets/av_robo_success.webp" alt="" width="36" height="36" loading="lazy"></button></div></div></div></div></div></section><section class="part" id="data"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">◆</div><h2>Dữ liệu chung<span class="en">The shared data</span></h2><p>1.337 người có bảo hiểm y tế, đích đoán là chi phí y tế 1 năm.</p></div><div class="body"><p>Mọi tập đều dùng cùng một bộ dữ liệu và cùng cách chia học/kiểm tra. Đây là <b>dữ liệu thực công khai dành cho học tập</b>, không tạo dữ liệu ảo, không tăng cường bằng cách thêm dòng. Chỉ loại 1 dòng hoàn toàn trùng (tập 2), còn số tiền cần đoán không bị cắt hay sửa.</p><div class="tblwrap"><table><thead><tr><th>Phân loại</th><th>smoker</th><th class="r">Số người</th><th class="r">Chi phí TB</th><th class="r">Trung vị</th><th class="r">Tuổi TB</th><th class="r">BMI TB</th><th>Vai trò trong chuỗi</th></tr></thead><tbody><tr><td>Không hút thuốc</td><td>no</td><td class="r">1,063</td><td class="r">$8,441</td><td class="r">$7,346</td><td class="r">39.4</td><td class="r">30.7</td><td>79,5% — dải dưới, tăng dần theo tuổi</td></tr><tr><td>Hút thuốc</td><td>yes</td><td class="r">274</td><td class="r">$32,050</td><td class="r">$34,456</td><td class="r">38.5</td><td class="r">30.7</td><td>20,5% — hai dải trên, 49,5% tổng chi phí</td></tr></tbody></table></div><div class="cols"><div class="card"><h3>Mặt phẳng tọa độ chung</h3><p>Hoành độ = tuổi, tung độ = chi phí y tế 1 năm. Hình của tập 1 và 3 được vẽ trên mặt phẳng này. Trên mặt phẳng này các điểm hiện thành <b>ba dải</b>.</p></div><div class="card"><h3>Chìa khóa ẩn</h3><p><b>Hút thuốc hay không</b>. Chiếm 20,5% người có bảo hiểm nhưng chi phí TB gấp 3,8 lần người không hút, và chiếm 49,5% tổng chi phí. Thông tin không hiện trên mặt phẳng này sẽ trở thành câu hỏi đầu tiên của bảng quy tắc báo giá ở tập 5.</p></div><div class="card"><h3>Đường cơ sở</h3><p>모두에게 학습 데이터 평균 <b>$13,250</b> 만 답하기. 시험 데이터에서 MAE <b>$9,151</b>, R² <b>0</b> 근처, 고액 고객 MAE <b>$28,371</b>. 모든 점수는 이 숫자와 함께 읽습니다.</p></div></div><p class="cap">Dữ liệu: dữ liệu Medical Cost công khai dùng để học (<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">CSV gốc</a>, bản sao trong kho lưu trữ md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>) · học 1,069 / kiểm tra 268 (chia tầng charges 10 khoảng 80:20, random_state=42, <a href="data/split.csv">data/split.csv</a>) · quy tắc xử lý ở tập 2, mã ở <a href="code/common.py">code/common.py</a></p></div></div></section><section class="part" id="map"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">★</div><h2>Bản đồ nghiên cứu: sáu tập<span class="en">Research map</span></h2><p>Câu hỏi bế tắc ở tập trước chính là điểm xuất phát của tập sau.</p></div><div class="body"><div class="guide"><span style="--c:var(--core)">Nguyên lý</span><span style="--c:var(--data)">Hiệu năng·dữ liệu</span><span style="--c:var(--seq)">Thí nghiệm trực tiếp</span></div><div class="stops"><a class="card stop" href="1_charges_question.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c1.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">TẬP 1 · Dạng giải thích · Nguyên lý</span><h3>Chỉ trung bình cho mọi người: Cạm bẫy của trung bình</h3><p class="cap">모두에게 평균 $13,250 만 말해도 예측 합계는 −1.1% 로 맞는다. 그래도 한 사람당 $9,151 씩 틀리는 이유와, 대신 봐야 할 숫자.</p><p><span class="tagx">Bạn sẽ làm gì</span> Đổi các nút quy tắc và xem MAE cùng sai số nhóm chi phí cao thay đổi thế nào</p></a><a class="card stop" href="2_data_cleaning.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c2.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">TẬP 2 · Dạng phương pháp · Hiệu năng·dữ liệu</span><h3>Đừng xóa, hãy giữ: trùng lặp · ngoại lệ · log</h3><p class="cap">Cùng 1 dòng trùng, 139 ngoại lệ IQR, phần đuôi lệch phải dài. Cần bỏ gì và giữ gì, chọn bằng con số.</p><p><span class="tagx">Bạn sẽ làm gì</span> Đổi cách xử lý ngoại lệ và so sánh sai số nhóm chi phí cao trên dữ liệu kiểm tra</p></a><a class="card stop" href="3_five_models.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c3.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">TẬP 3 · Dạng hoạt hình · Nguyên lý</span><h3>Năm mô hình, năm đường cong</h3><p class="cap">Huấn luyện đồng thời hồi quy tuyến tính · ridge · cây quyết định · KNN · boosting gradient trên cùng mặt phẳng để so sánh hình dạng đường cong.</p><p><span class="tagx">Bạn sẽ làm gì</span> Dùng trình phát để tăng độ phức tạp và xem năm đường cong thay đổi thế nào</p></a><a class="card stop" href="4_margin_lab.html" style="--kc:var(--seq);text-decoration:none;color:inherit"><img class="pic" src="assets/c4.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">TẬP 4 · Dạng phòng thí nghiệm · Thí nghiệm trực tiếp</span><h3>Phòng thí nghiệm dự phòng và chi phí</h3><p class="cap">Nếu đoán thiếu tốn gấp 3 lần thì nên cộng thêm bao nhiêu dự phòng vào báo giá? Tìm điểm chi phí nhỏ nhất bằng núm điều chỉnh.</p><p><span class="tagx">Bạn sẽ làm gì</span> Đổi từng núm và so sánh bằng bảng ghi chép thí nghiệm</p></a><a class="card stop" href="5_surrogate_tree.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c5.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">TẬP 5 · Dạng giải thích · Nguyên lý</span><h3>Cây bắt chước mô hình tốt nhất</h3><p class="cap">Lấy báo giá của mô hình cuối làm đáp án, huấn luyện một cây, thì với bao nhiêu quy tắc có thể báo giá giống đến mức nào?</p><p><span class="tagx">Bạn sẽ làm gì</span> Đổi kích thước cây và tìm cân bằng giữa độ trung thực và dễ đọc</p></a><a class="card stop" href="6_quote_app.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c6.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">TẬP 6 · Dạng tổng kết · Hiệu năng·dữ liệu</span><h3>Bảng tiêu chuẩn chính là báo giá: ứng dụng báo giá chi phí y tế</h3><p class="cap">So sánh bốn cách triển khai và kiểm chứng ứng dụng báo giá theo quy tắc trên 268 người của dữ liệu kiểm tra.</p><p><span class="tagx">Bạn sẽ làm gì</span> Nhập thông tin khách hàng để xem căn cứ báo giá, và kiểm tra có khớp với sổ tay không</p></a></div><h3>Câu hỏi nối giữa các tập</h3><ul><li><b>1 → 2</b> · Nhưng có cùng một người xuất hiện hai lần đấy ạ? Và người $63,770 nghe nói là ngoại lai, có xóa không ạ? Hai tháng nữa em là người lớn tuổi nhất nên rất nhạy cảm với chuyện phần đuôi.</li><li><b>2 → 3</b> · Dữ liệu đã giữ lại rồi, vậy giờ đưa bao nhiêu mô hình ra? Tôi có sáu chân nên cõng được năm con thôi.</li><li><b>3 → 4</b> · Nhưng ngay cả mô hình cuối cũng báo thiếu 19,4% phải không? Báo hơi cao một chút được không? Tôi mà thiếu một miếng trái cây là thấy nguy to.</li><li><b>4 → 5</b> · Nhưng con số này có thể ghi trên một tờ giấy mà không cần công thức không? Quầy tư vấn không có Python. Tay tôi quá nhỏ, không bấm được máy tính nữa.</li><li><b>5 → 6</b> · Ghi trên một tờ giấy là xong à? Làm thành ứng dụng thì sao? Mất mạng thì sao? Tôi chỉ cần gió thổi là bay nên lo lắm.</li></ul></div></div></section><section class="part" id="how"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">?</div><h2>Cách xem<span class="en">How to use</span></h2><p>Hướng dẫn cho người lần đầu xem.</p></div><div class="body"><ul><li><b>Chỉ bấm nút:</b> mọi hình và bảng đều di chuyển bằng nút và thanh trượt. Không cần biết mã vẫn xem hết được.</li><li><b>Cách đọc số liệu:</b> Mọi điểm số đều được đọc cùng với đường cơ sở (mức trung bình cho tất cả mọi người: MAE $9,151, R² 0). Số tiền tính bằng đô la, và chỉ số chính là MAE, sai số trung bình cho mỗi người.</li><li><b>Màu:</b> cam = báo thiếu (đoán thấp), xanh = báo thừa (đoán cao). Phần nổi bật người hút thuốc cũng thuộc nhóm màu cam.</li><li><b>Chạy trên Colab:</b> tải .py hoặc .ipynb từ khung mã trong mục “Gắn với thực hành” cuối mỗi tập rồi chạy trên Colab. Bản cho người mới (e) không dùng hàm, vòng lặp, if hay thụt lề; bản chính thức (f) dùng mã chung common.py.</li><li><b>Số trên trang:</b> đều là kết quả thực khi chạy mã chính thức. Các hình mặt phẳng chỉ dùng một đặc trưng được ghi rõ là mô hình giáo dục.</li><li><b>Nếu bạn là giảng viên:</b> link “Đáp án cho giáo viên” ở cuối mỗi tập có đáp án, tiêu chí chấm, lời thoại từng phần và ví dụ bài tập thí nghiệm.</li><li><b>Bước tiếp theo:</b> sau khi hoàn thành Phần 1 sẽ chuyển sang <a href="https://adminmrobo.github.io/ai-biz-insurtech-04/">Phần 2 thực hành</a>, giải bài tập với cùng dữ liệu.</li><li><b>Điện thoại:</b> có thể xem đầy đủ, nhưng tập 3 (huấn luyện năm mô hình) và tập 4 (phòng thí nghiệm) nên xem trên màn hình máy tính.</li></ul></div></div></section></main><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối chiếu sinh học, luận điểm và câu hỏi mở xuất hiện trên trang này. Tìm kiếm, bấm từng mục để xem quan hệ với các mục khác, và bấm “Xem giải thích” để quay lại phần chính.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn về thành tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:term/insurtech", "type": "Term", "label": {"ko": "인슈어테크", "en": "insurtech", "vi": "Insurtech"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "건강보험 가입자 1,337명의 1년 의료비를 맞히는 공개 학습용 실제 데이터로 보험 예측을 다루는 시리즈의 주제이다.", "vi": "Đây là chủ đề của loạt bài xử lý dự đoán bảo hiểm trên dữ liệu thực công khai dùng để học, gồm chi phí y tế một năm của 1.337 người có bảo hiểm y tế."}}, {"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction", "vi": "Đường cơ sở (mức trung bình cho tất cả mọi người)"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다."}}, {"id": "lab:metric/mae", "type": "Metric", "label": {"ko": "평균 절대 오차(MAE)", "en": "mean absolute error", "vi": "Sai số tuyệt đối trung bình (MAE)"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "한 사람당 평균 오차를 나타내는 이 시리즈의 주지표이며 기준선은 시험 데이터에서 $9,151이다.", "vi": "Đây là chỉ số chính của loạt bài, thể hiện sai số trung bình trên mỗi người, và mốc so sánh là $9.151 trên tập kiểm tra."}}, {"id": "lab:metric/r-squared", "type": "Metric", "label": {"ko": "결정계수(R²)", "en": "r-squared", "vi": "Hệ số xác định (R²)"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "기준선에서는 0 근처로 나타나는, 모델이 설명하는 정도를 보여 주는 점수이다.", "vi": "Là điểm số cho biết mô hình giải thích được bao nhiêu, và ở đường cơ sở thì gần bằng 0."}}, {"id": "lab:concept/train-test-split", "type": "Concept", "label": {"ko": "학습/시험 나누기", "en": "train-test-split", "vi": "Chia học/kiểm tra"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모든 편이 같은 데이터와 같은 학습/시험 나누기를 사용해 결과를 비교할 수 있게 한다.", "vi": "Mọi tập đều dùng cùng một dữ liệu và cùng một cách chia học/kiểm tra để có thể so sánh kết quả."}}, {"id": "lab:concept/mean-trap", "type": "Limitation", "label": {"ko": "평균의 함정", "en": "mean trap", "vi": "Cái bẫy của mức trung bình"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모두에게 평균만 말해도 예측 합계는 맞지만 한 사람당 $9,151씩 틀리는 문제이다.", "vi": "Chỉ cần nói trung bình cho mọi người thì tổng dự đoán đúng, nhưng mỗi người vẫn sai $9.151 — đó là vấn đề."}}, {"id": "lab:term/outlier", "type": "Term", "label": {"ko": "이상치", "en": "outlier", "vi": "Ngoại lệ"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["stats", "ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "IQR 기준으로 139건이 나오는 값으로, 무엇을 빼고 무엇을 지킬지 숫자로 판단해야 한다.", "vi": "Là giá trị cho ra 139 trường hợp theo tiêu chí IQR, và cần dựa vào số liệu để quyết định bỏ gì và giữ gì."}}, {"id": "lab:concept/model-comparison", "type": "Concept", "label": {"ko": "모델 다섯 곡선 비교", "en": "model-comparison", "vi": "So sánh năm đường cong của mô hình"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "선형·릿지·의사결정나무·KNN·그래디언트 부스팅을 같은 평면에서 학습시켜 곡선 모양을 비교한다.", "vi": "Huấn luyện hồi quy tuyến tính · Ridge · cây quyết định · KNN · gradient boosting trên cùng một mặt phẳng và so sánh hình dạng đường cong."}}, {"id": "lab:concept/asymmetric-cost", "type": "Concept", "label": {"ko": "여유분과 비용", "en": "asymmetric-cost", "vi": "Phần dư phòng và chi phí"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["biz", "ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "적게 잡으면 3배 비싸다면 견적에 여유분을 얼마나 얹어야 하는지 최소 비용점을 찾는 문제이다.", "vi": "Là bài toán tìm điểm chi phí thấp nhất: nếu báo thiếu bị đắt gấp 3 lần thì nên cộng thêm bao nhiêu phần dư phòng vào báo giá."}}, {"id": "lab:concept/smoker-hidden-key", "type": "Concept", "label": {"ko": "숨은 열쇠: 흡연 여부", "en": "smoker-hidden-key", "vi": "Chìa khóa ẩn: có hút thuốc hay không"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "흡연자는 가입자의 20.5%인데 평균 의료비가 비흡연자의 3.8배이고 전체 의료비의 49.5%를 차지한다.", "vi": "Người hút thuốc chiếm 20.5% số người tham gia bảo hiểm, nhưng chi phí y tế trung bình gấp 3.8 lần người không hút thuốc và chiếm 49.5% tổng chi phí y tế."}}, {"id": "lab:concept/underestimation-overestimation", "type": "Concept", "label": {"ko": "과소 추정과 과대 추정", "en": "under-over-estimation", "vi": "Dự đoán thiếu và dự đoán thừa"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "주황은 적게 잡은 과소 추정, 파랑은 많이 잡은 과대 추정을 뜻하는 색 규칙이다.", "vi": "Là quy tắc màu: màu cam là dự đoán thiếu (báo thấp), màu xanh là dự đoán thừa (báo cao)."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "vi": "Chỉ số độ chính xác và hàm mất mát"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "vi": "Giá trị đại diện"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/confounding", "type": "Topic", "label": {"ko": "교란", "en": "Confounding", "vi": "Nhiễu"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/data-driven-management", "type": "Topic", "label": {"ko": "데이터 기반 경영", "en": "Data-driven management", "vi": "Quản trị dựa trên dữ liệu"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split", "vi": "Tách tập huấn luyện · kiểm định · kiểm tra"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "vi": "Độ phân tán"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function", "vi": "Hàm mất mát"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning", "vi": "Học có giám sát"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}], "edges": [{"s": "lab:term/insurtech", "p": "lab:broader", "o": "lab:topic/data-driven-management", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#data", "confidence": "low"}, {"s": "lab:metric/mae", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#how", "confidence": "low"}, {"s": "lab:metric/r-squared", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/train-test-split", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/mean-trap", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#map", "confidence": "low"}, {"s": "lab:term/outlier", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/model-comparison", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/asymmetric-cost", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/smoker-hidden-key", "p": "lab:broader", "o": "lab:topic/confounding", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/underestimation-overestimation", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#how", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:hasLimitation", "o": "lab:concept/mean-trap", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:prerequisiteOf", "o": "lab:concept/model-comparison", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:measuredBy", "o": "lab:metric/mae", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/train-test-split", "p": "lab:prerequisiteOf", "o": "lab:metric/mae", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/mean-trap", "p": "lab:addressedBy", "o": "lab:concept/smoker-hidden-key", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/asymmetric-cost", "p": "lab:relatedTo", "o": "lab:concept/underestimation-overestimation", "anchor": "#map", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"인슈어테크 #3 | 처음 화면","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"인슈어테크 #3 | 처음 화면","schema:about":[{"@id":"lab:term/insurtech"},{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:metric/mae"},{"@id":"lab:metric/r-squared"},{"@id":"lab:concept/train-test-split"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/insurtech","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"인슈어테크","@language":"ko"},{"@value":"insurtech","@language":"en"}],"skos:definition":[{"@value":"건강보험 가입자 1,337명의 1년 의료비를 맞히는 공개 학습용 실제 데이터로 보험 예측을 다루는 시리즈의 주제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/data-driven-management"}],"skos:broader":[{"@id":"lab:topic/data-driven-management"}]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}],"lab:hasLimitation":[{"@id":"lab:concept/mean-trap"}],"lab:prerequisiteOf":[{"@id":"lab:concept/model-comparison"}],"lab:measuredBy":[{"@id":"lab:metric/mae"}]},{"@id":"lab:metric/mae","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"평균 절대 오차(MAE)","@language":"ko"},{"@value":"mean absolute error","@language":"en"}],"skos:definition":[{"@value":"한 사람당 평균 오차를 나타내는 이 시리즈의 주지표이며 기준선은 시험 데이터에서 $9,151이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:metric/r-squared","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"결정계수(R²)","@language":"ko"},{"@value":"r-squared","@language":"en"}],"skos:definition":[{"@value":"기준선에서는 0 근처로 나타나는, 모델이 설명하는 정도를 보여 주는 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/train-test-split","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"학습/시험 나누기","@language":"ko"},{"@value":"train-test-split","@language":"en"}],"skos:definition":[{"@value":"모든 편이 같은 데이터와 같은 학습/시험 나누기를 사용해 결과를 비교할 수 있게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}],"lab:prerequisiteOf":[{"@id":"lab:metric/mae"}]},{"@id":"lab:concept/mean-trap","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"평균의 함정","@language":"ko"},{"@value":"mean trap","@language":"en"}],"skos:definition":[{"@value":"모두에게 평균만 말해도 예측 합계는 맞지만 한 사람당 $9,151씩 틀리는 문제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}],"lab:addressedBy":[{"@id":"lab:concept/smoker-hidden-key"}]},{"@id":"lab:term/outlier","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"이상치","@language":"ko"},{"@value":"outlier","@language":"en"}],"skos:definition":[{"@value":"IQR 기준으로 139건이 나오는 값으로, 무엇을 빼고 무엇을 지킬지 숫자로 판단해야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/model-comparison","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"모델 다섯 곡선 비교","@language":"ko"},{"@value":"model-comparison","@language":"en"}],"skos:definition":[{"@value":"선형·릿지·의사결정나무·KNN·그래디언트 부스팅을 같은 평면에서 학습시켜 곡선 모양을 비교한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/asymmetric-cost","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"여유분과 비용","@language":"ko"},{"@value":"asymmetric-cost","@language":"en"}],"skos:definition":[{"@value":"적게 잡으면 3배 비싸다면 견적에 여유분을 얼마나 얹어야 하는지 최소 비용점을 찾는 문제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:relatedTo":[{"@id":"lab:concept/underestimation-overestimation"}],"skos:related":[{"@id":"lab:concept/underestimation-overestimation"}]},{"@id":"lab:concept/smoker-hidden-key","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"숨은 열쇠: 흡연 여부","@language":"ko"},{"@value":"smoker-hidden-key","@language":"en"}],"skos:definition":[{"@value":"흡연자는 가입자의 20.5%인데 평균 의료비가 비흡연자의 3.8배이고 전체 의료비의 49.5%를 차지한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/confounding"}],"skos:broader":[{"@id":"lab:topic/confounding"}]},{"@id":"lab:concept/underestimation-overestimation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"과소 추정과 과대 추정","@language":"ko"},{"@value":"under-over-estimation","@language":"en"}],"skos:definition":[{"@value":"주황은 적게 잡은 과소 추정, 파랑은 많이 잡은 과대 추정을 뜻하는 색 규칙이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/confounding","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교란","@language":"ko"},{"@value":"Confounding","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/data-driven-management","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 기반 경영","@language":"ko"},{"@value":"Data-driven management","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Insurtech #3 | Trang đầu", "number": "01", "series": "Insurtech #3 | Trang đầu", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/insurtech", "lab:concept/baseline-mean-prediction", "lab:metric/mae", "lab:metric/r-squared", "lab:concept/train-test-split"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Insurtech #3 | Màn hình đầu.", "title_ko": "인슈어테크 #3 | 처음 화면", "series_ko": "인슈어테크 #3 | 처음 화면", "suggestedCitation_ko": "안상선 (2026). 인슈어테크 #3 | 처음 화면.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>AI (Trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy</b> · Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo)</p><p><b>Đây là mô hình minh họa:</b> chuỗi bài này dùng nguyên bộ dữ liệu bảo hiểm y tế công khai dành cho học tập (1.338 dòng). Không tạo dữ liệu ảo, không tăng cường dữ liệu. Chỉ loại 1 dòng hoàn toàn trùng lặp, còn giá trị đích (charges) không bị cắt hay sửa.</p><p><b>Lưu ý:</b> series này là giải thích phục vụ giáo dục. Không phải tư vấn mua bảo hiểm · phí bảo hiểm · thẩm định bồi thường · đầu tư · y tế. Dữ liệu là bản gốc dùng để học công khai, không phản ánh tiêu chí định phí hay thẩm định hiện hành của bất kỳ công ty bảo hiểm nào. Thông tin sức khỏe (hút thuốc · BMI) chỉ để giải thích, không phải tư vấn y tế. Trong định phí bảo hiểm thực tế, việc dùng các đặc điểm như giới tính · vùng · tuổi có thể bị cấm hoặc hạn chế theo quy định giám sát.</p><p><b>Dữ liệu:</b> <a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">CSV gốc</a> · bản sao trong kho <a href="data/insurance.csv">data/insurance.csv</a> (md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>)</p><p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.vi">CC BY-NC 4.0</a> — Ví dụ ghi nguồn: “AI (Trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy, Ahn Sangsun (Giám đốc điều hành M-Robo), CC BY-NC 4.0”</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-03/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>Chính xác.</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>Hãy nghĩ lại.</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='Đã sao chép';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='Chọn trực tiếp rồi sao chép'})}catch(e){btn.textContent='Chọn trực tiếp rồi sao chép'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# Tải mã chung (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+
+// ---------- 회귀용 도우미 ----------
+const fmtD=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(x,d=3)=>Number(x).toFixed(d);
+function setBarV(el,frac,base,txt){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,frac))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+Math.max(0,Math.min(1,base))*100+'% - 1px)'}}el.querySelector('.v').textContent=txt}
+// 간단한 좌표 그림: plot(cv,{h,x:[min,max],y:[min,max],xt:[...],yt:[...],xl,yl,xf,yf,draw:(c,X,Y)=>{}})
+function plot(cv,o){const {c,w,h}=prep(cv,o.h||320);const L=o.left||62,R=12,T=12,B=o.bottom||40;const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R);const Y=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-T-B);
+ c.clearRect(0,0,w,h);c.font='11px '+cssv('--f-mono');c.lineWidth=1;
+ (o.yt||[]).forEach(t=>{c.strokeStyle=cssv('--grid');c.beginPath();c.moveTo(L,Math.round(Y(t))+.5);c.lineTo(w-R,Math.round(Y(t))+.5);c.stroke();c.fillStyle=cssv('--muted');c.textAlign='right';c.fillText((o.yf||String)(t),L-6,Y(t)+4)});
+ (o.xt||[]).forEach(t=>{c.fillStyle=cssv('--muted');c.textAlign='center';c.fillText((o.xf||String)(t),X(t),h-B+16)});
+ c.strokeStyle=cssv('--line');c.strokeRect(L+.5,T+.5,w-L-R-1,h-T-B-1);
+ c.fillStyle=cssv('--muted');c.textAlign='center';if(o.xl)c.fillText(o.xl,L+(w-L-R)/2,h-6);
+ if(o.yl){c.save();c.translate(12,T+(h-T-B)/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore()}
+ c.save();c.beginPath();c.rect(L,T,w-L-R,h-T-B);c.clip();if(o.draw)o.draw(c,X,Y,w,h);c.restore();return {c,X,Y,w,h,L,R,T,B}}
+function dot(c,x,y,r,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1}
+function line(c,pts,col,lw,dash){c.strokeStyle=col;c.lineWidth=lw||2;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);c.lineWidth=1}
+const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(0)+'k':'$'+v;
+
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

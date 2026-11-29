@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "2_data_cleaning.html", "en": "2_data_cleaning.en.html", "zh": "2_data_cleaning.zh.html", "ja": "2_data_cleaning.ja.html", "uz": "2_data_cleaning.uz.html", "ru": "2_data_cleaning.ru.html", "vi": "2_data_cleaning.vi.html"}, "cur": "ja", "auto": true, "key": "insurtech_case_regreesio_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it3_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='この言語版はまだ準備中です（'+l+'）。日本語版をご覧ください。'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='言語版のファイルが見つかりませんでした：'+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2編 · 捨てずに守る: 重複 · 外れ値 · 対数 | インシュアテック #3</title>
+<meta name="description" content="AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル 2編。重複の1行は除き、高額の裾は守る。外れ値を消したり切り詰めたりすると、高額顧客をどれだけ少なく見積もるかを検証データで比較。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.crew{align-content:start}
+.crew .faces{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:var(--r)}
+.crew .cf{position:absolute;inset:0;display:none;border-radius:var(--r);flex-direction:column;gap:4px}
+.crew .cf.on{display:grid;align-content:center}
+.crew .moods{display:flex;flex-wrap:wrap;gap:6px}
+.crew .moods button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--sunken);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1.1;color:var(--avc)}
+.crew .moods button small{font-size:.58rem;color:var(--muted)}
+.crew .moods button[aria-pressed="true"]{border-color:var(--avc)}
+.cline{font-weight:500}
+.keyvis{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.stop{border-top:4px solid var(--kc)}
+.stop .pic{aspect-ratio:480/440;border-radius:6px}
+.stop .no{font-family:var(--f-pixel);color:var(--kc)}
+.bigq{font-size:1.15rem;font-weight:600;border-left:4px solid var(--accent);padding:6px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+
+:root{--c-under:var(--c-claim);--c-over:var(--c-no)}
+.say .sbub p b,.say .sbub li b,.say .sbub p strong{display:inline;font-size:inherit;color:inherit}
+.review{text-decoration:none;color:inherit;border-left:4px solid var(--seq)}
+.review:hover{border-color:var(--accent)}
+.scene.placeholder{width:100%;max-width:720px;aspect-ratio:9/5;border-radius:var(--r)}
+.keyvis.placeholder{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.pic.placeholder{width:100%;aspect-ratio:720/660;border-radius:6px}
+.otherpart{font-size:.78rem;text-decoration:none;border:1px dashed var(--seq);color:var(--seq);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.box{border:1px solid var(--seq);background:var(--surface);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.box .tt{font-family:var(--f-pixel);font-size:.78rem;color:var(--seq)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:.84rem;font-weight:500}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}
+.path span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--sunken)}
+.path span.leaf{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.big{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mono{overflow-wrap:anywhere}
+@media (max-width:640px){nav.top .links{order:3;flex-basis:100%}}
+td.r.under{color:var(--c-under);font-weight:600}td.r.over{color:var(--c-over)}
+
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="2編 · 捨てずに守る: 重複 · 外れ値 · 対数 | インシュアテック #3">
+<meta name="dc.title" content="2編 · 捨てずに守る: 重複 · 外れ値 · 対数 | インシュアテック #3">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="インシュアテック #3">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="2_data_cleaning.html"><link rel="alternate" hreflang="en" href="2_data_cleaning.en.html"><link rel="alternate" hreflang="zh-CN" href="2_data_cleaning.zh.html"><link rel="alternate" hreflang="ja" href="2_data_cleaning.ja.html"><link rel="alternate" hreflang="uz" href="2_data_cleaning.uz.html"><link rel="alternate" hreflang="ru" href="2_data_cleaning.ru.html"><link rel="alternate" hreflang="vi" href="2_data_cleaning.vi.html"><link rel="alternate" hreflang="x-default" href="2_data_cleaning.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">インシュアテック #3<b>· 2</b></a><div class="links"><a href="#dup">重複</a><a href="#detect">外れ値検出</a><a href="#treat">処理比較</a><a href="#log">対数変換</a><a href="#rules">ルール表</a><a href="#check">確認問題</a><a href="#practice">実務へつなぐ</a><a href="#prompt">プロンプト</a><a href="#glossary">用語</a><a href="answers.html#a2">教育者用の解答</a></div><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">第2部 実践編 →</a><select id="lang-sel" aria-label="言語選択" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><div class="series" aria-label="シリーズ一覧"><a href="1_charges_question.html" class="">1 平均の罠</a><a href="2_data_cleaning.html" class="on" aria-current="page">2 裾を守る</a><a href="3_five_models.html" class="">3 モデル五つ</a><a href="4_margin_lab.html" class="">4 余裕分の実験室</a><a href="5_surrogate_tree.html" class="">5 代理モデル</a><a href="6_quote_app.html" class="">6 見積もりアプリ</a><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">↔ 2部 実践編 (インシュアテック #4 実戦)</a></div><p class="kicker">EPISODE 2 · 方法編 · Keep the tail</p>
+<h1>捨てずに守る: 重複 · 外れ値 · 対数</h1><p class="lead">同じ記録が二度入った行1件と、IQRルールで「外れ値」になる高額顧客139人。何を除き、何を守るかを<b>検証データ268人の点数</b>で決めます。結論から: 目的変数の裾は誤りではなく、保険が備えるまさにその金額です。</p><div class="chat"><div class="say bomi"><div class="av" data-face="worried" aria-hidden="true"><img src="assets/av_bomi_worried.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>博士、同じ人が二回入っているそうです。それに $63,770 の顧客は外れ値だと言いますが、消せばすっきりしませんか?</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>(手のひらを挙げる) …同じ行は除きます。しかし高い顧客は誤りではなく<b>裾</b>です。保険はまさにその裾のためにあるんですよ。消すとどうなるかを数字で見ましょう。</p></div></div><div class="say robo"><div class="av" data-face="success" aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>アバボット</b><p>ピーッ。外れ値119行を消したら、学習平均が $13,250 → $9,684 にすっきりしました。これで皆さんを安く見積もれます!</p></div></div></div><p class="byline">文・安相善（(株)M-Robo 代表）· AI（人工知能）x ビジネス #1 インシュアテック_03_回帰モデル</p><div class="guide"><span style="--c:var(--c-claim)">喫煙者</span><span style="--c:var(--c-no)">非喫煙者</span><span style="--c:var(--c-under)">過小推定 (少なめに見積もる)</span><span style="--c:var(--risk)">境界 (IQR)</span></div></div></header><main><section class="part" id="dup"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">1</div><h2>同じ人が二回<span class="en">Exact duplicate</span></h2><p>七つの列がすべて同じ行を探します。</p></div><div class="body"><div class="tblwrap"><table><thead><tr><th class="r">元の行番号</th><th class="r">age</th><th>sex</th><th class="r">bmi</th><th class="r">children</th><th>smoker</th><th>region</th><th class="r">charges</th></tr></thead><tbody><tr><td class="r">195</td><td class="r">19</td><td>male</td><td class="r">30.59</td><td class="r">0</td><td>no</td><td>northwest</td><td class="r">$1639.5631</td></tr><tr><td class="r">581</td><td class="r">19</td><td>male</td><td class="r">30.59</td><td class="r">0</td><td>no</td><td>northwest</td><td class="r">$1639.5631</td></tr></tbody></table></div><p>年齢・性別・BMI・子ども数・喫煙・地域・医療費(小数第4位まで)がすべて同じ行が<b>1組</b>あります。偶然同じ人が二人いる可能性より、同じ記録が二度入った可能性のほうがずっと高いです。そのままにすると、片方は学習、片方は検証に入り、モデルは<b>すでに見た答え</b>で試験を受けてしまいます(リーク)。</p><div class="cols"><div class="card"><h3>今回の分割では?</h3><p>重複を残したまま同じ規則(charges 10分位で層化した80:20、random_state=42)で1,338行を分けると、二行とも<b>学習 · 学習</b>に入りました。今回は運よく分かれませんでしたが、2部の5-Foldのように分け方が変われば分かれることがあります。</p></div><div class="card"><h3>ルール</h3><p>後のもの(行581)だけ除き、<b>1,337行</b>を使います。除く行は0.07%なので平均は $13,270 → $13,279 とほぼ変わりません。欠測値は7列すべて<b>0個</b>です。</p></div></div></div></div></section><section class="part" id="detect"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">2</div><h2>外れ値検出: 何人が引っかかるか<span class="en">IQR detection</span></h2><p>IQR の重みダイヤルを回して、「外れ値」として引っかかる人数を見てください。</p></div><div class="body"><p>IQR(四分位範囲)ルールは Q3 + k × (Q3 − Q1) より大きいものを外れ値として表示します。k は通常 1.5 です。ここでは<b>数えるだけ</b>です。引っかかったからといって消すわけではありません。</p><div class="dial"><label for="k-dial">IQR 重み k <output id="k-dial-o">1.5</output></label><input type="range" id="k-dial" min="1.0" max="3.0" step="0.25" value="1.5"></div><div class="stat"><div><span class="l">charges 境界</span><span class="v"><span id="s-fence"></span></span></div><div><span class="l">charges 外れ値</span><span class="v"><span id="s-flag"></span></span></div><div><span class="l">うち喫煙者</span><span class="v"><span id="s-smk"></span></span></div><div><span class="l">bmi 外れ値</span><span class="v"><span id="s-bmi"></span></span></div></div><div class="btns" role="group" aria-label="分布を見る"><button class="btn" data-hv="raw" aria-pressed="true">元の金額</button><button class="btn" data-hv="log" aria-pressed="false">対数の金額</button></div><div class="legend"><span><i style="--c:var(--c-claim)"></i>喫煙者</span><span><i style="--c:var(--c-no)"></i>非喫煙者</span><span>— 赤い縦線 = 境界</span></div><div class="canvas-box"><canvas id="hist-cv" aria-label="医療費の分布ヒストグラム。喫煙者と非喫煙者を積み上げて描く"></canvas></div><p class="cap" id="det-cap" aria-live="polite"></p><div class="say actuary"><div class="av" data-face="calc" aria-hidden="true"><img src="assets/av_actuary_calc.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>(手のひらを挙げる) …k = 1.5 で引っかかる139人のうち97.8%が喫煙者です。「外れ値」を消す瞬間、1編の隠れた手がかり(喫煙)も一緒に消えてしまうのです。</p></div></div></div></div></section><section class="part" id="treat"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">3</div><h2>消す · 切る · 守る<span class="en">Treatment comparison</span></h2><p>学習データにのみ処理し、手をつけていない検証268人で比べます。</p></div><div class="body"><p>四つの処理を<b>学習データ1,069人にのみ</b>行い、同じモデルを学習して検証268人(処理していない本当の金額)で測ります。境界も学習データだけで計算しました(k = 1.5 → $33,240、学習データで119人が引っかかり、うち喫煙者98.3%)。</p><div class="btns" role="group" aria-label="処理を選ぶ"><button class="btn" data-tr="delete" aria-pressed="false">外れ値行を削除</button><button class="btn" data-tr="cap" aria-pressed="false">上限で固定 (ウィンザライズ)</button><button class="btn" data-tr="keep" aria-pressed="true">そのまま (裾を保存)</button><button class="btn" data-tr="keep_log" aria-pressed="false">そのまま + 対数変換</button></div><div class="btns" role="group" aria-label="モデルを選ぶ"><button class="btn" data-md="Gradient Boosting" aria-pressed="true">最終モデル (勾配ブースティング)</button><button class="btn" data-md="Linear" aria-pressed="false">線形回帰</button></div><div class="cols"><div class="card"><h3>実際 × 予測（テスト268人）</h3><div class="canvas-box"><canvas id="ap2-cv" aria-label="実際の医療費と予測の医療費の点の図"></canvas></div><p class="cap">対角線の下 = 過小推定(オレンジ)。右上の高額顧客が対角線の下に並ぶと、裾を失っています。</p></div><div class="card"><h3>点数 (縦線 = そのまま残す)</h3><div class="bars"><div class="bar" id="t-mae" style="--c:var(--c-3)"><span>MAE</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div><div class="bar" id="t-top" style="--c:var(--c-under)"><span>高額10% MAE</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div><div class="bar" id="t-und" style="--c:var(--c-under)"><span>過小推定</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div><div class="bar" id="t-r2" style="--c:var(--c-4)"><span>R²</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div></div><div class="say robo robo-w" id="robo-2" data-st="idle" aria-live="polite"><div class="av" data-rs="idle" aria-hidden="true"><img src="assets/av_robo_idle.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="thinking" hidden aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="wrong" hidden aria-hidden="true"><img src="assets/av_robo_wrong.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="confused" hidden aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="success" hidden aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>アバボット</b><p data-rs="idle">待機中です。</p><p data-rs="thinking" hidden>ピーッ、学習中…</p><p data-rs="wrong" hidden>高額顧客を大きく少なく見積もりました!裾が切られました。</p><p data-rs="confused" hidden>平均の誤差は減りましたが、少なめに見積もる人が増えました… 判断保留。</p><p data-rs="success" hidden>ピーッ! 裾を守ったので高額の誤差が最も小さいです。</p></div></div></div></div><p class="cap" id="tr-cap" aria-live="polite"></p><div class="tblwrap"><table><thead><tr><th>モデル · 処理</th><th class="r">学習行</th><th class="r">学習平均</th><th class="r">学習最大</th><th class="r">MAE</th><th class="r">高額10% MAE</th><th class="r">R²</th><th class="r">過小推定</th></tr></thead><tbody><tr><td>最終モデル · 外れ値行を削除</td><td class="r">950</td><td class="r">$9,684</td><td class="r">$32,787</td><td class="r">$3,573</td><td class="r">$14,379</td><td class="r">0.722</td><td class="r">30.2%</td></tr><tr><td>最終モデル · 上限で固定 (ウィンザライズ)</td><td class="r">1069</td><td class="r">$12,306</td><td class="r">$33,240</td><td class="r">$3,106</td><td class="r">$10,120</td><td class="r">0.802</td><td class="r">27.2%</td></tr><tr class="hl"><td>最終モデル · そのまま (裾を保存)</td><td class="r">1069</td><td class="r">$13,250</td><td class="r">$63,770</td><td class="r">$2,470</td><td class="r">$3,612</td><td class="r">0.860</td><td class="r">19.4%</td></tr><tr><td>最終モデル · そのまま + 対数変換</td><td class="r">1069</td><td class="r">$13,250</td><td class="r">$63,770</td><td class="r">$2,139</td><td class="r">$4,635</td><td class="r">0.857</td><td class="r">24.3%</td></tr><tr><td>線形 · 外れ値行を削除</td><td class="r">950</td><td class="r">$9,684</td><td class="r">$32,787</td><td class="r">$4,372</td><td class="r">$20,290</td><td class="r">0.565</td><td class="r">24.3%</td></tr><tr><td>線形 · 上限で固定 (ウィンザライズ)</td><td class="r">1069</td><td class="r">$12,306</td><td class="r">$33,240</td><td class="r">$4,181</td><td class="r">$13,386</td><td class="r">0.719</td><td class="r">30.2%</td></tr><tr><td>線形 · そのまま (裾を保存)</td><td class="r">1069</td><td class="r">$13,250</td><td class="r">$63,770</td><td class="r">$4,212</td><td class="r">$8,151</td><td class="r">0.748</td><td class="r">35.4%</td></tr><tr><td>線形 · そのまま + 対数変換</td><td class="r">1069</td><td class="r">$13,250</td><td class="r">$63,770</td><td class="r">$4,693</td><td class="r">$13,658</td><td class="r">0.434</td><td class="r">39.9%</td></tr></tbody></table></div><p class="cap">すべて同じ検証268人。対数変換は予測を exp で金額に戻して測った値です。</p><p class="note">最終モデルを<b>そのまま</b>にすると高額10%のMAEは $3,612。削除すると $14,379(約4.0倍)、上限を固定しても $10,120 です。学習で $33,240 を超える値を見たことのないモデルは、検証の高額顧客もその下に見積もります。<b>目的変数は切らない</b>が本編の規則です。</p></div></div></section><section class="part" id="log"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">4</div><h2>対数変換: 消さずに裾を畳む<span class="en">Log transform</span></h2><p>行も金額もそのまま残し、学習するときだけ目盛りを変えます。</p></div><div class="body"><div class="stat"><div><span class="l">charges 歪度</span><span class="v">1.52</span></div><div><span class="l">log(charges) 歪度</span><span class="v">-0.09</span></div><div><span class="l">平均</span><span class="v">$13,279</span></div><div><span class="l">中央値</span><span class="v">$9,386</span></div><div><span class="l">exp(対数の平均)</span><span class="v">$8,955</span></div></div><p>対数をかけると右に長い裾が畳まれ、歪度は 1.52 → -0.09 とほぼ左右対称になります(上の「対数の金額」ボタン)。行を消さないので裾の情報も残ります。その代わり予測を<b>exp で戻して</b>金額で評価する必要があります。</p><div class="cols"><div class="card"><h3>最終モデル + 対数</h3><p>MAE $2,139 で「そのまま」($2,470)より小さい。しかし高額10%のMAEは $3,612 → $4,635 に増え、過小推定は 19.4% → 24.3%、平均バイアスは −$533 です。</p></div><div class="card"><h3>なぜ低めに見積もるのか (予告)</h3><p>対数の平均を戻した exp(平均 log) は $8,955 で、実際の平均 $13,279 ではなく<b>中央値 $9,386 付近</b>です。対数で学んだモデルをそのまま戻すと「典型的な人」の金額を見積もり、平均は低めになります。補正方法は2部(実践編)3・4編で扱います。</p></div></div></div></div></section><section class="part" id="rules"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">5</div><h2>整理のルール表<span class="en">Cleaning rules</span></h2><p>common.py の clean() がすることと、変わった行数。</p></div><div class="body"><div class="tblwrap"><table><thead><tr><th>ルール</th><th>基準</th><th>変わった行</th><th>理由</th></tr></thead><tbody><tr><td>完全重複を除く</td><td>7列がすべて同じ</td><td><b>1行</b> (行581)</td><td>同じ記録が学習・検証に同時に入るのを防ぐ</td></tr><tr><td>欠測値の処理</td><td>空欄</td><td>0行</td><td>欠測なし</td></tr><tr><td>charges 外れ値</td><td>IQR × 1.5 → 139行を表示</td><td><b>0行</b> (そのまま)</td><td>目的変数の裾。切ると高額顧客を過小推定する</td></tr><tr><td>bmi 外れ値</td><td>IQR × 1.5 → 9行を表示 (最大 53.13)</td><td>0行 (そのまま)</td><td>人として起こりうる値。入力ミスの証拠なし</td></tr><tr><td>対数変換</td><td>学習するときだけ選択</td><td>0行</td><td>行・金額はそのまま。予測は金額に戻して評価</td></tr></tbody></table></div><p class="note info">1部と2部が同じ common.py を使います。そのため1部の検証結果と2部の5-Fold結果を同じデータの上で比べられます。</p></div></div></section><section class="part" id="check"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">6</div><h2>確認問題<span class="en">Check</span></h2><p>答えを選ぶと、ページの実際の数字で解説します。</p></div><div class="body"><div class="q" id="q2-1" data-ok="1" data-ex="전체 1,337명 기준 139명 중 97.8%가 흡연자입니다. 학습 데이터에서 지우면(119명) 최종 모델의 시험 고액 10% MAE 가 $3,612 에서 $14,379 로 약 4배가 됩니다."><p class="qt">Q1. charges を IQR × 1.5 で区切ると139人が外れ値として表示されます。この139人を消すとどうなるか、正しいものは?</p><div class="opts"><button data-i="0" data-why="학습에서 고액을 본 적 없는 모델은 시험의 고액 고객을 낮게 부릅니다. 최종 모델의 고액 MAE 가 $3,612 → $14,379 로 커집니다.">データがきれいになるだけで、モデルには影響がない</button><button data-i="1">除かれた人の97.8%が喫煙者なので、隠れた手がかり(喫煙)の信号と高額の裾が一緒に失われる</button><button data-i="2" data-why="평균이 낮아진 것은 비싼 고객을 지웠기 때문입니다. 실제 고객은 여전히 비쌉니다(과소 추정 30.2%).">平均が下がるので、保険会社はより正確に積み立てられる</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q2-2" data-ok="1" data-ex="최종 모델 기준 고액 10% MAE 가 그대로 둘 때 $3,612, 상한 고정 시 $10,120 입니다. 평균 편향도 −$15 → −$971 로 낮게 부릅니다."><p class="qt">Q2. 上限で固定(ウィンザライズ)は行を消さず、$33,240 を超える金額を $33,240 に置き換えます。この方法の問題は?</p><div class="opts"><button data-i="0" data-why="행은 남아도 정답(목표값)을 고쳤습니다. 모델은 $33,240 위의 금액을 배울 수 없습니다.">行を消さないので問題ない</button><button data-i="1">モデルは上限より上の金額を学べず、高額顧客を体系的に低く見積もる</button><button data-i="2" data-why="속도 문제는 없습니다. 문제는 고액 오차입니다.">学習が遅くなる</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q2-3" data-ok="1" data-ex="exp(로그 평균) = $8,955 는 평균 $13,279 보다 중앙값 $9,386 에 가깝습니다. 그래서 MAE 는 좋아지고 합계(적립금)는 모자랍니다. 2부에서 보정합니다."><p class="qt">Q3. 最終モデルを対数の金額で学習し exp で戻すと、MAE は $2,470 → $2,139 に減りましたが、過小推定は 19.4% → 24.3% に増えました。正しい解釈は?</p><div class="opts"><button data-i="0" data-why="고액 MAE($3,612 → $4,635)와 평균 편향(−$533)이 나빠졌습니다. 숫자 하나로 고르지 않습니다.">MAEが減ったので、対数は無条件に良い</button><button data-i="1">戻した予測は平均より中央値寄りなので、典型的な顧客はよく当たるが、平均的には低めに見積もる</button><button data-i="2" data-why="로그는 행도 금액도 그대로 두고 학습할 때 눈금만 바꿉니다.">対数変換は行を消すことと同じ</button></div><p class="fb" aria-live="polite"></p></div></div></div></section><section class="part" id="practice"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">7</div><h2>実務へつなぐ<span class="en">From page to Colab</span></h2><p>外れ値に出会ったときの手順と、このページの数字を作ったコード。</p></div><div class="body"><div class="tblwrap"><table><thead><tr><th>段階</th><th>やること</th><th>このデータでは</th></tr></thead><tbody><tr><td>1. 数える</td><td>IQR などで表示だけする</td><td>charges 139行、bmi 9行</td></tr><tr><td>2. 問う</td><td>入力ミスか、実際にありうる値か</td><td>BMI 53 · 医療費 $63,770 いずれも可能な値</td></tr><tr><td>3. 誰が引っかかったか</td><td>引っかかった行の特徴を見る</td><td>97.8% が喫煙者 → 消すと隠れた手がかりも消える</td></tr><tr><td>4. 直す</td><td>誤りだけ直す。目的変数は切らない</td><td>完全重複の1行だけ除く</td></tr><tr><td>5. 測り直す</td><td>処理は学習だけに、比較は手をつけていない検証で</td><td>そのまま残すのが高額の誤差は最小</td></tr></tbody></table></div><p>初心者版(e2)は、ダイヤル IQR_K を変えて引っかかる人数と四つの処理の検証点数をすぐ見られます。正式コード(f2)は線形回帰まで含め、このページのすべての表を作ります。</p><div class="codebox"><div class="tabs" role="tablist"><button role="tab" data-src="src-e2" data-info="초보용 · def·for·if·들여쓰기 없음 · 다이얼: IQR_K, TOP_SHARE">e2.py</button><button role="tab" data-src="src-f2" data-info="정식 코드 · common.py 필요">f2.py</button><button role="tab" data-src="src-common" data-info="공통 코드 · 1부와 2부가 같은 파일">common.py</button></div><div class="tools"><span></span><button class="btn small" data-act="copy">コピー</button><button class="btn small" data-act="py">.py をダウンロード</button><button class="btn small" data-act="nb">.ipynb をダウンロード</button></div><pre><code></code></pre></div><script type="text/plain" id="src-e2" data-file="e2.py" data-formal="0">
+# AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル · 初心者版コード e2.py
+# 2編「捨てずに守る: 重複 · 外れ値 · 対数」
+# 関数・繰り返し・if文・インデントなしで、上から下へ読みます。一番上の [ダイヤル] の行だけを変えて再実行してください。
+
+# ① ダイヤル
+IQR_K = 1.5          # [ダイヤル] IQR の重み (1.0 ~ 3.0)。大きいほど外れ値として引っかかりにくい
+TOP_SHARE = 0.10     # [ダイヤル] 高額とみなす割合 (0.10 = 上位10%)
+
+# ② データ読み込み · 重複の確認
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import GradientBoostingRegressor
+raw = pd.read_csv("https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv")
+print("duplicate rows:")
+print(raw[raw.duplicated(keep=False)])
+print("missing values:", raw.isna().sum().sum())
+df = raw.drop_duplicates().reset_index(drop=True)
+print("rows after dropping the duplicate:", len(df))
+
+# ③ 外れ値検出 (全体データで数えるだけ)
+q1 = df["charges"].quantile(0.25)
+q3 = df["charges"].quantile(0.75)
+upper = q3 + IQR_K * (q3 - q1)
+flag = df["charges"] > upper
+print("upper fence:", round(upper), " flagged rows:", flag.sum(), " smoker share among flagged:", round((df["smoker"][flag] == "yes").mean(), 3))
+
+# ④ 学習/検証の分割 (1編と同じ) · ワンホット
+X = pd.get_dummies(df.drop(columns="charges"), columns=["sex", "smoker", "region"], drop_first=True).astype(float)
+y = df["charges"]
+band = pd.qcut(y, 10, labels=False)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=band, random_state=42)
+top = (y_test >= y_test.quantile(1 - TOP_SHARE)).values
+
+# ⑤ 学習データの境界 (学習データだけで計算)
+t1 = y_train.quantile(0.25)
+t3 = y_train.quantile(0.75)
+fence = t3 + IQR_K * (t3 - t1)
+keep_rows = y_train <= fence
+print("train fence:", round(fence), " train rows removed by delete:", (~keep_rows).sum())
+
+# ⑥ 同じモデルを三回: 削除 / 上限固定 / そのまま
+model = GradientBoostingRegressor(n_estimators=200, max_depth=3, learning_rate=0.05, random_state=42)
+p_delete = model.fit(X_train[keep_rows], y_train[keep_rows]).predict(X_test)
+p_cap = model.fit(X_train, y_train.clip(upper=fence)).predict(X_test)
+p_keep = model.fit(X_train, y_train).predict(X_test)
+p_log = np.exp(model.fit(X_train, np.log(y_train)).predict(X_test))
+
+# ⑦ 手をつけていない検証データで比較
+yt = y_test.values
+mae = [np.abs(yt - p_delete).mean(), np.abs(yt - p_cap).mean(), np.abs(yt - p_keep).mean(), np.abs(yt - p_log).mean()]
+mae_top = [np.abs(yt - p_delete)[top].mean(), np.abs(yt - p_cap)[top].mean(), np.abs(yt - p_keep)[top].mean(), np.abs(yt - p_log)[top].mean()]
+under = [(p_delete < yt).mean(), (p_cap < yt).mean(), (p_keep < yt).mean(), (p_log < yt).mean()]
+result = pd.DataFrame({"MAE": mae, "MAE_top": mae_top, "under_rate": under}, index=["delete", "cap", "keep", "keep + log"])
+print(result.round(3))
+
+# ⑧ 分布の図: 元の金額と対数の金額
+import matplotlib.pyplot as plt
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.5))
+df["charges"].plot.hist(bins=40, ax=axes[0], title="charges (skew %.2f)" % df["charges"].skew())
+np.log(df["charges"]).plot.hist(bins=40, ax=axes[1], title="log(charges) (skew %.2f)" % np.log(df["charges"]).skew())
+plt.show()
+</script><script type="text/plain" id="src-f2" data-file="f2.py" data-formal="1">
+"""
+AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル · 正式コード f2.py
+2編「捨てずに守る: 重複 · 外れ値 · 対数」
+何を、どの順番で：
+ ① 完全に同じ行(重複)を探し、残しておくと学習と検証に同時に入るかを確認する
+ ② 欠測の数を数える
+ ③ IQR の重み(1.0 ~ 3.0)ごとに、外れ値として引っかかる行数とそのうち喫煙者の割合を数える
+ ④ 学習データにのみ四つの処理(削除・上限固定・そのまま・そのまま + 対数)を行い、
+    同じモデル(線形・最終モデル)を学習して、手をつけていない検証268人で比較する
+ ⑤ charges と log(charges) の歪度
+ ⑥ 整理ルールごとの変わった行数
+"""
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+import common as C
+
+KS = [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+METHODS = ["delete", "cap", "keep", "keep_log"]
+
+
+def iqr_fence(s, k):
+    q1, q3 = s.quantile([0.25, 0.75])
+    return q1 - k * (q3 - q1), q3 + k * (q3 - q1)
+
+
+def treat(Xtr, ytr, method, k=1.5):
+    """学習データにのみ処理。基準(境界)も学習データだけで計算する。"""
+    lo, hi = iqr_fence(ytr, k)
+    if method == "delete":
+        keep = (ytr >= lo) & (ytr <= hi)
+        return Xtr[keep], ytr[keep], False
+    if method == "cap":
+        return Xtr, ytr.clip(lo, hi), False
+    if method == "keep_log":
+        return Xtr, ytr, True
+    return Xtr, ytr, False
+
+
+def run(verbose=True):
+    raw = C.load_raw()
+    df, info = C.clean(raw)
+    X, y = C.encode(df)
+    Xtr, Xte, ytr, yte = C.split(X, y)
+
+    # ① 重複: 残していたらどこへ行ったか (同じ規則で1,338行を分けて確かめる)
+    dup = raw[raw.duplicated(keep=False)]
+    Xr, yr = C.encode(raw)
+    a, b, _, _ = train_test_split(Xr, yr, test_size=0.2, stratify=C.strata(yr), random_state=C.SEED)
+    dup_sets = ["train" if i in a.index else "test" for i in dup.index]
+
+    # ② 欠測
+    missing = int(raw.isna().sum().sum())
+
+    # ③ IQR の重みごとの検出 (全体1,337行、検出は数えるだけ)
+    det = []
+    for k in KS:
+        lo, hi = iqr_fence(df[C.TARGET], k)
+        m = (df[C.TARGET] < lo) | (df[C.TARGET] > hi)
+        blo, bhi = iqr_fence(df["bmi"], k)
+        bm = (df["bmi"] < blo) | (df["bmi"] > bhi)
+        det.append(dict(k=k, charges_fence=hi, charges_flagged=int(m.sum()),
+                        smoker_share=float((df.loc[m, "smoker"] == "yes").mean()) if m.sum() else 0.0,
+                        bmi_flagged=int(bm.sum()), bmi_fence=bhi))
+    det = pd.DataFrame(det).set_index("k")
+
+    # ④ 処理方法の比較 (学習にのみ処理 -> 検証268人はそのまま)
+    rows, preds = [], {}
+    for mname in ["Linear", "Gradient Boosting"]:
+        for meth in METHODS:
+            xt, yt, use_log = treat(Xtr, ytr, meth)
+            mdl = C.models()[mname]
+            mdl.fit(xt, np.log(yt) if use_log else yt)
+            p = mdl.predict(Xte)
+            p = np.exp(p) if use_log else p
+            mt = C.metrics(yte, p)
+            mt.update(model=mname, method=meth, train_rows=len(yt), train_mean=float(yt.mean()),
+                      train_max=float(yt.max()), pred_mean=float(p.mean()))
+            rows.append(mt)
+            preds[(mname, meth)] = p
+    comp = pd.DataFrame(rows).set_index(["model", "method"])
+    lo, hi = iqr_fence(ytr, 1.5)
+    n_del = int(((ytr < lo) | (ytr > hi)).sum())
+    del_smk = float(Xtr.loc[(ytr < lo) | (ytr > hi), "smoker_yes"].mean())
+
+    # ⑤ 歪度
+    sk = dict(raw=float(df[C.TARGET].skew()), log=float(np.log(df[C.TARGET]).skew()),
+              mean=float(df[C.TARGET].mean()), median=float(df[C.TARGET].median()),
+              exp_mean_log=float(np.exp(np.log(df[C.TARGET]).mean())))
+
+    out = dict(info=info, dup=dup, dup_sets=dup_sets, missing=missing, det=det, comp=comp, preds=preds,
+               train_fence=float(hi), n_del=n_del, del_smoker_share=del_smk, skew=sk,
+               df=df, Xtr=Xtr, Xte=Xte, ytr=ytr, yte=yte)
+    if verbose:
+        print("① duplicate rows in raw data:")
+        print(dup.to_string())
+        print("if kept, the two copies go to:", dup_sets)
+        print("② missing values:", missing)
+        print("③ IQR detection on all %d rows" % len(df))
+        print(det.round({"charges_fence": 0, "smoker_share": 3, "bmi_fence": 2}).to_string())
+        print("④ treatments on TRAIN only (train IQR x1.5 upper fence = %.0f, %d train rows flagged, smokers %.1f%%)"
+              % (hi, n_del, del_smk * 100))
+        print(comp[["train_rows", "train_mean", "train_max", "MAE", "MAE_top10", "R2", "under_rate", "bias"]]
+              .round({"train_mean": 0, "train_max": 0, "MAE": 0, "MAE_top10": 0, "R2": 4, "under_rate": 3, "bias": 0}).to_string())
+        print("⑤ skewness charges=%.3f  log(charges)=%.3f" % (sk["raw"], sk["log"]))
+        print("   mean=%.0f  median=%.0f  exp(mean(log))=%.0f" % (sk["mean"], sk["median"], sk["exp_mean_log"]))
+        print("⑥ cleaning rules")
+        C.clean(raw, verbose=True)
+    return out
+
+
+if __name__ == "__main__":
+    run()
+</script><script type="text/plain" id="src-common" data-file="common.py" data-formal="0">
+"""
+AI（人工知能）x ビジネス #1 インシュアテック_03_回帰モデル · インシュアテック_04_回帰モデル_実戦 · 共通コード（common.py）
+文・安相善（(株)M-Robo 代表）· CC BY-NC 4.0
+
+二つのシリーズ（第1部 概念編・第2部 問題編）が同じように使うファイルです。整理の規則が二つの部で同じでなければ、数字を比べられません。
+
+役割
+ ① 健康保険の医療費データを読む（公開の学習用データ、1,338行 × 7列）
+    読む順序：自分のパソコンの data/insurance.csv → このリポジトリの raw アドレス → 原典のアドレス
+ ② 整理の規則：完全に同じ行1件だけを除く。目標値（charges）は切ったり直したりしない。
+ ③ カテゴリ変数のワンホットエンコード（drop_first）→ 特徴量8つ
+ ④ 第1部の学習／テストの分け方：charges の10分位で層化した80:20、random_state=42（data/split.csv と同じ）
+ ⑤ 基準線：全員に「学習データの平均」だけを答える
+ ⑥（任意）喫煙 × 肥満（BMI 30以上）の相互作用特徴量を作る ─ 第2部 3・4回で使う
+
+原則：データ拡張（合成の行・行の複製・正解へのノイズ付加）は使わない。原本の行だけを使う。
+"""
+import os
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split, StratifiedKFold
+
+LOCAL_PATHS = ["data/insurance.csv", "../data/insurance.csv", "insurance.csv"]
+REPO_URL = "https://raw.githubusercontent.com/adminmrobo/ai-biz-insurtech-03/main/data/insurance.csv"
+SOURCE_URL = "https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv"
+SOURCE_MD5 = "d5364d06246fb4bfa4cc7d1ee89ebd0d"
+SEED = 42
+TARGET = "charges"
+NUM_COLS = ["age", "bmi", "children"]
+CAT_COLS = ["sex", "smoker", "region"]
+BMI_OBESE = 30.0   # WHO成人肥満の基準（BMI 30以上）
+
+
+def load_raw(path=None):
+    """① 原本データを読む。path を指定しなければ、ローカル → リポジトリ → 原典の順に探す。"""
+    if path is None:
+        path = os.environ.get("INS_DATA")
+    if path:
+        return pd.read_csv(path)
+    for p in LOCAL_PATHS:
+        if os.path.exists(p):
+            return pd.read_csv(p)
+    for url in (REPO_URL, SOURCE_URL):
+        try:
+            return pd.read_csv(url)
+        except Exception:
+            pass
+    raise FileNotFoundError("insurance.csv が見つかりませんでした。")
+
+
+def clean(df, verbose=False):
+    """② 整理の規則。変わった行数を info に残す。
+
+    - 完全に同じ行（7つの列がすべて同じ）1件 → 後のものを除く
+      （同じ人が学習とテストの両方に入って、点数が膨らむのを防ぐため）
+    - charges（目標値）：高額もそのまま残す。切ったり（上限）消したりしない。
+    - bmi の IQR の外の9人（最大53.13）：人として起こりうる値なので、そのまま残す。
+    - 欠損：なし
+    """
+    n0 = len(df)
+    dup_mask = df.duplicated(keep="first")
+    dup_rows = list(df.index[dup_mask])
+    out = df.loc[~dup_mask].copy()
+    q1, q3 = out[TARGET].quantile([0.25, 0.75])
+    iqr = q3 - q1
+    tgt_iqr = int(((out[TARGET] < q1 - 1.5 * iqr) | (out[TARGET] > q3 + 1.5 * iqr)).sum())
+    b1, b3 = out["bmi"].quantile([0.25, 0.75])
+    biqr = b3 - b1
+    bmi_iqr = int(((out["bmi"] < b1 - 1.5 * biqr) | (out["bmi"] > b3 + 1.5 * biqr)).sum())
+    info = {"rows_raw": n0, "dropped_duplicate_rows": dup_rows, "rows_clean": len(out),
+            "missing": int(df.isna().sum().sum()),
+            "charges_iqr_flagged_kept": tgt_iqr, "bmi_iqr_flagged_kept": bmi_iqr,
+            "charges_changed": 0}
+    if verbose:
+        print("rule | rows changed")
+        print("drop exact duplicate | %d (row %s)" % (len(dup_rows), dup_rows))
+        print("charges IQR flagged, kept as is | %d" % tgt_iqr)
+        print("bmi IQR flagged, kept as is | %d" % bmi_iqr)
+        print("missing values | %d" % info["missing"])
+    return out, info
+
+
+def encode(df):
+    """③ X（ワンホット、drop_first）と y（charges）を作る。列の順序は固定。"""
+    y = df[TARGET].astype(float)
+    X = pd.get_dummies(df.drop(columns=TARGET), columns=CAT_COLS, drop_first=True).astype(float)
+    cols = ["age", "bmi", "children", "sex_male", "smoker_yes",
+            "region_northwest", "region_southeast", "region_southwest"]
+    for c in cols:
+        if c not in X.columns:
+            X[c] = 0.0
+    return X[cols], y
+
+
+def add_interactions(X):
+    """⑥ 喫煙 × 肥満の相互作用。喫煙者でかつBMI 30以上の人の医療費が別に跳ねるのを、直線モデルに捉えさせる。"""
+    X = X.copy()
+    X["bmi30"] = (X["bmi"] >= BMI_OBESE).astype(float)
+    X["smoker_bmi30"] = X["smoker_yes"] * X["bmi30"]
+    X["smoker_bmi"] = X["smoker_yes"] * X["bmi"]
+    return X
+
+
+def strata(y, q=10):
+    """分位による層化用の目印：金額を q 個の区間に分けた番号。"""
+    return pd.qcut(y, q, labels=False, duplicates="drop")
+
+
+def split(X, y):
+    """④ 第1部の学習／テストの分け方（charges の10分位で層化、80:20、random_state=42）。"""
+    return train_test_split(X, y, test_size=0.2, stratify=strata(y), random_state=SEED)
+
+
+def folds(y, n_splits=5):
+    """第2部の5分割：charges の10分位で層化した StratifiedKFold（shuffle=True, random_state=42）。"""
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=SEED)
+    return list(skf.split(np.zeros(len(y)), strata(y)))
+
+
+def baseline(y_train, n):
+    """⑤ 基準線：全員に学習データの平均だけを答える。"""
+    return np.full(n, float(np.mean(y_train)))
+
+
+def metrics(y, p):
+    """主指標 + 補助指標。MAE を主指標に、RMSE・R²・高額（上位10%）MAE・過小推定の割合を一緒に。"""
+    y = np.asarray(y, float)
+    p = np.asarray(p, float)
+    e = y - p
+    top = y >= np.quantile(y, 0.9)
+    ss_res = float(np.sum(e ** 2))
+    ss_tot = float(np.sum((y - y.mean()) ** 2))
+    return {"MAE": float(np.mean(np.abs(e))), "RMSE": float(np.sqrt(np.mean(e ** 2))),
+            "R2": 1 - ss_res / ss_tot, "MAE_top10": float(np.mean(np.abs(e[top]))),
+            "under_rate": float(np.mean(p < y)), "bias": float(np.mean(p - y))}
+
+
+# 最終モデル設定: 1部3編で「学習データのみ」の5-Fold交差検証(MAE)で選んだ値
+# (n_estimators 100/200/300 x max_depth 2/3/4 x learning_rate 0.05/0.1 のうち1位)
+FINAL_PARAMS = {"n_estimators": 200, "max_depth": 3, "learning_rate": 0.05, "random_state": SEED}
+
+MODEL_NAMES = ["Linear", "Ridge", "Decision Tree", "KNN", "Gradient Boosting"]
+MODEL_KO = {"Linear": "線形回帰", "Ridge": "リッジ", "Decision Tree": "決定木", "KNN": "KNN",
+            "Gradient Boosting": "勾配ブースティング"}
+
+
+def models():
+    """両方の部が共通で使う5つのモデル。標準化が必要なモデルはPipeline内で学習データにのみfit。"""
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LinearRegression, Ridge
+    from sklearn.tree import DecisionTreeRegressor
+    from sklearn.neighbors import KNeighborsRegressor
+    from sklearn.ensemble import GradientBoostingRegressor
+    return {
+        "Linear": make_pipeline(StandardScaler(), LinearRegression()),
+        "Ridge": make_pipeline(StandardScaler(), Ridge(alpha=1.0)),
+        "Decision Tree": DecisionTreeRegressor(max_depth=4, random_state=SEED),
+        "KNN": make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=10)),
+        "Gradient Boosting": GradientBoostingRegressor(**FINAL_PARAMS),
+    }
+
+
+def final_model():
+    from sklearn.ensemble import GradientBoostingRegressor
+    return GradientBoostingRegressor(**FINAL_PARAMS)
+
+
+def load_clean_xy():
+    """一行で: 読み込み -> 整理 -> X, y (元の行番号をindexとして保持)。"""
+    df, info = clean(load_raw())
+    X, y = encode(df)
+    return df, X, y, info
+</script>
+<details class="run"><summary>実行結果を見る (正式コード f2.py を実際に実行した出力)</summary><pre>① duplicate rows in raw data:
+     age   sex    bmi  children smoker     region    charges
+195   19  male  30.59         0     no  northwest  1639.5631
+581   19  male  30.59         0     no  northwest  1639.5631
+if kept, the two copies go to: [&#x27;train&#x27;, &#x27;train&#x27;]
+② missing values: 0
+③ IQR detection on all 1337 rows
+      charges_fence  charges_flagged  smoker_share  bmi_flagged  bmi_fence
+k                                                                         
+1.00        28569.0              169         0.929           47      43.11
+1.25        31547.0              156         0.962           20      45.21
+1.50        34525.0              139         0.978            9      47.32
+1.75        37503.0              107         1.000            3      49.42
+2.00        40480.0               74         1.000            2      51.52
+2.25        43458.0               51         1.000            0      53.62
+2.50        46436.0               29         1.000            0      55.73
+2.75        49414.0                8         1.000            0      57.83
+3.00        52392.0                6         1.000            0      59.93
+④ treatments on TRAIN only (train IQR x1.5 upper fence = 33240, 119 train rows flagged, smokers 98.3%)
+                            train_rows  train_mean  train_max     MAE  MAE_top10      R2  under_rate    bias
+model             method                                                                                    
+Linear            delete           950      9684.0    32787.0  4372.0    20290.0  0.5653       0.243 -2246.0
+                  cap             1069     12306.0    33240.0  4181.0    13386.0  0.7187       0.302  -845.0
+                  keep            1069     13250.0    63770.0  4212.0     8151.0  0.7479       0.354   135.0
+                  keep_log        1069     13250.0    63770.0  4693.0    13658.0  0.4344       0.399  -137.0
+Gradient Boosting delete           950      9684.0    32787.0  3573.0    14379.0  0.7215       0.302 -1457.0
+                  cap             1069     12306.0    33240.0  3106.0    10120.0  0.8023       0.272  -971.0
+                  keep            1069     13250.0    63770.0  2470.0     3612.0  0.8597       0.194   -15.0
+                  keep_log        1069     13250.0    63770.0  2139.0     4635.0  0.8568       0.243  -533.0
+⑤ skewness charges=1.515  log(charges)=-0.090
+   mean=13279  median=9386  exp(mean(log))=8955
+⑥ cleaning rules
+rule | rows changed
+drop exact duplicate | 1 (row [581])
+charges IQR flagged, kept as is | 139
+bmi IQR flagged, kept as is | 9
+missing values | 0</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>AIと一緒にもっと学ぶ<span class="en">AI tutor prompt</span></h2><p>ChatGPT・Claude・Geminiなどにそのまま貼り付けてください。[ ] の中だけ変えればよいです。</p></div><div class="body"><div class="prompt"><pre id="prompt-2"># 役割
+あなたは保険データ分析を教える親切なチューターです。私は「AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル」1部2編「捨てずに守る: 重複 · 外れ値 · 対数」を勉強しています。
+
+# 背景
+- データ: 公開学習用の健康保険医療費データ 1,338行 (https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv)
+- 列: age(年齢) · sex(性別) · bmi(体格指数) · children(子どもの数) · smoker(喫煙の有無) · region(米国内の地域4つ) · charges(年間医療費請求額、ドル = 当てる対象)
+- 完全に同じ行1件を除き、1,337行を使います。目的変数 charges は切ったり直したりしません(高額は誤りではなく裾です)。
+- 学習/検証の分割は charges の10分位で層化した80:20、random_state=42 であらかじめ決まっています(学習1,069人、検証268人)。
+- 基準線: 全員に学習データの平均だけを答える (R² = 0 付近)
+- 私のレベル: [例: Pythonは少し、統計は初めて]
+
+# お願いしたいこと
+1. 重複行を見つけ、残しておくと学習・検証の分割でどんな問題が起きるかを説明してください。
+2. IQR の重みを 1.0 ~ 3.0 に変えて、charges の外れ値として引っかかる人数とそのうち喫煙者の割合を数えるのを手伝ってください。
+3. 学習データにのみ削除・上限固定・そのまま・対数変換を適用し、手をつけていない検証データで MAE・高額 MAE・過小推定の割合を比べてください。
+4. 対数変換したモデルの予測を戻すと、なぜ平均より低く出るのかを私の数字で説明してください。
+
+# 必ず守ること
+- 記号や略語(MAE, RMSE, R² など)は初めて出るとき一行で説明する
+- データ拡張(合成行・行の複製・正解へのノイズ追加)は使わない
+- 前処理(標準化・エンコーディング)は Pipeline の中で学習データにのみ fit する(データリーク禁止)
+- 余裕分・ハイパーパラメータは学習データの交差検証でのみ選ぶ(検証データは最後に一度だけ)
+- R² だけで報告しない: MAE · RMSE · 高額(上位10%)MAE · 過小推定の割合を基準線とともに
+- 対数変換を使った場合は予測をドルに戻して評価する
+- コードは Google Colab で直接動くように、random_state=42 固定、私が変える行には # [変更] のコメント
+
+私の結果: [数字を貼る]
+私が書いた文: [貼り付け]
+
+# 回答の形式
+1) 私の数字を基準線と比べて解釈  2) 私の文で間違っている・誇張している箇所  3) 答えを先に言わず、私が自分で確かめる質問を3つ</pre></div><div class="btns"><button class="btn small" data-copy="prompt-2">プロンプトをコピー</button><button class="btn small" data-save="prompt-2" data-name="ai_prompt_2.txt">.txt をダウンロード</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>用語辞典<span class="en">Glossary</span></h2><p>たとえで先に、意味はそのあとで。</p></div><div class="body"><dl class="gloss"><div><dt>重複行</dt><dd><i>同じ記録が二枚。</i> すべての列が同じ行。学習・検証に分かれるとリークになる。</dd></div><div><dt>リーク</dt><dd><i>試験問題を先に見ること。</i> 検証データの情報が学習に混ざり、点数が膨らむこと。</dd></div><div><dt>IQR</dt><dd><i>真ん中50%の幅。</i> Q3 − Q1。Q3 + 1.5 × IQR の外側を外れ値として表示する規則に使う。</dd></div><div><dt>外れ値</dt><dd><i>飛び出した値。</i> 誤りのこともあれば本物の裾のこともある。数えることと消すことは別の仕事。</dd></div><div><dt>裾</dt><dd><i>まれだが大きな金額。</i> 右に長く伸びた分布の端。保険がまさに備える部分。</dd></div><div><dt>ウィンザライズ</dt><dd><i>天井を付ける。</i> 境界の外の値を境界値に置き換える。目的変数に使うと高額を学べない。</dd></div><div><dt>歪度</dt><dd><i>片側に偏った度合い。</i> 0なら左右対称、正なら右の裾が長い。charges は 1.52。</dd></div><div><dt>対数変換</dt><dd><i>目盛りを変える。</i> 学習時に log(金額)を使い、予測は exp で戻す。戻した値は中央値寄りになる。</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a2">講師・チューターの方は → 教育者用の解答 (2編): 解答 · 採点基準 · 講義のコメント</a>
+<div class="card"><h3>文・安相善（(株)M-Robo 代表）</h3><p class="cap">(株)M-Robo 代表。金融・保険データとAIを現場で使う方法を、ボタンを押すだけで真似できる教材にしています。</p></div></div></div></section><section class="outro" id="outro"><div class="wrap"><div class="body"><h2>お疲れさまでした！</h2><img class="scene" src="assets/s2.webp" alt="はさみを持つ主計ボットを止め、長いレシートの裾を抱える助手" width="1440" height="800" loading="lazy"><div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><ul><li>完全重複の1行だけ除く。欠測は0。目的変数 charges は<b>切らない</b></li><li>IQR × 1.5 の外れ値139人のうち97.8%が喫煙者。消すと最終モデルの高額MAEが $3,612 → $14,379</li><li>対数変換は裾を畳むだけで消さない。ただし戻した予測は中央値寄りで、平均を低く見積もる</li></ul></div></div><div class="say bomi"><div class="av" data-face="proud" aria-hidden="true"><img src="assets/av_bomi_proud.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>消すとすっきりするのではなく、高い顧客が見えなくなるだけでした。主計ボットからはさみを取り上げました。</p></div></div><div class="say fly"><div class="av" data-face="front" aria-hidden="true"><img src="assets/av_fly_front.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>ショウジョウバエ研究員</b><p>データは守れたので、次はモデルを何個連れてきますか?私は脚が六本なので、五匹までなら背負えますよ。</p></div></div></div><div class="nav-eps"><a class="btn" href="1_charges_question.html">← 前の編</a><a class="btn" href="index.html">トップ画面</a><a class="btn primary" href="3_five_models.html">次の編: モデル五つ、曲線五つ →</a></div></div></div></section></main><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物との対応、主張、未解決の問いを一か所にまとめた。検索し、項目を押して隣の関係を見て、「説明を見る」で本文に戻る。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきでファイルとしてダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使う。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "2_data_cleaning", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "2_data_cleaning", "anchor": "#tr-cap", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "ja": "すべての値を足して個数で割った値。データの中心を表す。"}}, {"id": "lab:concept/estimation", "type": "Concept", "label": {"ko": "추정", "en": "estimation", "ja": "推定"}, "page": "2_data_cleaning", "anchor": "#tr-cap", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "표본의 결과를 모집단의 값으로 쓰는 일.", "ja": "標本の結果を母集団の値として用いること。"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "ja": "プロンプト"}, "page": "2_data_cleaning", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "ja": "AIに何を作るかを伝える文章。"}}, {"id": "lab:concept/skewness", "type": "Concept", "label": {"ko": "왜도", "en": "skewness", "ja": "歪度"}, "page": "2_data_cleaning", "anchor": "#log", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분포가 한쪽으로 치우친 정도. 오른쪽 꼬리가 길면 양의 왜도, 0이면 좌우 대칭.", "ja": "分布が片側に偏った度合い。右の裾が長ければ正の歪度、0なら左右対称。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "2_data_cleaning", "anchor": "#author-sec", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "ja": "代表値"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/unbiasedness", "type": "Topic", "label": {"ko": "불편성", "en": "Unbiasedness", "ja": "不偏性"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "ja": "プロンプティング"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "ja": "ばらつき"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "ja": "教育"}, "page": "2_data_cleaning", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#tr-cap", "confidence": "medium"}, {"s": "lab:concept/estimation", "p": "lab:broader", "o": "lab:topic/unbiasedness", "anchor": "#tr-cap", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/skewness", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#log", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#author-sec", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2편 · 지우지 말고 지킨다: 중복 · 이상치 · 로그 | 인슈어테크 #3","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"인슈어테크 #3","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/estimation"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/skewness"},{"@id":"lab:concept/training-development"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#tr-cap","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/estimation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"추정","@language":"ko"},{"@value":"estimation","@language":"en"}],"skos:definition":[{"@value":"표본의 결과를 모집단의 값으로 쓰는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#tr-cap","lab:broader":[{"@id":"lab:topic/unbiasedness"}],"skos:broader":[{"@id":"lab:topic/unbiasedness"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/skewness","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"왜도","@language":"ko"},{"@value":"skewness","@language":"en"}],"skos:definition":[{"@value":"분포가 한쪽으로 치우친 정도. 오른쪽 꼬리가 길면 양의 왜도, 0이면 좌우 대칭.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#log","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"2_data_cleaning","lab:anchor":"#author-sec","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/unbiasedness","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"불편성","@language":"ko"},{"@value":"Unbiasedness","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"2_data_cleaning","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "2編 · 捨てずに守る: 重複 · 外れ値 · 対数 | インシュアテック #3", "number": "02", "series": "インシュアテック #3", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/estimation", "lab:concept/prompt", "lab:concept/skewness", "lab:concept/training-development"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/2_data_cleaning.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026). 2編 · 捨てずに守る: 重複 · 外れ値 · 対数 | インシュアテック #3. インシュアテック #3, v1.1.", "title_ko": "2편 · 지우지 말고 지킨다: 중복 · 이상치 · 로그 | 인슈어테크 #3", "series_ko": "인슈어테크 #3", "suggestedCitation_ko": "안상선 (2026). 2편 · 지우지 말고 지킨다: 중복 · 이상치 · 로그 | 인슈어테크 #3. 인슈어테크 #3, v1.1.", "language": ["ja"], "translationOf": "2_data_cleaning.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>捨てずに守る: 重複 · 外れ値 · 対数</b> · AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル</p><p>文・安相善（(株)M-Robo 代表）</p><p><b>説明用のモデルであること:</b> このシリーズは公開学習用の健康保険医療費データ(1,338行)をそのまま使います。仮想のデータを作ったりデータを増やしたりはしません。完全に同じ行1件だけを除き、目的変数(charges)は切ったり直したりしません。処理(削除・上限・対数)は学習データにのみ行い、点数は処理していない検証データ268人で測りました。</p><p><b>注意：</b>このシリーズは教育用の説明です。保険加入・保険料・保険金の審査・投資・医療についての助言ではありません。データは公開の学習用データの原本で、実際の保険会社の現在の保険料算定・審査基準を意味するものではありません。健康情報（喫煙・BMI）は説明用であり、医療上の助言ではありません。実際の保険料算定で性別・地域・年齢などの特性を使うことは、監督規定により禁止または制限されることがあります。</p><p><b>データ：</b>公開の学習用 Medical Cost（insurance.csv）データ（<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">原本 CSV</a>）· リポジトリのコピー <a href="data/insurance.csv">data/insurance.csv</a>（md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>）· 分け方 <a href="data/split.csv">data/split.csv</a></p><p><b>参考：</b>scikit-learn User Guide（Linear Models, Nearest Neighbors, Decision Trees, Ensembles, Model evaluation）</p><p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a> — 出典の例：「AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル、文 · 安尚宣（株式会社M-Robo 代表）、CC BY-NC 4.0」</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-03/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>正解です。</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>もう一度考えてみてください。</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='コピーしました';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='直接選択してコピーしてください'})}catch(e){btn.textContent='直接選択してコピーしてください'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# 共通コードのダウンロード (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+
+// ---------- 회귀용 도우미 ----------
+const fmtD=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(x,d=3)=>Number(x).toFixed(d);
+function setBarV(el,frac,base,txt){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,frac))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+Math.max(0,Math.min(1,base))*100+'% - 1px)'}}el.querySelector('.v').textContent=txt}
+// 간단한 좌표 그림: plot(cv,{h,x:[min,max],y:[min,max],xt:[...],yt:[...],xl,yl,xf,yf,draw:(c,X,Y)=>{}})
+function plot(cv,o){const {c,w,h}=prep(cv,o.h||320);const L=o.left||62,R=12,T=12,B=o.bottom||40;const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R);const Y=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-T-B);
+ c.clearRect(0,0,w,h);c.font='11px '+cssv('--f-mono');c.lineWidth=1;
+ (o.yt||[]).forEach(t=>{c.strokeStyle=cssv('--grid');c.beginPath();c.moveTo(L,Math.round(Y(t))+.5);c.lineTo(w-R,Math.round(Y(t))+.5);c.stroke();c.fillStyle=cssv('--muted');c.textAlign='right';c.fillText((o.yf||String)(t),L-6,Y(t)+4)});
+ (o.xt||[]).forEach(t=>{c.fillStyle=cssv('--muted');c.textAlign='center';c.fillText((o.xf||String)(t),X(t),h-B+16)});
+ c.strokeStyle=cssv('--line');c.strokeRect(L+.5,T+.5,w-L-R-1,h-T-B-1);
+ c.fillStyle=cssv('--muted');c.textAlign='center';if(o.xl)c.fillText(o.xl,L+(w-L-R)/2,h-6);
+ if(o.yl){c.save();c.translate(12,T+(h-T-B)/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore()}
+ c.save();c.beginPath();c.rect(L,T,w-L-R,h-T-B);c.clip();if(o.draw)o.draw(c,X,Y,w,h);c.restore();return {c,X,Y,w,h,L,R,T,B}}
+function dot(c,x,y,r,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1}
+function line(c,pts,col,lw,dash){c.strokeStyle=col;c.lineWidth=lw||2;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);c.lineWidth=1}
+const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(0)+'k':'$'+v;
+
+const D={"det":{"1.0":{"charges_fence":28569.0909,"charges_flagged":169.0,"smoker_share":0.9289940828402367,"bmi_flagged":47.0,"bmi_fence":43.11000000000001},"1.25":{"charges_fence":31546.9342625,"charges_flagged":156.0,"smoker_share":0.9615384615384616,"bmi_flagged":20.0,"bmi_fence":45.212500000000006},"1.5":{"charges_fence":34524.777625,"charges_flagged":139.0,"smoker_share":0.9784172661870504,"bmi_flagged":9.0,"bmi_fence":47.31500000000001},"1.75":{"charges_fence":37502.6209875,"charges_flagged":107.0,"smoker_share":1.0,"bmi_flagged":3.0,"bmi_fence":49.41750000000001},"2.0":{"charges_fence":40480.464349999995,"charges_flagged":74.0,"smoker_share":1.0,"bmi_flagged":2.0,"bmi_fence":51.52000000000001},"2.25":{"charges_fence":43458.3077125,"charges_flagged":51.0,"smoker_share":1.0,"bmi_flagged":0.0,"bmi_fence":53.62250000000001},"2.5":{"charges_fence":46436.151075,"charges_flagged":29.0,"smoker_share":1.0,"bmi_flagged":0.0,"bmi_fence":55.72500000000001},"2.75":{"charges_fence":49413.9944375,"charges_flagged":8.0,"smoker_share":1.0,"bmi_flagged":0.0,"bmi_fence":57.827500000000015},"3.0":{"charges_fence":52391.837799999994,"charges_flagged":6.0,"smoker_share":1.0,"bmi_flagged":0.0,"bmi_fence":59.930000000000014}},"ks":[1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0],"hist":{"raw":{"e":[0,2000,4000,6000,8000,10000,12000,14000,16000,18000,20000,22000,24000,26000,28000,30000,32000,34000,36000,38000,40000,42000,44000,46000,48000,50000,52000,54000,56000,58000,60000,62000,64000,66000],"s":[0,0,0,0,0,0,3,9,24,26,21,14,12,7,6,2,9,16,22,24,17,17,11,18,9,1,1,1,0,1,1,2,0],"n":[91,177,160,141,142,134,99,35,9,14,13,8,12,12,6,5,2,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"log":{"e":[7.0,7.15,7.3,7.45,7.6,7.75,7.9,8.05,8.2,8.35,8.5,8.65,8.8,8.95,9.1,9.25,9.4,9.55,9.7,9.85,10.0,10.15,10.3,10.45,10.6,10.75,10.9,11.05,11.2],"s":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,13,30,37,25,14,16,59,49,23,4,1],"n":[19,1,36,35,40,32,34,44,41,70,60,64,79,87,91,115,100,33,14,20,18,20,7,3,0,0,0,0]}},"comp":{"Linear|delete":{"MAE":4371.796472162213,"MAE_top10":20290.14484934515,"R2":0.5653269440587154,"under_rate":0.24253731343283583,"bias":-2246.1699226023056,"train_rows":950.0,"train_mean":9684.209738504213,"train_max":32787.45859},"Linear|cap":{"MAE":4180.773181485305,"MAE_top10":13385.565295094832,"R2":0.718669202656207,"under_rate":0.30223880597014924,"bias":-844.5079300339918,"train_rows":1069.0,"train_mean":12306.36116721609,"train_max":33239.502824999996},"Linear|keep":{"MAE":4211.513238952186,"MAE_top10":8151.264131335928,"R2":0.7479379921691851,"under_rate":0.35447761194029853,"bias":135.16729903450377,"train_rows":1069.0,"train_mean":13250.14140392797,"train_max":63770.42801},"Linear|keep_log":{"MAE":4693.229285594448,"MAE_top10":13657.515097185851,"R2":0.43438149397509696,"under_rate":0.39925373134328357,"bias":-136.752186449355,"train_rows":1069.0,"train_mean":13250.14140392797,"train_max":63770.42801},"Gradient Boosting|delete":{"MAE":3573.098402304047,"MAE_top10":14379.270201812147,"R2":0.7215270752425197,"under_rate":0.30223880597014924,"bias":-1457.1721811913867,"train_rows":950.0,"train_mean":9684.209738504213,"train_max":32787.45859},"Gradient Boosting|cap":{"MAE":3105.5605695984505,"MAE_top10":10119.538345006675,"R2":0.802291905738534,"under_rate":0.27238805970149255,"bias":-971.3797355316825,"train_rows":1069.0,"train_mean":12306.36116721609,"train_max":33239.502824999996},"Gradient Boosting|keep":{"MAE":2470.1686448255214,"MAE_top10":3611.791396904857,"R2":0.8597376297463022,"under_rate":0.19402985074626866,"bias":-14.691477422502865,"train_rows":1069.0,"train_mean":13250.14140392797,"train_max":63770.42801},"Gradient Boosting|keep_log":{"MAE":2138.6995734151683,"MAE_top10":4634.507178866366,"R2":0.8567909738183217,"under_rate":0.24253731343283583,"bias":-533.2142159398842,"train_rows":1069.0,"train_mean":13250.14140392797,"train_max":63770.42801}},"pred":{"Linear|delete":[4714.99,6885.81,23611.12,10567.71,6496.4,10999.17,9729.14,6079.9,5950.24,11950.44,14006.93,25758.91,6047.96,2257.46,5967.4,23659.39,12204.97,11954.25,2017.49,3429.61,20577.89,24527.09,11870.84,2624.0,11075.04,4758.16,3050.62,10174.89,23126.98,5571.0,7807.27,2545.37,3730.96,13500.15,3344.13,6535.48,10675.56,10083.87,3216.89,22298.58,8481.01,16491.98,25818.92,11394.24,13074.99,9495.0,27586.71,3970.85,21189.5,2687.09,15132.89,27108.23,12216.46,5955.97,6913.36,18488.61,6311.65,4012.6,2458.38,8037.1,4088.44,9305.77,12140.36,2599.98,9367.09,6538.43,7561.28,24512.97,6559.86,2826.51,16671.13,4844.28,7758.88,11855.18,10603.79,10728.72,13274.57,4162.09,12761.73,3186.06,3185.56,5357.94,2221.75,3636.32,6765.93,11989.9,20844.35,8751.69,7252.35,17622.67,4038.67,8958.55,22885.41,8459.14,3874.37,13935.5,2599.08,15637.45,11529.36,10175.23,17893.52,10993.65,13566.57,11755.51,7844.61,4966.76,11870.29,4603.32,25481.03,25528.08,3762.25,11691.8,9889.13,7365.2,7943.31,2416.9,14226.28,13719.7,4682.08,6209.78,8924.77,12716.73,9224.98,13844.54,8273.94,10202.86,1902.82,23239.91,13666.91,21649.46,19632.32,18415.84,13167.08,7502.82,10044.95,6979.07,10550.43,12072.65,5523.89,9468.85,12376.83,27948.7,2540.02,5055.88,8024.18,11890.48,3331.49,8209.62,11864.27,15085.58,22264.88,11101.91,13566.96,14103.97,8889.94,12192.52,9360.41,7261.89,2133.06,9500.03,3453.81,8958.99,23421.15,12980.64,3475.58,14050.02,20934.08,12577.56,16319.48,4180.71,9185.05,12539.35,9229.06,18880.74,11297.57,23666.27,6080.8,4931.02,19557.16,6429.61,8236.5,10690.23,4087.25,13375.16,13489.65,6620.68,7286.93,17802.69,27115.95,12611.04,10404.44,11101.06,20102.94,17217.17,6626.65,9807.35,11310.96,9554.05,4663.72,15087.42,8850.55,7015.93,27184.75,8472.72,12512.09,3938.36,3960.42,15203.25,5559.4,2223.28,2489.98,26508.32,3170.33,22496.24,27539.17,6009.71,9943.66,8436.14,11829.79,26514.93,11310.57,17483.25,5651.15,2778.47,17555.97,2518.07,7164.86,6322.97,10629.98,17093.5,11585.8,15085.6,12530.04,5735.52,12130.2,7654.58,13356.67,4986.04,4323.45,22547.21,1922.88,23841.73,8651.67,6481.52,8707.04,12036.37,13435.82,11765.87,9944.86,2818.17,7578.27,21026.23,20638.72,11892.42,18182.15,17369.25,15830.14,24670.93,20595.82,5248.04,22843.27,10795.99,10793.8,11122.24,20233.67,4785.45,12538.5,11021.38],"Linear|cap":[4936.14,5907.48,30496.03,10942.19,6381.26,9840.47,10692.26,4758.9,6683.88,11104.77,12006.74,33458.27,6499.35,3166.54,5943.31,31090.07,12268.05,13177.02,818.63,3491.2,27999.88,32088.88,11694.21,3309.84,10845.0,5485.86,2983.53,9333.82,29425.56,6212.07,7820.98,1877.04,4107.24,11794.29,4813.04,6693.61,9398.58,10187.07,3599.83,26903.79,8086.7,23377.75,31907.24,11129.19,11775.39,8759.1,32492.61,2360.02,28468.53,3002.62,14326.88,32458.39,10254.52,6530.98,8219.57,26883.56,6742.99,4595.69,822.25,8036.22,5466.07,9908.71,11712.28,2112.21,9437.47,6708.06,7538.76,29757.52,7059.87,4198.19,23022.72,6916.42,8328.33,11623.02,10676.59,12698.1,12731.16,4109.55,12175.31,3531.4,3361.37,6497.73,2766.01,3637.93,7053.01,12561.76,26294.03,8396.84,7218.66,25071.23,5752.7,10023.25,27223.31,7804.52,3337.89,13596.16,2389.1,24761.34,10280.72,9484.37,25456.65,11837.41,12335.92,12436.76,8250.52,4905.01,11274.08,4605.75,31889.85,31123.76,2434.24,10078.91,10034.32,7866.23,7903.39,4626.46,12260.52,13722.05,7627.02,5979.14,7771.95,13259.92,10426.68,12941.02,8918.84,8631.73,3024.7,28392.56,13531.43,27231.91,24606.66,24888.22,14850.06,7340.61,8376.19,6455.47,12005.5,11495.05,3626.16,10481.22,12129.05,34637.6,3603.5,5754.83,7631.99,11885.93,5661.18,8171.8,11857.03,15699.8,30768.53,10806.45,13248.21,13005.72,9489.39,12443.96,9880.2,7521.56,2054.26,9563.86,3528.14,7950.89,27776.32,13266.51,4838.18,12638.56,28290.2,11845.93,23631.0,4970.31,7982.99,11642.53,10746.57,26302.17,10414.9,27990.11,4482.01,4997.31,23963.84,5965.49,8856.55,9225.8,3050.48,12634.18,14172.13,5369.16,7626.5,23376.07,32398.14,12252.32,10747.34,8693.29,25742.35,23701.14,7609.34,9462.18,11437.72,9023.07,5195.07,22868.87,8980.12,6733.15,31540.44,10887.6,11023.48,4796.4,2957.25,21776.37,7203.91,1759.98,4168.74,30998.76,3441.6,27897.5,34084.39,6194.82,8790.25,8208.24,10961.61,33254.02,10750.83,23875.67,5212.29,2733.01,24375.12,4436.5,6089.93,6777.25,10788.02,23265.42,11177.98,22851.49,11627.39,7706.87,11555.17,8635.8,12545.04,5374.47,3105.54,28231.59,3215.96,29455.54,9501.67,6031.87,10107.72,11776.65,11401.99,10637.77,10625.67,4058.47,8193.72,25683.87,25787.07,11766.11,27201.19,23014.38,21296.28,30964.32,28037.0,5684.55,28783.86,10252.0,9872.02,10866.62,26379.15,5598.73,13384.86,12028.17],"Linear|keep":[4123.53,4490.25,36123.17,11686.06,5774.58,9197.42,11724.0,3447.59,6631.02,10990.6,11388.94,40118.18,6263.91,2690.04,5616.21,37057.15,13103.06,14885.92,-1374.02,2432.17,33417.86,38489.37,11909.05,2751.62,10736.58,5466.37,1893.51,9060.97,34276.39,6157.72,7638.32,352.83,3418.23,11622.42,4945.2,6371.71,8714.62,10646.97,2815.53,30294.88,7825.89,27828.63,37200.34,11537.14,11667.13,8595.2,37499.3,282.98,33798.76,2005.66,15086.77,37618.85,9374.84,6527.0,8798.61,32592.7,6608.6,4134.82,-1814.69,7697.23,5545.81,10583.95,12079.42,499.3,9668.61,6400.27,7393.87,34261.29,6906.59,4211.27,26956.53,7918.25,8681.17,12217.74,11275.35,14591.59,13131.57,3405.45,12493.83,3014.99,2347.88,6697.81,2038.09,2751.4,7066.8,13646.8,30028.53,8283.15,6637.27,29964.77,6365.82,10917.12,30350.25,7388.49,1877.19,14260.01,1250.03,30664.09,9857.49,9210.7,30496.89,12957.56,12145.21,13635.18,8329.96,4100.14,11504.65,3876.8,37473.43,36134.62,663.07,9505.03,10420.82,8110.82,7786.23,5297.88,11902.92,14630.95,9256.69,5102.38,6611.65,14649.09,11430.96,13438.66,9372.45,7676.91,2681.55,32259.03,14552.11,31356.37,27744.14,29168.24,17197.59,7255.24,7162.12,5725.11,13538.43,11359.88,1429.86,11440.39,12875.05,40838.9,3362.31,5593.09,7213.84,12735.42,6585.17,8170.37,12513.7,17430.21,37516.74,10897.15,13951.37,13086.23,9878.1,13183.16,10538.82,7494.55,684.13,9836.54,2657.55,7039.24,31150.15,14262.33,4999.96,12324.9,33575.7,12235.79,28157.16,4801.93,6895.26,11758.16,11766.6,31230.61,10117.75,31324.53,2696.86,4417.34,26560.79,4875.0,9035.18,8156.74,1334.05,12868.03,15711.03,3854.1,7785.28,26854.91,37620.15,12883.63,11223.14,7477.63,29548.48,27965.73,7929.62,9254.44,12124.75,8799.33,4902.19,27537.71,9096.59,6268.69,35862.46,12764.98,10464.93,4690.23,1210.52,25480.28,7942.62,122.18,4449.56,35454.58,2807.82,32311.59,40055.15,5680.49,8249.36,8034.01,10900.13,39058.87,11032.92,27759.15,4414.29,1483.7,28794.91,4918.72,4887.67,6725.67,11087.0,27040.75,11638.17,27507.24,11674.6,8833.87,11853.98,9152.16,12647.61,5192.23,1287.34,32520.58,3016.67,34060.02,9978.58,5326.3,11473.89,12281.88,10763.97,10598.29,11403.17,4016.3,8643.15,28930.32,29444.97,12141.89,33393.21,26569.39,24098.75,36113.45,33589.77,5094.71,33406.03,10438.06,9563.73,11113.39,30718.92,5778.19,14809.84,13348.81],"Linear|keep_log":[4690.55,5271.46,42493.14,8479.96,5201.79,9339.34,8176.56,4268.97,4961.63,10989.32,12783.65,58430.89,4893.39,2823.97,4375.04,44174.55,11405.05,10820.7,2505.87,3096.55,27587.19,50986.33,11179.23,2795.08,10637.3,4235.86,2848.1,7736.71,38072.36,4748.91,6104.63,2597.79,3393.56,11975.63,3512.94,5479.88,9692.34,8442.06,3156.01,31138.45,6541.88,15168.39,55709.23,9982.52,11964.73,7158.96,65605.33,3119.79,32434.31,2826.42,16955.69,62934.71,10554.22,4753.86,5621.91,22850.26,5053.04,3677.37,2455.61,6761.41,4150.32,7658.36,10657.61,2836.03,7392.13,4996.64,5873.4,44750.48,5613.63,3140.96,15130.69,4411.5,5754.48,10307.48,8777.74,10467.09,12642.64,3381.06,12101.32,3105.41,3010.16,4321.75,2841.25,3362.8,5496.09,12157.28,27440.25,6591.14,6241.12,18473.66,3732.08,8126.57,39943.7,6218.94,3190.71,14341.97,2685.03,14550.4,9338.03,8335.6,19319.72,10045.9,12554.1,10731.28,6298.34,3946.94,10485.81,3563.75,53181.24,50238.18,3071.42,9950.58,8525.94,5880.46,6091.21,3203.51,13107.69,13290.26,4385.02,4829.5,6972.24,12969.15,8241.21,12741.02,6425.87,8105.04,2584.94,40027.29,14293.0,29003.64,22234.04,18631.5,14301.48,5570.6,7764.37,5436.53,9758.75,11629.63,3858.26,8167.5,10728.76,77915.57,3059.3,4291.55,6351.64,10149.3,3385.04,6120.58,11165.31,17221.15,37150.22,9320.21,12908.98,14496.66,7155.95,13132.6,7796.46,5897.87,2715.09,7640.59,3296.98,6610.31,36777.49,12156.76,3274.62,14675.68,29576.14,10746.57,15238.78,3506.04,6979.97,12069.4,8725.3,23658.61,9571.45,39291.98,4509.05,4055.45,22033.97,5581.49,7286.4,8803.57,3505.68,12145.29,14609.4,4829.53,5935.01,16766.95,62659.92,12153.07,8746.12,8195.35,24148.94,16441.95,5129.29,8491.98,9294.58,7341.97,3947.9,13132.38,7124.2,5358.2,59329.03,7536.4,12072.05,3508.83,3392.01,12485.07,4620.89,2560.99,2990.0,55015.65,2990.44,32748.16,74483.7,4647.41,7965.05,6464.67,10615.26,69559.61,9064.33,16623.68,4506.96,2931.23,18235.66,3042.09,5097.03,4902.65,9854.58,15189.07,9505.02,13117.66,12454.98,5062.75,10892.5,6515.0,13302.78,3894.4,3588.94,34972.72,2617.03,43013.79,7733.78,4921.2,7449.1,10755.45,12869.26,9668.08,8334.72,3213.79,5888.61,25222.29,27400.07,11225.69,22176.86,15541.68,12490.0,47383.14,27639.78,4820.31,36839.81,8995.17,9136.96,9626.0,26495.12,3998.9,12509.69,9845.8],"Gradient Boosting|delete":[5333.7,7213.64,26221.13,12495.24,6888.72,10736.19,10352.08,5636.7,7498.59,11780.99,14415.86,30210.82,5595.09,2456.6,4256.89,24357.37,11444.59,12755.59,13545.77,2675.36,28798.93,25306.77,11682.87,2293.02,8841.52,7599.6,3403.34,10610.76,24941.49,4465.48,7335.06,2400.06,3829.5,14696.11,4233.89,9442.39,8938.0,9962.06,3829.5,20646.84,8133.69,29596.93,27110.58,11180.85,14920.66,9516.55,27717.43,5556.91,26682.19,3072.6,16013.37,28335.01,11722.2,4852.71,5169.24,30218.05,5233.1,4065.23,1495.9,7516.45,4829.41,9750.44,13142.91,2321.52,10404.34,4712.8,7594.55,23188.4,5740.16,3598.17,18078.24,6957.09,6535.98,12552.56,10957.76,7911.85,14903.4,3839.64,13606.2,3754.93,5204.34,4554.13,6311.98,6718.78,7574.98,12191.49,20195.02,7668.65,7504.62,28971.66,3576.07,6778.91,26922.5,7432.69,4552.8,13515.87,2330.31,28330.35,11657.56,9914.62,31242.36,12606.94,15446.82,11549.84,6669.59,4551.71,11728.08,3494.48,30001.69,26553.19,2107.35,11560.41,10876.62,6766.16,6365.38,3241.45,17554.77,13753.25,3123.06,7173.95,8320.11,13430.59,8191.05,13376.98,7125.07,9699.8,2720.02,21859.49,13554.72,21321.03,18245.45,18567.03,13503.43,5612.39,9087.32,5413.94,9722.91,11613.06,3953.58,11770.22,11694.0,30828.8,3036.36,4057.6,7937.88,11321.35,5308.43,6793.2,11491.87,14056.04,23544.63,11226.33,15081.26,17650.23,7925.01,11090.65,8561.65,7104.67,2995.69,9176.24,4815.14,7879.31,20176.85,11861.23,3860.5,14269.34,32325.0,11787.28,28951.37,3794.26,8655.72,12175.94,7479.22,33114.14,11924.91,20312.58,4963.29,8046.73,16796.16,6051.57,7365.45,9718.01,3201.55,13212.1,13025.22,5294.26,7670.91,17841.06,27258.5,13890.47,9949.03,9945.75,19692.87,29662.26,5155.46,9845.9,12768.41,10359.36,4672.7,29471.72,8771.87,6637.98,26895.56,6462.64,11929.1,4018.39,6928.99,17519.22,4055.04,4170.07,5842.31,26389.16,2998.03,22285.97,32512.7,5336.67,8938.0,7388.9,12196.28,27357.85,11458.52,17764.16,8367.2,5721.84,29164.27,2831.98,6093.11,5428.41,8969.47,17273.75,11500.09,29471.72,12089.74,3951.12,11728.08,6984.89,13895.2,3863.99,3201.55,21359.94,2467.75,23697.96,9159.12,4907.72,7611.95,13721.04,12237.09,12370.03,9800.9,2798.98,6312.78,18934.71,18496.32,12063.17,28946.08,16643.22,13852.53,25522.76,28940.52,7379.81,23661.5,11226.46,11009.89,11800.01,19996.13,4253.19,14465.11,10127.6],"Gradient Boosting|cap":[6631.68,7284.99,33474.63,12245.69,6790.87,10780.67,10316.71,5728.49,8612.51,11892.41,14508.03,33537.68,5493.71,2276.91,3851.73,32467.17,12064.83,12117.19,12451.7,2706.55,32422.4,32825.64,11685.42,2384.24,8824.05,7209.28,3545.22,10418.58,33021.34,4505.55,6792.91,3177.21,3600.44,15005.89,4273.11,8910.22,9043.21,10119.6,3600.44,21092.69,8013.86,32351.57,33303.63,11228.54,15281.74,9563.95,27150.57,4441.01,32570.35,2548.0,16678.63,27424.16,11519.31,5433.42,4913.4,33255.77,5359.07,3933.67,2038.83,7258.56,5059.48,9506.11,13145.49,2120.64,10301.02,4593.57,7097.47,23834.77,5834.69,3854.18,18670.58,6143.82,6990.48,12735.38,10943.55,7813.22,15955.84,3930.12,13728.72,3481.85,2743.35,4798.5,5411.69,6219.87,7144.96,13038.1,19773.16,7354.57,7701.49,32392.32,4058.54,7230.14,22047.88,7446.46,4040.9,13807.97,2479.33,32632.52,11155.57,9870.07,32228.51,12997.2,15550.48,12091.23,6758.42,4392.47,11638.79,3799.17,34510.11,26420.39,2503.03,11366.58,10663.18,7069.04,6562.34,2502.98,14757.18,13980.74,3536.48,6906.0,8558.12,13356.13,8371.64,13787.48,7402.88,9700.16,3112.42,20099.12,13684.26,21566.19,17698.87,20246.58,14344.56,5279.51,8518.63,5175.74,9938.61,11542.66,4328.75,11137.25,11950.25,33956.81,3255.39,4111.29,8080.32,11133.56,4663.68,6716.97,11039.96,14137.88,32738.48,10808.06,15393.1,17853.8,7960.32,11394.97,8745.85,6565.12,2657.47,9320.22,4926.82,7764.2,21009.33,12142.96,4239.6,14243.28,34683.13,11658.86,32206.13,6246.42,9136.38,12242.26,7261.28,35332.82,11889.99,21158.2,4827.62,7059.13,20540.9,6213.12,7963.53,10413.06,3380.79,13443.6,12932.69,5336.08,7647.42,17338.14,26658.05,13773.48,9915.26,9946.26,19243.73,32499.97,5308.21,10407.71,13466.03,10299.57,5016.71,32219.78,9076.89,6692.65,28105.03,6602.97,12260.31,4653.9,7668.05,18094.09,4660.51,3931.53,3874.19,26260.92,2491.94,23489.45,36422.48,5411.0,8704.99,7255.6,12565.19,33245.53,11211.6,18185.82,7824.7,5595.01,32182.02,2911.76,6001.82,5600.96,8973.82,17227.18,11294.92,32383.59,12017.1,3676.89,11869.11,7446.95,13637.24,4011.95,3380.79,21328.62,2857.99,25105.99,8632.83,4684.82,6731.42,13360.53,12194.31,12087.86,9681.69,2957.7,6547.53,18015.07,18482.43,12138.41,33516.63,16900.76,14441.97,32953.58,32198.99,7736.15,25197.29,10789.95,11029.13,11622.47,19286.89,4699.91,15284.91,10480.35],"Gradient Boosting|keep":[6487.34,7602.21,44313.5,11929.8,6985.94,10666.9,11704.58,5325.16,7156.79,11726.37,14264.18,47984.05,5545.91,2412.16,4269.15,44589.75,12278.48,12281.3,8440.43,2634.36,41148.14,46046.41,11712.96,2157.36,9066.31,6845.84,3416.35,10294.82,41890.27,4680.91,6995.55,3273.19,3674.91,15281.91,4562.32,7535.16,9008.86,10192.65,3674.91,22566.8,8062.01,34566.34,43988.9,11443.63,15468.67,9758.79,27831.0,8155.56,40640.62,2780.66,17111.44,29319.6,11372.55,5211.31,4922.63,39446.27,5520.24,4232.95,2008.98,7357.33,5214.32,9676.09,14250.32,2318.01,10256.21,4622.43,7355.29,24251.96,5836.86,3924.19,18485.92,6255.56,6697.7,12753.47,11189.72,7760.76,16190.77,4104.49,13928.2,3674.91,7116.1,4956.18,4259.99,5747.72,7236.49,13297.71,19838.17,7531.13,7967.0,38939.09,3542.78,7308.56,20176.67,7445.49,7710.12,13686.73,2323.62,37794.24,11114.65,9963.75,40162.18,13800.69,15279.73,12290.64,6554.06,4540.65,11811.02,3922.08,45699.12,27733.93,2191.99,11697.25,10542.3,6920.23,6436.36,2986.19,15116.52,14178.43,3495.47,7138.89,8561.49,13772.52,8452.58,14035.73,7203.03,9130.85,2791.57,20774.13,13933.13,21699.36,18179.37,19763.74,14421.47,5649.05,9032.41,5336.92,9951.56,11636.58,4103.72,11878.51,12011.33,48700.37,3135.35,4479.09,7295.95,11454.03,4520.22,6545.86,11637.32,13648.95,50486.33,11151.67,15676.82,17665.75,7865.32,11625.09,8708.34,6726.18,2737.18,9418.64,4192.66,7480.14,22245.64,13061.48,4144.99,14205.6,43575.57,11814.32,34374.78,5111.79,9075.32,12403.03,6881.49,38333.44,11737.28,22387.1,5166.89,6806.14,17761.02,6193.36,7642.08,9443.41,3447.94,13616.63,13049.34,5179.22,7511.61,17416.64,28651.45,13972.62,9892.56,10261.62,19374.23,35266.23,5745.37,9594.11,12104.19,10191.64,4817.27,36344.96,9258.84,5935.08,27585.0,6285.18,12424.81,4069.76,6619.82,17254.95,4236.85,4074.79,5652.37,27099.95,2780.66,24504.28,47998.45,5924.77,9068.55,7275.2,12517.67,46334.6,11424.73,18010.21,8756.01,5248.6,34639.87,2745.79,5950.63,5627.51,8734.89,17118.59,11508.04,36416.14,12221.41,4243.59,12038.07,7466.48,13739.63,4279.18,3447.94,21967.98,2580.32,24541.55,8454.67,4871.03,7671.34,13508.84,12458.66,11978.73,9983.25,2924.09,6430.79,19147.8,18538.21,12095.44,38300.77,16805.45,14673.75,41728.67,41984.23,7371.42,25479.82,10951.39,10808.49,12020.88,19692.37,4672.51,15766.93,10621.39],"Gradient Boosting|keep_log":[5310.12,5954.56,44175.15,10961.34,5936.08,10160.75,9650.41,4045.14,7281.64,10851.61,13990.86,49342.13,4603.39,1718.65,4150.77,42106.83,11872.95,11877.13,4405.4,2080.97,38913.8,44934.44,10888.33,1679.56,8851.73,5556.69,2610.56,9629.94,41358.92,4495.63,6808.05,1782.2,2608.94,13825.51,3406.78,5627.13,8705.26,9290.9,2701.74,21696.33,7539.39,36314.95,43080.22,11311.52,14694.92,8379.08,26620.16,3937.74,38333.8,2010.97,15786.56,28254.81,11341.39,4427.81,5174.97,49313.76,5315.02,3150.19,1778.0,6378.76,3803.77,8597.54,12944.44,2036.62,9416.76,4191.74,6964.74,24532.9,5192.61,2842.12,18698.61,4309.38,6335.62,11559.51,10169.95,8171.61,14541.31,2978.04,12957.96,2568.67,1954.5,3932.24,2239.07,4938.85,6339.55,12882.7,19404.06,7293.76,6917.87,37642.28,3127.34,7370.84,20597.59,7249.22,2973.29,13167.96,1782.2,32876.77,11186.21,9183.61,38664.47,11645.67,14559.63,11951.2,6324.0,3734.87,12091.2,3333.03,60689.67,27593.42,2456.02,11903.23,9806.27,6839.03,6386.77,2139.54,16524.2,13409.74,2878.65,5972.97,7533.79,13415.36,8377.27,13207.73,6686.44,9056.61,1742.45,21386.31,13283.02,20892.04,18963.14,19047.88,13398.82,5664.78,8789.05,5677.01,9650.08,11831.36,3947.35,9967.12,11663.68,49377.98,2353.21,4114.53,7346.75,11081.44,2797.3,6653.34,10862.83,14450.21,49827.17,10241.93,13891.08,18272.96,7481.48,11343.89,8189.74,5814.45,2025.97,8198.73,3360.63,7322.74,21570.61,14995.81,2686.04,13503.96,44013.49,11803.67,30115.89,2728.25,8034.79,11741.64,6882.89,43438.26,10935.55,21982.48,5153.95,5645.65,18057.51,5689.28,6694.41,9198.4,3127.76,13180.04,13041.86,4945.43,6260.03,17636.87,27596.07,13186.15,9263.94,9973.78,19205.8,36332.0,5501.65,9239.02,14928.39,9713.27,3987.1,33403.48,8408.36,6571.17,28112.39,6666.89,12618.41,3203.13,5063.37,17191.66,4134.21,2374.46,2597.3,25690.21,1933.48,24041.77,53947.26,4680.15,8290.61,6959.58,11624.81,48968.82,11214.44,17774.37,7310.17,3919.5,33138.42,2003.58,5786.26,5856.2,8473.98,15793.0,11081.44,33403.48,11824.25,4255.24,12091.2,6816.1,13436.24,3746.45,3127.76,22578.41,1729.88,25234.57,7299.49,5340.85,6804.38,12128.54,13261.5,11663.38,8598.13,2254.87,5977.22,18663.74,19022.66,11424.51,37094.04,16522.98,14288.19,41421.68,40068.21,6737.17,25748.96,10377.59,10288.13,11217.6,19863.57,3594.75,14441.36,10751.84]},"yte":[4687.8,5209.58,42969.85,9140.95,11737.85,9095.07,8457.82,4134.08,4449.46,19749.38,13616.36,48675.52,18903.49,1526.31,3866.86,44202.65,11848.14,10982.5,1728.9,2104.11,39871.7,45702.02,10141.14,16586.5,9222.4,3579.83,1815.88,8601.33,39556.49,4149.74,6282.23,1628.47,2459.72,13012.21,2416.95,5152.13,8965.8,8116.27,2203.74,18767.74,6455.86,36898.73,43813.87,10704.47,13451.12,7421.19,28950.47,2775.19,40103.89,1712.23,15019.76,28868.66,12032.33,4151.03,4667.61,40904.2,4751.07,2904.09,1694.8,6113.23,3443.06,7345.73,12146.97,2103.08,8116.68,4347.02,5910.94,23807.24,5253.52,1826.84,17560.38,3238.44,5699.84,10461.98,8765.25,8944.12,12925.89,2523.17,11881.97,2128.43,1967.02,3268.85,1744.46,22493.66,4922.92,11163.57,19362.0,6664.69,24671.66,36197.7,2480.98,7371.77,19023.26,6389.38,2395.17,13019.16,1632.56,39722.75,11345.52,8515.76,36837.47,10085.85,12913.99,11362.75,5594.85,3213.62,11455.28,2867.12,52590.83,27533.91,2527.82,10156.78,8551.35,5649.72,5976.83,1759.34,14349.85,13143.34,2927.06,4435.09,6985.51,33471.97,7740.34,13770.1,6289.75,9182.17,1135.94,21659.93,12643.38,38245.59,16657.72,19350.37,13063.88,5272.18,8605.36,5472.45,9391.35,10407.09,3732.63,8068.19,11353.23,49577.66,1880.49,3659.35,6496.89,10601.63,1837.28,6185.32,10269.46,14901.52,45863.21,9288.03,27000.98,14988.43,6600.21,11299.34,7261.74,5425.02,1837.24,7633.72,18955.22,6858.48,19594.81,11944.59,1986.93,13047.33,39774.28,11735.88,34472.84,2497.04,7173.36,11085.59,19496.72,38511.63,9447.25,19798.05,4766.02,3537.7,15006.58,5615.37,6653.79,8891.14,3208.79,30260.0,30063.58,4718.2,5327.4,16577.78,29141.36,11187.66,8334.59,9644.25,18972.49,33907.55,12404.88,8615.3,20781.49,8444.47,18218.16,34828.65,7441.05,5383.54,27037.91,6356.27,12094.48,2473.33,3180.51,16232.85,18963.17,1711.03,1631.82,25678.78,1906.36,21774.32,47896.79,20277.81,8017.06,6500.24,35160.13,46255.11,9869.81,35147.53,4189.11,2304.0,34838.87,1633.96,4992.38,4646.76,8538.29,17043.34,24476.48,34779.61,11015.17,3989.84,11842.44,6082.4,12096.65,3062.51,3378.91,22331.57,1137.47,24520.26,6551.75,4883.87,6373.56,10928.85,12475.35,10355.64,12797.21,2020.18,5377.46,17179.52,18765.88,10043.25,42112.24,15817.99,13747.87,41919.1,40419.02,4561.19,23568.27,8930.93,9861.02,10436.1,20745.99,3021.81,12347.17,20630.28],"skew":{"raw":1.5153909108403483,"log":-0.08983863481292871,"mean":13279.121486655948,"median":9386.1613,"exp_mean_log":8954.644321482256}};
+
+
+// ---------- 이상치 탐지 · 히스토그램 ----------
+let HV='raw';
+function curK(){return Number(document.getElementById('k-dial').value).toFixed(2).replace(/0$/,'')}
+function detRow(){const k=Number(document.getElementById('k-dial').value);const key=Object.keys(D.det).find(x=>Math.abs(Number(x)-k)<1e-6);return D.det[key]}
+function drawHist(){const H=D.hist[HV],e=H.e,n=e.length-1;const r=detRow();let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,H.s[i]+H.n[i]);
+ const cv=document.getElementById('hist-cv');const isRaw=HV==='raw';
+ plot(cv,{h:280,x:[e[0],e[n]],y:[0,mx*1.08],xt:isRaw?[0,10000,20000,30000,40000,50000,60000]:[7,8,9,10,11],yt:[0,Math.round(mx/2),mx],xf:isRaw?kfmt:(v=>'log '+v),xl:isRaw?'charges':'log(charges)',yl:'人数',draw:(c,X,Y)=>{
+  for(let i=0;i<n;i++){const x0=Math.round(X(e[i]))+1,x1=Math.round(X(e[i+1]));const yn=Y(H.n[i]),ys=Y(H.n[i]+H.s[i]),y0=Y(0);
+   c.fillStyle=cssv('--c-no');c.fillRect(x0,Math.round(yn),x1-x0,Math.round(y0)-Math.round(yn));
+   c.fillStyle=cssv('--c-claim');c.fillRect(x0,Math.round(ys),x1-x0,Math.round(yn)-Math.round(ys))}
+  const f=isRaw?r.charges_fence:Math.log(r.charges_fence);line(c,[[X(f),Y(0)],[X(f),Y(mx*1.08)]],cssv('--risk'),2)}});}
+function showDet(){const r=detRow();document.getElementById('k-dial-o').textContent=curK();
+ document.getElementById('s-fence').textContent=fmtD(r.charges_fence);document.getElementById('s-flag').textContent=r.charges_flagged+'人';
+ document.getElementById('s-smk').textContent=(r.smoker_share*100).toFixed(1)+'%';document.getElementById('s-bmi').textContent=r.bmi_flagged+'人';
+ document.getElementById('det-cap').textContent='k = '+curK()+': 境界 '+fmtD(r.charges_fence)+' より上の '+r.charges_flagged+'人が外れ値として表示され、うち '+(r.smoker_share*100).toFixed(1)+'%が喫煙者です。 '+(HV==='log'?'対数の目盛りでは同じ境界が右端近くにあり、分布はほぼ左右対称(歪度 '+D.skew.log.toFixed(2)+')です。':'右に長い裾(歪度 '+D.skew.raw.toFixed(2)+')のほぼすべてが喫煙者(オレンジ)です。');
+ drawHist()}
+document.getElementById('k-dial').addEventListener('input',showDet);
+document.querySelectorAll('[data-hv]').forEach(b=>b.addEventListener('click',()=>{HV=b.dataset.hv;document.querySelectorAll('[data-hv]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));showDet()}));
+showDet();onTheme(drawHist);
+// ---------- 처리 비교 ----------
+let TR='keep',MD='Gradient Boosting';
+const TRKO={delete:'外れ値行を削除',cap:'上限で固定',keep:'そのまま',keep_log:'そのまま + 対数'};
+function drawAP2(){const y=D.yte,p=D.pred[MD+'|'+TR];const cv=document.getElementById('ap2-cv');
+ plot(cv,{h:300,x:[0,66000],y:[0,66000],xt:[0,20000,40000,60000],yt:[0,20000,40000,60000],xf:kfmt,yf:kfmt,xl:'実際',yl:'予測',draw:(c,X,Y)=>{
+  line(c,[[X(0),Y(0)],[X(66000),Y(66000)]],cssv('--ink'),1,[4,4]);
+  for(let i=0;i<y.length;i++)dot(c,X(y[i]),Y(p[i]),3,p[i]<y[i]?cssv('--c-under'):cssv('--c-no'),.75)}})}
+function showTr(){const r=D.comp[MD+'|'+TR],b=D.comp[MD+'|keep'];
+ setBarV(document.getElementById('t-mae'),r.MAE/6000,b.MAE/6000,fmtD(r.MAE));
+ setBarV(document.getElementById('t-top'),r.MAE_top10/22000,b.MAE_top10/22000,fmtD(r.MAE_top10));
+ setBarV(document.getElementById('t-und'),r.under_rate,b.under_rate,(r.under_rate*100).toFixed(1)+'%');
+ setBarV(document.getElementById('t-r2'),Math.max(0,r.R2),Math.max(0,b.R2),fmt(r.R2,3));drawAP2();
+ robo('robo-2','thinking');setTimeout(()=>robo('robo-2',TR==='keep'?'success':(r.MAE_top10>b.MAE_top10*1.8?'wrong':'confused')),350);
+ document.getElementById('tr-cap').textContent=(MD==='Linear'?'線形回帰':'最終モデル')+' · '+TRKO[TR]+': 学習 '+r.train_rows+'人(平均 '+fmtD(r.train_mean)+'、最大 '+fmtD(r.train_max)+')で学習。検証 MAE '+fmtD(r.MAE)+'、高額10% MAE '+fmtD(r.MAE_top10)+'、過小推定 '+(r.under_rate*100).toFixed(1)+'%、平均バイアス '+fmtD(r.bias)+'.'}
+document.querySelectorAll('[data-tr]').forEach(b=>b.addEventListener('click',()=>{TR=b.dataset.tr;document.querySelectorAll('[data-tr]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));showTr()}));
+document.querySelectorAll('[data-md]').forEach(b=>b.addEventListener('click',()=>{MD=b.dataset.md;document.querySelectorAll('[data-md]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));showTr()}));
+showTr();onTheme(drawAP2);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,490 @@
+{
+ "version": "1.0",
+ "page": "index",
+ "nodes": [
+  {
+   "id": "lab:term/insurtech",
+   "type": "Term",
+   "label": {
+    "ko": "인슈어테크",
+    "en": "insurtech"
+   },
+   "page": "index",
+   "anchor": "#data",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml",
+    "biz"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "건강보험 가입자 1,337명의 1년 의료비를 맞히는 공개 학습용 실제 데이터로 보험 예측을 다루는 시리즈의 주제이다."
+   }
+  },
+  {
+   "id": "lab:concept/baseline-mean-prediction",
+   "type": "Concept",
+   "label": {
+    "ko": "기준선(모두에게 평균)",
+    "en": "baseline-mean-prediction"
+   },
+   "page": "index",
+   "anchor": "#data",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml",
+    "stats"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다."
+   }
+  },
+  {
+   "id": "lab:metric/mae",
+   "type": "Metric",
+   "label": {
+    "ko": "평균 절대 오차(MAE)",
+    "en": "mean absolute error"
+   },
+   "page": "index",
+   "anchor": "#how",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml",
+    "stats"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "한 사람당 평균 오차를 나타내는 이 시리즈의 주지표이며 기준선은 시험 데이터에서 $9,151이다."
+   }
+  },
+  {
+   "id": "lab:metric/r-squared",
+   "type": "Metric",
+   "label": {
+    "ko": "결정계수(R²)",
+    "en": "r-squared"
+   },
+   "page": "index",
+   "anchor": "#data",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml",
+    "stats"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "기준선에서는 0 근처로 나타나는, 모델이 설명하는 정도를 보여 주는 점수이다."
+   }
+  },
+  {
+   "id": "lab:concept/train-test-split",
+   "type": "Concept",
+   "label": {
+    "ko": "학습/시험 나누기",
+    "en": "train-test-split"
+   },
+   "page": "index",
+   "anchor": "#data",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "모든 편이 같은 데이터와 같은 학습/시험 나누기를 사용해 결과를 비교할 수 있게 한다."
+   }
+  },
+  {
+   "id": "lab:concept/mean-trap",
+   "type": "Limitation",
+   "label": {
+    "ko": "평균의 함정",
+    "en": "mean trap"
+   },
+   "page": "index",
+   "anchor": "#map",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml",
+    "stats"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "모두에게 평균만 말해도 예측 합계는 맞지만 한 사람당 $9,151씩 틀리는 문제이다."
+   }
+  },
+  {
+   "id": "lab:term/outlier",
+   "type": "Term",
+   "label": {
+    "ko": "이상치",
+    "en": "outlier"
+   },
+   "page": "index",
+   "anchor": "#map",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "stats",
+    "ml"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "IQR 기준으로 139건이 나오는 값으로, 무엇을 빼고 무엇을 지킬지 숫자로 판단해야 한다."
+   }
+  },
+  {
+   "id": "lab:concept/model-comparison",
+   "type": "Concept",
+   "label": {
+    "ko": "모델 다섯 곡선 비교",
+    "en": "model-comparison"
+   },
+   "page": "index",
+   "anchor": "#map",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "선형·릿지·의사결정나무·KNN·그래디언트 부스팅을 같은 평면에서 학습시켜 곡선 모양을 비교한다."
+   }
+  },
+  {
+   "id": "lab:concept/asymmetric-cost",
+   "type": "Concept",
+   "label": {
+    "ko": "여유분과 비용",
+    "en": "asymmetric-cost"
+   },
+   "page": "index",
+   "anchor": "#map",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "biz",
+    "ml"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "적게 잡으면 3배 비싸다면 견적에 여유분을 얼마나 얹어야 하는지 최소 비용점을 찾는 문제이다."
+   }
+  },
+  {
+   "id": "lab:concept/smoker-hidden-key",
+   "type": "Concept",
+   "label": {
+    "ko": "숨은 열쇠: 흡연 여부",
+    "en": "smoker-hidden-key"
+   },
+   "page": "index",
+   "anchor": "#data",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "stats",
+    "biz"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "흡연자는 가입자의 20.5%인데 평균 의료비가 비흡연자의 3.8배이고 전체 의료비의 49.5%를 차지한다."
+   }
+  },
+  {
+   "id": "lab:concept/underestimation-overestimation",
+   "type": "Concept",
+   "label": {
+    "ko": "과소 추정과 과대 추정",
+    "en": "under-over-estimation"
+   },
+   "page": "index",
+   "anchor": "#how",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "domain": [
+    "ml",
+    "biz"
+   ],
+   "match": [],
+   "auto": "llmkg-2026-11-29",
+   "definition": {
+    "ko": "주황은 적게 잡은 과소 추정, 파랑은 많이 잡은 과대 추정을 뜻하는 색 규칙이다."
+   }
+  },
+  {
+   "id": "lab:topic/accuracy-metrics",
+   "type": "Topic",
+   "label": {
+    "ko": "정확도·손실 지표",
+    "en": "Accuracy and loss metrics"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  },
+  {
+   "id": "lab:topic/central-tendency",
+   "type": "Topic",
+   "label": {
+    "ko": "대표값",
+    "en": "Measures of central tendency"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  },
+  {
+   "id": "lab:topic/confounding",
+   "type": "Topic",
+   "label": {
+    "ko": "교란",
+    "en": "Confounding"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  },
+  {
+   "id": "lab:topic/data-driven-management",
+   "type": "Topic",
+   "label": {
+    "ko": "데이터 기반 경영",
+    "en": "Data-driven management"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  },
+  {
+   "id": "lab:topic/data-splitting",
+   "type": "Topic",
+   "label": {
+    "ko": "훈련·검증·시험 분리",
+    "en": "Train/validation/test split"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  },
+  {
+   "id": "lab:topic/dispersion",
+   "type": "Topic",
+   "label": {
+    "ko": "퍼짐",
+    "en": "Measures of dispersion"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  },
+  {
+   "id": "lab:topic/loss-function",
+   "type": "Topic",
+   "label": {
+    "ko": "손실 함수",
+    "en": "Loss function"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  },
+  {
+   "id": "lab:topic/supervised-learning",
+   "type": "Topic",
+   "label": {
+    "ko": "지도 학습",
+    "en": "Supervised learning"
+   },
+   "page": "index",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "medium",
+   "auto": "llmkg-2026-11-29"
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:term/insurtech",
+   "p": "lab:broader",
+   "o": "lab:topic/data-driven-management",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/baseline-mean-prediction",
+   "p": "lab:broader",
+   "o": "lab:topic/central-tendency",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:metric/mae",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#how",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:metric/r-squared",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/train-test-split",
+   "p": "lab:broader",
+   "o": "lab:topic/data-splitting",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/mean-trap",
+   "p": "lab:broader",
+   "o": "lab:topic/central-tendency",
+   "anchor": "#map",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:term/outlier",
+   "p": "lab:broader",
+   "o": "lab:topic/dispersion",
+   "anchor": "#map",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/model-comparison",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#map",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/asymmetric-cost",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#map",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/smoker-hidden-key",
+   "p": "lab:broader",
+   "o": "lab:topic/confounding",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/underestimation-overestimation",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#how",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/baseline-mean-prediction",
+   "p": "lab:hasLimitation",
+   "o": "lab:concept/mean-trap",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/baseline-mean-prediction",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/model-comparison",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/baseline-mean-prediction",
+   "p": "lab:measuredBy",
+   "o": "lab:metric/mae",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/train-test-split",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/mae",
+   "anchor": "#data",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/mean-trap",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/smoker-hidden-key",
+   "anchor": "#map",
+   "confidence": "low"
+  },
+  {
+   "s": "lab:concept/asymmetric-cost",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/underestimation-overestimation",
+   "anchor": "#map",
+   "confidence": "low"
+  }
+ ]
+}

@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "5_surrogate_tree.html", "en": "5_surrogate_tree.en.html", "zh": "5_surrogate_tree.zh.html", "ja": "5_surrogate_tree.ja.html", "uz": "5_surrogate_tree.uz.html", "ru": "5_surrogate_tree.ru.html", "vi": "5_surrogate_tree.vi.html"}, "cur": "vi", "auto": true, "key": "insurtech_case_regreesio_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it3_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Bản ngôn ngữ này vẫn đang được chuẩn bị ('+l+'). Hiển thị bản tiếng Hàn.'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Không tìm thấy tệp ngôn ngữ: '+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tập 5 · Cây bắt chước mô hình giỏi nhất | Insurtech #3</title>
+<meta name="description" content="AI (Trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy tập 5. Dự đoán của mô hình cuối được dùng làm đáp án để huấn luyện một cây hồi quy nhỏ, tạo bảng quy tắc 6 lá với độ trung thực 0.961.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.crew{align-content:start}
+.crew .faces{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:var(--r)}
+.crew .cf{position:absolute;inset:0;display:none;border-radius:var(--r);flex-direction:column;gap:4px}
+.crew .cf.on{display:grid;align-content:center}
+.crew .moods{display:flex;flex-wrap:wrap;gap:6px}
+.crew .moods button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--sunken);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1.1;color:var(--avc)}
+.crew .moods button small{font-size:.58rem;color:var(--muted)}
+.crew .moods button[aria-pressed="true"]{border-color:var(--avc)}
+.cline{font-weight:500}
+.keyvis{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.stop{border-top:4px solid var(--kc)}
+.stop .pic{aspect-ratio:480/440;border-radius:6px}
+.stop .no{font-family:var(--f-pixel);color:var(--kc)}
+.bigq{font-size:1.15rem;font-weight:600;border-left:4px solid var(--accent);padding:6px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+
+:root{--c-under:var(--c-claim);--c-over:var(--c-no)}
+.say .sbub p b,.say .sbub li b,.say .sbub p strong{display:inline;font-size:inherit;color:inherit}
+.review{text-decoration:none;color:inherit;border-left:4px solid var(--seq)}
+.review:hover{border-color:var(--accent)}
+.scene.placeholder{width:100%;max-width:720px;aspect-ratio:9/5;border-radius:var(--r)}
+.keyvis.placeholder{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.pic.placeholder{width:100%;aspect-ratio:720/660;border-radius:6px}
+.otherpart{font-size:.78rem;text-decoration:none;border:1px dashed var(--seq);color:var(--seq);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.box{border:1px solid var(--seq);background:var(--surface);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.box .tt{font-family:var(--f-pixel);font-size:.78rem;color:var(--seq)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:.84rem;font-weight:500}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}
+.path span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--sunken)}
+.path span.leaf{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.big{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mono{overflow-wrap:anywhere}
+@media (max-width:640px){nav.top .links{order:3;flex-basis:100%}}
+td.r.under{color:var(--c-under);font-weight:600}td.r.over{color:var(--c-over)}
+
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Tập 5 · Cây bắt chước mô hình giỏi nhất | Insurtech #3">
+<meta name="dc.title" content="Tập 5 · Cây bắt chước mô hình giỏi nhất | Insurtech #3">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Insurtech #3">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="5_surrogate_tree.html"><link rel="alternate" hreflang="en" href="5_surrogate_tree.en.html"><link rel="alternate" hreflang="zh-CN" href="5_surrogate_tree.zh.html"><link rel="alternate" hreflang="ja" href="5_surrogate_tree.ja.html"><link rel="alternate" hreflang="uz" href="5_surrogate_tree.uz.html"><link rel="alternate" hreflang="ru" href="5_surrogate_tree.ru.html"><link rel="alternate" hreflang="vi" href="5_surrogate_tree.vi.html"><link rel="alternate" hreflang="x-default" href="5_surrogate_tree.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Bảo hiểm số #3<b>· 5</b></a><div class="links"><a href="#teacher">Mô hình thay thế</a><a href="#dial">Núm số lá</a><a href="#rules">Bảng quy tắc</a><a href="#compare">So với cây trực tiếp</a><a href="#check">Câu hỏi kiểm tra</a><a href="#practice">Áp dụng thực tế</a><a href="#prompt">Prompt</a><a href="#glossary">Thuật ngữ</a><a href="answers.html#a5">Đáp án cho người dạy</a></div><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">Phần 2 Thực chiến →</a><select id="lang-sel" aria-label="Chọn ngôn ngữ" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><div class="series" aria-label="Danh sách các phần của series"><a href="1_charges_question.html" class="">1 Cái bẫy của trung bình</a><a href="2_data_cleaning.html" class="">2 Giữ phần đuôi</a><a href="3_five_models.html" class="">3 Năm mô hình</a><a href="4_margin_lab.html" class="">4 Phòng thí nghiệm đệm</a><a href="5_surrogate_tree.html" class="on" aria-current="page">5 Mô hình thay thế</a><a href="6_quote_app.html" class="">6 Ứng dụng báo giá</a><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">↔ Phần 2 nâng cao (Bảo hiểm số #4 thực hành)</a></div><p class="kicker">BÀI 5 · Giải thích · Cây thay thế</p>
+<h1>Cây bắt chước mô hình tốt nhất</h1><p class="lead">Mô hình cuối (tăng cường độ dốc) là tổng của 200 cây nên không thể chép ra giấy. Nhưng nếu lấy <b>dự đoán</b> của mô hình đó làm đáp án để huấn luyện một cây hồi quy nhỏ, thì bảng quy tắc <b>6 lá</b> sẽ cho khách kiểm tra báo giá gần giống giáo viên (R² độ trung thực <b>0.961</b>).</p><div class="chat"><div class="say bomi"><div class="av" data-face="curious" aria-hidden="true"><img src="assets/av_bomi_curious.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Trợ giảng</b><p>Nếu mô hình cuối đã có MAE $2,470 thì cứ dùng là được, sao còn phải làm cây to thêm?</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Tiến sĩ<span class="npc" title="NPC">NPC</span></b><p>(Giơ lòng bàn tay) …Mô hình đó là phép cộng của 200 cây. Ở quầy tư vấn không thể chép bằng một tờ giấy. Vì vậy, lấy <b>đáp án</b> của mô hình đó làm đáp án mẫu, để một cây nhỏ có thể ghi lên giấy học bắt chước.</p></div></div><div class="say fly"><div class="av" data-face="side" aria-hidden="true"><img src="assets/av_fly_side.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Nhà nghiên cứu Ruồi giấm</b><p>Vậy là cây học sinh chép bài của thầy nhỉ. Tôi cũng chép con ruồi bên cạnh khi chọn trái cây.</p></div></div></div><p class="byline">Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo) · AI (Trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy</p><div class="guide"><span style="--c:var(--c-3)">Dự đoán cây học sinh</span><span style="--c:var(--c-under)">Sai số chi phí cao</span><span style="--c:var(--c-4)">MAE giá trị thực</span><span style="--c:var(--ink)">Thầy (GBM)</span></div></div></header><main><section class="part" id="teacher"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">1</div><h2>Mô hình thầy và cây học sinh<span class="en">Surrogate model</span></h2><p>Học không phải đáp án mà là đáp án của thầy.</p></div><div class="body"><div class="stat"><div><span class="l">MAE giáo viên (GBM)</span><span class="v">$2,470</span></div><div><span class="l">R² giáo viên</span><span class="v">0.860</span></div><div><span class="l">Số cây của thầy</span><span class="v">200 cây</span></div><div><span class="l">Cây học sinh (cuối)</span><span class="v">6 lá</span></div></div><p><b>Mô hình thay thế (surrogate)</b> là mô hình đơn giản học từ <b>giá trị dự đoán</b> mà mô hình phức tạp đưa ra cho 1.069 người huấn luyện, dùng làm đáp án. Chi phí y tế thực tế có nhiễu như yêu cầu lớn bất ngờ, nhưng dự đoán của thầy đã lọc nhiễu nên đường cong mượt, cây nhỏ dễ bắt chước.</p><div class="cols"><div class="card"><h3>Độ trung thực (fidelity)</h3><p>Học sinh <b>nói giống thầy đến mức nào</b>. Trên 268 người kiểm tra là R² và MAE so với dự đoán GBM. Càng gần 1 thì báo giá càng giống thầy.</p></div><div class="card"><h3>Độ chính xác</h3><p>Học sinh <b>đoán đúng chi phí thực tế</b> đến mức nào. MAE · MAE chi phí cao. Thường người ta cho rằng học trò không thể giỏi hơn thầy.</p></div><div class="card"><h3>Dễ đọc</h3><p>Số lá (quy tắc). Phải ghi được trên một tờ giấy và nhân viên tư vấn có thể làm theo trong 30 giây.</p></div></div></div></div></section><section class="part" id="dial"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">2</div><h2>Núm số lá<span class="en">Leaves vs fidelity</span></h2><p>Tăng số lá thì độ trung thực tăng, nhưng tờ giấy cũng dài ra.</p></div><div class="body"><div class="dial"><label for="l-dial">Số lá (quy tắc) <output id="l-dial-o">6 lá</output></label><input type="range" id="l-dial" min="2" max="16" step="1" value="6"></div><div class="cols"><div class="card"><h3>Dự đoán thầy × dự đoán học sinh (268 người kiểm tra)</h3><div class="canvas-box"><canvas id="fid-cv" aria-label="Biểu đồ điểm dự đoán GBM và cây thay thế"></canvas></div><p class="cap">Càng bám đường chéo thì độ trung thực càng cao. Cây học sinh chỉ có thể nói ra số tiền bằng số lá, nên các điểm thành các vạch ngang.</p></div><div class="card"><h3>Điểm số</h3><div class="bars"><div class="bar" id="b-fid" style="grid-template-columns:7em 1fr 5em;--c:var(--c-3)"><span>R² trung thực</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div><div class="bar" id="b-mae" style="grid-template-columns:7em 1fr 5em;--c:var(--c-4)"><span>MAE thực tế</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div><div class="bar" id="b-top" style="grid-template-columns:7em 1fr 5em;--c:var(--c-under)"><span>MAE chi phí cao</span><div class="track"><div class="fill"></div><div class="base"></div></div><span class="v"></span></div></div><p class="cap">Đường dọc = giáo viên (GBM): R² 1 (chính nó), MAE $2,470, MAE chi phí cao $3,612. Cột MAE dừng ở $8,000.</p><p class="cap" id="dial-cap" aria-live="polite"></p><div class="say robo robo-w" id="robo-5" data-st="idle" aria-live="polite"><div class="av" data-rs="idle" aria-hidden="true"><img src="assets/av_robo_idle.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="thinking" hidden aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="wrong" hidden aria-hidden="true"><img src="assets/av_robo_wrong.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="confused" hidden aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="success" hidden aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>AbaBot</b><p data-rs="idle">Đang chờ.</p><p data-rs="thinking" hidden>Bíp bíp, đang đếm quy tắc…</p><p data-rs="wrong" hidden>Quá ít lá. Khách chi phí cao bị ước thấp nhiều!</p><p data-rs="confused" hidden>Quá nhiều quy tắc, thành hai tờ giấy… nhân viên tư vấn bị lạc.</p><p data-rs="success" hidden>Bíp! Độ trung thực vượt 0,95, đủ trong một tờ giấy.</p></div></div></div></div><h3 id="rules-h">Bảng quy tắc</h3><div class="tblwrap"><table id="rules-t"><thead><tr><th>#</th><th>Điều kiện</th><th class="r">Báo giá</th><th class="r">Số người học</th></tr></thead><tbody></tbody></table></div></div></div></section><section class="part" id="rules"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">3</div><h2>Bảng quy tắc cuối: 6 lá<span class="en">The rule sheet</span></h2><p>Mô hình thay thế cuối cùng chỉ dựa trên dữ liệu huấn luyện.</p></div><div class="body"><p>Số lá được chọn là <b>cây nhỏ nhất có độ trung thực CV 5-Fold trên dữ liệu huấn luyện từ 0,95 trở lên</b> (không nhìn dữ liệu kiểm tra). Với 6 lá, độ trung thực CV huấn luyện là 0,9508 và trên kiểm tra là 0,9607. Lưu bảng quy tắc này vào <a href="data/surrogate_tree.json">data/surrogate_tree.json</a> để ứng dụng báo giá bài 6 dùng trực tiếp.</p><div class="tblwrap"><table><thead><tr><th>#</th><th>Điều kiện</th><th class="r">Báo giá</th><th class="r">Số người học</th></tr></thead><tbody><tr><td>1</td><td>Không hút · tuổi ≤ 42,5</td><td class="r">$5,452.28</td><td class="r">474</td></tr><tr><td>2</td><td>Không hút · tuổi > 42,5 · tuổi ≤ 58,5</td><td class="r">$11,303.73</td><td class="r">289</td></tr><tr><td>3</td><td>Không hút · tuổi > 42,5 · tuổi > 58,5</td><td class="r">$15,311.21</td><td class="r">92</td></tr><tr><td>4</td><td>Hút thuốc · BMI ≤ 30,01</td><td class="r">$21,338.87</td><td class="r">98</td></tr><tr><td>5</td><td>Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5</td><td class="r">$38,310.21</td><td class="r">62</td></tr><tr><td>6</td><td>Hút thuốc · BMI > 30,01 · tuổi > 41,5</td><td class="r">$45,151.25</td><td class="r">54</td></tr></tbody></table></div><div class="say actuary"><div class="av" data-face="note" aria-hidden="true"><img src="assets/av_actuary_note.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Tiến sĩ<span class="npc" title="NPC">NPC</span></b><p>(Giơ lòng bàn tay) …Câu hỏi đầu tiên là <b>có hút thuốc không</b>. Mẹo ẩn của bài 1 đã quay về đỉnh cây. Nhánh hút thuốc tiếp theo là <b>BMI 30,01</b>, đúng vị trí dải trên cùng của bài 1 (hút thuốc + BMI từ 30 trở lên). Nhánh không hút thuốc chỉ chia theo tuổi.</p></div></div><p class="note info">Bảng quy tắc này chỉ dùng <b>tuổi, BMI và hút thuốc</b>. Không dùng giới tính (sex) và vùng (region). Mô hình gốc (GBM) có dùng, và sự khác biệt đó sẽ được đếm trong bài 6.</p></div></div></section><section class="part" id="compare"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">4</div><h2>So với cây học trực tiếp<span class="en">Surrogate vs direct tree</span></h2><p>Nếu học trực tiếp chi phí thực tế (charges) với cùng số lá thì sao?</p></div><div class="body"><div class="tblwrap"><table><thead><tr><th>Số lá</th><th class="r">R² trung thực thay thế</th><th class="r">MAE thay thế</th><th class="r">MAE trực tiếp</th><th class="r">MAE chi phí cao thay thế</th><th class="r">MAE chi phí cao trực tiếp</th></tr></thead><tbody><tr><td>2</td><td class="r">0.6999</td><td class="r">$5,753</td><td class="r">$5,750</td><td class="r">$10,237</td><td class="r">$10,123</td></tr><tr><td>3</td><td class="r">0.8791</td><td class="r">$4,476</td><td class="r">$4,476</td><td class="r">$5,382</td><td class="r">$5,392</td></tr><tr><td>4</td><td class="r">0.9441</td><td class="r">$3,403</td><td class="r">$3,399</td><td class="r">$5,242</td><td class="r">$5,251</td></tr><tr class="hl"><td>6</td><td class="r">0.9607</td><td class="r">$3,113</td><td class="r">$3,109</td><td class="r">$4,140</td><td class="r">$4,259</td></tr><tr><td>8</td><td class="r">0.9744</td><td class="r">$2,839</td><td class="r">$2,850</td><td class="r">$4,111</td><td class="r">$4,293</td></tr><tr><td>12</td><td class="r">0.9809</td><td class="r">$2,716</td><td class="r">$2,757</td><td class="r">$4,287</td><td class="r">$4,555</td></tr><tr><td>16</td><td class="r">0.9843</td><td class="r">$2,646</td><td class="r">$2,637</td><td class="r">$4,051</td><td class="r">$4,555</td></tr></tbody></table></div><p class="cap">268 người kiểm tra. Chi phí cao = top 10% chi phí thực tế.</p><p>Đọc thẳng thắn, trên dữ liệu này cây đại diện và cây học trực tiếp có MAE gần như bằng nhau (6 lá: $3,113 so với $3,109). Dữ liệu đơn giản (hút thuốc · BMI · tuổi) nên học trực tiếp cũng tìm ra các nhánh giống nhau. Khác biệt thấy rõ ở <b>khách chi phí cao</b>: từ 7 lá trở lên, MAE chi phí cao của cây đại diện nhỏ hơn (8 lá: $4,111 so với $4,293).</p><div class="say bomi"><div class="av" data-face="worried" aria-hidden="true"><img src="assets/av_bomi_worried.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Trợ giảng</b><p>Vậy mô hình thay thế không nhất thiết chính xác hơn sao?</p></div></div><div class="say actuary"><div class="av" data-face="front" aria-hidden="true"><img src="assets/av_actuary_front.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Tiến sĩ<span class="npc" title="NPC">NPC</span></b><p>(Giơ lòng bàn tay) …Mục tiêu của mô hình đại diện không phải độ chính xác mà là <b>nói cùng một điều với mô hình gốc</b>. Nếu mô hình gốc đã được kiểm định và phê duyệt, tờ giấy ở quầy cũng phải theo phán đoán của mô hình đó. Đừng chọn chỉ bằng một con số, hãy xem mốc so sánh trước. Mốc MAE $9,151, so với đó tờ giấy này là $3,113.</p></div></div></div></div></section><section class="part" id="check"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">5</div><h2>Câu hỏi kiểm tra<span class="en">Check</span></h2><p>Chọn đáp án để xem giải thích bằng số thực tế.</p></div><div class="body"><div class="q" id="q5-1" data-ok="2" data-ex="선생님의 예측을 따라 하므로 충실도(시험 GBM 예측과의 R²)가 잎 6개에서 0.9607 입니다."><p class="qt">Câu 1. Cây thay thế đã học lấy gì làm “đáp án”?</p><div class="opts"><button data-i="0" data-why="그것은 ‘직접 배운 나무’입니다.">Chi phí y tế thực tế (charges) trong dữ liệu huấn luyện</button><button data-i="1" data-why="시험 데이터는 학습에 쓰지 않습니다.">Chi phí y tế thực tế trong dữ liệu kiểm tra</button><button data-i="2">Giá trị dự đoán mà mô hình cuối (GBM) đưa ra cho 1.069 người huấn luyện</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q5-2" data-ok="1" data-ex="잎 6개의 학습 CV 충실도는 0.9508 로 0.95 를 처음 넘습니다. 시험 충실도는 마지막에 확인만 했습니다(0.9607)."><p class="qt">Câu 2. Vì sao không chọn số lá bằng “độ trung thực kiểm tra cao nhất” (15 lá, 0,9843)?</p><div class="opts"><button data-i="0" data-why="계산 시간은 문제가 아닙니다.">Vì 15 lá tính toán quá lâu</button><button data-i="1">Vì chọn bằng dữ liệu kiểm tra là rò rỉ, còn cây nhỏ nhất vượt mốc 0,95 của CV 5-Fold huấn luyện mới phù hợp mục tiêu một tờ giấy</button><button data-i="2" data-why="잎이 많을수록 충실도는 대체로 오릅니다(0.70 → 0.98).">Vì nhiều lá thì độ trung thực giảm</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q5-3" data-ok="0" data-ex="흡연자 쪽 다음 질문은 BMI 30.01 입니다. 1편의 띠 세 줄(비흡연 · 흡연 · 흡연 + BMI 30 이상)이 나무 모양으로 다시 나타났습니다."><p class="qt">Câu 3. Câu hỏi đầu tiên của bảng quy tắc cuối là “có hút thuốc không?”. Điều này có nghĩa gì?</p><div class="opts"><button data-i="0">Yếu tố chia mạnh nhất báo giá của mô hình thầy là hút thuốc (mẹo ẩn của bài 1)</button><button data-i="1" data-why="규칙표는 견적 금액을 정할 뿐, 가입 거절을 말하지 않습니다.">Phải loại khách hút thuốc khỏi bảo hiểm</button><button data-i="2" data-why="나무는 오차를 가장 많이 줄이는 질문을 먼저 고릅니다(random_state 는 동점 처리용).">Cây được chọn ngẫu nhiên</button></div><p class="fb" aria-live="polite"></p></div><div class="q" id="q5-4" data-ok="1" data-ex="기준선 $9,151 → 대리모델 $3,113 → 원 모델 $2,470. 6편에서는 이 손실을 받아들이고 규칙표를 앱으로 만듭니다."><p class="qt">Q4. MAE thực tế của bảng đại diện 6 lá là $3,113, mô hình gốc là $2,470. Chênh lệch này nên báo cáo thế nào?</p><div class="opts"><button data-i="0" data-why="충실도가 1 이 아니므로 금액이 다른 고객이 있습니다.">Vì mô hình thay thế giống mô hình gốc nên bỏ qua khác biệt</button><button data-i="1">Báo cáo như mất mát chấp nhận khi chuyển thành một tờ giấy, kèm độ trung thực và đường cơ sở</button><button data-i="2" data-why="이 경우 원 모델보다 MAE 가 큽니다.">Ghi là mô hình thay thế chính xác hơn</button></div><p class="fb" aria-live="polite"></p></div></div></div></section><section class="part" id="practice"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">6</div><h2>Áp dụng thực tế<span class="en">From page to Colab</span></h2><p>Mã tạo ra các con số trên trang này.</p></div><div class="body"><p>e5 học cây thay thế chỉ với một núm số lá và in bảng quy tắc (export_text). f5 duyệt toàn bộ số lá từ 2 đến 16, chọn số lá cuối theo độ trung thực CV 5-Fold huấn luyện, rồi lưu data/surrogate_tree.json.</p><div class="codebox"><div class="tabs" role="tablist"><button role="tab" data-src="src-e5" data-info="초보용 · def·for·if·들여쓰기 없음 · 다이얼: LEAVES">e5.py</button><button role="tab" data-src="src-f5" data-info="정식 코드 · common.py 필요 · 약 30초">f5.py</button><button role="tab" data-src="src-common" data-info="공통 코드 · 1부와 2부가 같은 파일">common.py</button></div><div class="tools"><span></span><button class="btn small" data-act="copy">Sao chép</button><button class="btn small" data-act="py">Tải .py</button><button class="btn small" data-act="nb">Tải .ipynb</button></div><pre><code></code></pre></div><script type="text/plain" id="src-e5" data-file="e5.py" data-formal="0">
+# AI (trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy · mã cho người mới e5.py
+# Tập 5 «Cây bắt chước mô hình giỏi nhất»
+# Không có hàm · vòng lặp · lệnh if · thụt đầu dòng; đọc từ trên xuống dưới. Chỉ sửa dòng [Núm vặn] ở đầu rồi chạy lại.
+
+# ① Núm vặn
+LEAVES = 6     # [núm] số lá (quy tắc) của cây thay thế: 2 ~ 16
+
+# ② Đọc và chia dữ liệu (chung phần 1: phân tầng 10 phần vị, 80:20)
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.tree import DecisionTreeRegressor, export_text
+df = pd.read_csv("https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv").drop_duplicates()
+X = pd.get_dummies(df.drop(columns="charges"), drop_first=True).astype(float)
+y = df["charges"]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=pd.qcut(y, 10, labels=False), random_state=42)
+
+# ③ Huấn luyện mô hình của thầy (GBM cuối cùng)
+gbm = GradientBoostingRegressor(n_estimators=200, max_depth=3, learning_rate=0.05, random_state=42).fit(Xtr, ytr)
+teacher_train = gbm.predict(Xtr)
+teacher_test = gbm.predict(Xte)
+
+# ④ Mô hình thay thế: thay vì đáp án, học “dự đoán dữ liệu huấn luyện của thầy”
+sur = DecisionTreeRegressor(max_leaf_nodes=LEAVES, random_state=42).fit(Xtr, teacher_train)
+ps = sur.predict(Xte)
+print("fidelity R2 (vs GBM, test):", round(1 - ((teacher_test - ps) ** 2).sum() / ((teacher_test - teacher_test.mean()) ** 2).sum(), 4))
+print("fidelity MAE (vs GBM, test):", round(np.abs(teacher_test - ps).mean()))
+print("MAE vs actual (test):", round(np.abs(yte - ps).mean()), " GBM:", round(np.abs(yte - teacher_test).mean()))
+
+# ⑤ Cây cùng kích thước học trực tiếp charges thật
+direct = DecisionTreeRegressor(max_leaf_nodes=LEAVES, random_state=42).fit(Xtr, ytr)
+print("direct tree MAE (test):", round(np.abs(yte - direct.predict(Xte)).mean()))
+
+# ⑥ Bảng quy tắc (một tờ giấy)
+print(export_text(sur, feature_names=list(X.columns), decimals=2))
+</script><script type="text/plain" id="src-f5" data-file="f5.py" data-formal="1">
+"""
+AI (trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy · mã chính thức f5.py
+Tập 5 «Cây bắt chước mô hình giỏi nhất»
+Làm gì, theo thứ tự nào:
+ ① Chia phần 1, huấn luyện mô hình cuối (GBM) trên dữ liệu huấn luyện
+ ② Mô hình thay thế: cây hồi quy học “dự đoán dữ liệu huấn luyện của GBM” làm đáp án (2 đến 16 lá)
+ ③ Độ trung thực = R² và MAE so với dự đoán GBM trên 268 người kiểm tra · Độ chính xác = MAE so với giá trị thật · MAE nhóm phí cao
+ ④ So với cây học trực tiếp charges thật với cùng số lá
+ ⑤ Chọn số lá chỉ bằng độ trung thực 5-Fold (R²) trên dữ liệu huấn luyện: cây nhỏ nhất có độ trung thực ≥ 0,95
+ ⑥ Lưu cây thay thế cuối vào data/surrogate_tree.json (feature · threshold · left · right · value · n)
+"""
+import json
+import numpy as np
+import pandas as pd
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.model_selection import StratifiedKFold
+import common as C
+
+LEAVES = list(range(2, 17))
+FIDELITY_GOAL = 0.95
+
+
+def r2(a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    return 1 - np.sum((a - b) ** 2) / np.sum((a - a.mean()) ** 2)
+
+
+def tree_json(t, cols):
+    tr = t.tree_
+    nodes = []
+    for i in range(tr.node_count):
+        leaf = tr.children_left[i] == -1
+        nodes.append(dict(id=i, feature=None if leaf else cols[tr.feature[i]],
+                          threshold=None if leaf else round(float(tr.threshold[i]), 4),
+                          left=None if leaf else int(tr.children_left[i]), right=None if leaf else int(tr.children_right[i]),
+                          value=round(float(tr.value[i][0][0]), 2), n=int(tr.n_node_samples[i])))
+    return nodes
+
+
+def rules(nodes):
+    """Danh sách điều kiện cho từng lá."""
+    out = []
+
+    def walk(i, conds):
+        n = nodes[i]
+        if n["left"] is None:
+            out.append(dict(leaf=i, conds=conds, value=n["value"], n=n["n"]))
+            return
+        f, t = n["feature"], n["threshold"]
+        walk(n["left"], conds + ["%s <= %s" % (f, t)])
+        walk(n["right"], conds + ["%s > %s" % (f, t)])
+    walk(0, [])
+    return out
+
+
+def run(verbose=True):
+    df, X, y, info = C.load_clean_xy()
+    Xtr, Xte, ytr, yte = C.split(X, y)
+    gbm = C.final_model().fit(Xtr, ytr)
+    g_tr, g_te = gbm.predict(Xtr), gbm.predict(Xte)
+    top = yte.values >= np.quantile(yte, 0.9)
+    cv = list(StratifiedKFold(5, shuffle=True, random_state=C.SEED).split(Xtr, C.strata(ytr)))
+
+    rows = []
+    for L in LEAVES:
+        s = DecisionTreeRegressor(max_leaf_nodes=L, random_state=C.SEED).fit(Xtr, g_tr)
+        d = DecisionTreeRegressor(max_leaf_nodes=L, random_state=C.SEED).fit(Xtr, ytr)
+        cvf = np.zeros(len(ytr))
+        for a, b in cv:
+            cvf[b] = DecisionTreeRegressor(max_leaf_nodes=L, random_state=C.SEED).fit(Xtr.iloc[a], g_tr[a]).predict(Xtr.iloc[b])
+        ps, pd_ = s.predict(Xte), d.predict(Xte)
+        rows.append(dict(leaves=L, depth=s.get_depth(), cv_fid_R2=r2(g_tr, cvf),
+                         fid_R2=r2(g_te, ps), fid_MAE=float(np.mean(np.abs(g_te - ps))),
+                         MAE=float(np.mean(np.abs(yte - ps))), MAE_top10=float(np.mean(np.abs(yte.values[top] - ps[top]))),
+                         direct_MAE=float(np.mean(np.abs(yte - pd_))), direct_MAE_top10=float(np.mean(np.abs(yte.values[top] - pd_[top]))),
+                         under_rate=float(np.mean(ps < yte))))
+    tab = pd.DataFrame(rows).set_index("leaves")
+    ok = tab[tab.cv_fid_R2 >= FIDELITY_GOAL]
+    L_final = int(ok.index.min()) if len(ok) else LEAVES[-1]
+
+    sur = DecisionTreeRegressor(max_leaf_nodes=L_final, random_state=C.SEED).fit(Xtr, g_tr)
+    cols = list(X.columns)
+    nodes = tree_json(sur, cols)
+    used = sorted({n["feature"] for n in nodes if n["feature"]})
+    js = dict(model="surrogate of GradientBoostingRegressor(%s)" % C.FINAL_PARAMS, leaves=L_final,
+              columns=cols, features_used=used, nodes=nodes,
+              note="trained on train-set GBM predictions (1,069 rows, split.csv). value = quote in USD.")
+    with open("data/surrogate_tree.json", "w", encoding="utf-8") as f:
+        json.dump(js, f, ensure_ascii=False, indent=1)
+    gm = C.metrics(yte, g_te)
+    out = dict(tab=tab, L_final=L_final, nodes=nodes, rules=rules(nodes), used=used, gbm_metrics=gm,
+               g_te=g_te, g_tr=g_tr, Xtr=Xtr, Xte=Xte, ytr=ytr, yte=yte, sur=sur, X=X)
+    if verbose:
+        print("GBM (teacher) test: MAE=%.0f  MAE_top10=%.0f  R2=%.4f" % (gm["MAE"], gm["MAE_top10"], gm["R2"]))
+        print("surrogate = tree trained on GBM train predictions; direct = same-size tree trained on charges")
+        print(tab.round({"cv_fid_R2": 4, "fid_R2": 4, "fid_MAE": 0, "MAE": 0, "MAE_top10": 0, "direct_MAE": 0,
+                         "direct_MAE_top10": 0, "under_rate": 3}).to_string())
+        print()
+        print("chosen leaves (smallest with train 5-fold fidelity R2 >= %.2f): %d" % (FIDELITY_GOAL, L_final))
+        print("features used:", used)
+        print("root split:", nodes[0]["feature"], nodes[0]["threshold"])
+        for r in rules(nodes):
+            print("  leaf %2d  n=%4d  quote=%9.2f  | %s" % (r["leaf"], r["n"], r["value"], " & ".join(r["conds"])))
+    return out
+
+
+if __name__ == "__main__":
+    run()
+</script><script type="text/plain" id="src-common" data-file="common.py" data-formal="0">
+"""
+AI (Trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy · Insurtech_04_Mô hình hồi quy thực chiến · Mã chung (common.py)
+Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · CC BY-NC 4.0
+
+Đây là tệp mà cả hai phần (Phần 1 khái niệm · Phần 2 bài toán) cùng dùng. Quy tắc làm sạch phải giống nhau ở cả hai phần thì mới so sánh được các số.
+
+Chức năng
+ ① Đọc dữ liệu chi phí y tế bảo hiểm (dữ liệu công khai để học, 1.338 dòng × 7 cột)
+    Thứ tự đọc: data/insurance.csv trên máy -> địa chỉ raw của kho này -> địa chỉ nguồn gốc
+ ② Quy tắc làm sạch: chỉ bỏ 1 dòng hoàn toàn trùng. Biến đích (charges) không cắt hay sửa.
+ ③ Mã hóa one-hot cho biến phân loại (drop_first) -> 8 đặc trưng
+ ④ Cách chia học/thử của Phần 1: 80:20 phân tầng theo phân vị 10 của charges, random_state=42 (giống data/split.csv)
+ ⑤ Đường cơ sở: chỉ trả lời trung bình dữ liệu học cho mọi người
+ ⑥ (tùy chọn) Tạo đặc trưng tương tác hút thuốc x béo phì (BMI từ 30) - dùng ở Tập 3·4 Phần 2
+
+Nguyên tắc: không dùng tăng cường dữ liệu (dòng tổng hợp · nhân bản dòng · thêm nhiễu vào đáp án). Chỉ dùng dòng dữ liệu gốc.
+"""
+import os
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split, StratifiedKFold
+
+LOCAL_PATHS = ["data/insurance.csv", "../data/insurance.csv", "insurance.csv"]
+REPO_URL = "https://raw.githubusercontent.com/adminmrobo/ai-biz-insurtech-03/main/data/insurance.csv"
+SOURCE_URL = "https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv"
+SOURCE_MD5 = "d5364d06246fb4bfa4cc7d1ee89ebd0d"
+SEED = 42
+TARGET = "charges"
+NUM_COLS = ["age", "bmi", "children"]
+CAT_COLS = ["sex", "smoker", "region"]
+BMI_OBESE = 30.0   # Ngưỡng béo phì người lớn theo WHO (BMI từ 30)
+
+
+def load_raw(path=None):
+    """① Đọc dữ liệu gốc. Nếu không truyền path thì tìm theo thứ tự: local -> kho -> nguồn gốc."""
+    if path is None:
+        path = os.environ.get("INS_DATA")
+    if path:
+        return pd.read_csv(path)
+    for p in LOCAL_PATHS:
+        if os.path.exists(p):
+            return pd.read_csv(p)
+    for url in (REPO_URL, SOURCE_URL):
+        try:
+            return pd.read_csv(url)
+        except Exception:
+            pass
+    raise FileNotFoundError("Không tìm thấy insurance.csv.")
+
+
+def clean(df, verbose=False):
+    """② Quy tắc làm sạch. Số dòng thay đổi được ghi vào info.
+
+    - Dòng hoàn toàn trùng (cả 7 cột giống nhau): bỏ 1 dòng, giữ dòng đầu
+      (để tránh một người vừa nằm trong học vừa nằm trong thử làm điểm bị thổi phồng)
+    - charges (biến đích): giữ cả nhóm chi phí cao. Không cắt trần hay xóa.
+    - bmi: 9 dòng ngoài IQR (tối đa 53,13) là giá trị có thể có ở người nên giữ.
+    - Giá trị thiếu: không có
+    """
+    n0 = len(df)
+    dup_mask = df.duplicated(keep="first")
+    dup_rows = list(df.index[dup_mask])
+    out = df.loc[~dup_mask].copy()
+    q1, q3 = out[TARGET].quantile([0.25, 0.75])
+    iqr = q3 - q1
+    tgt_iqr = int(((out[TARGET] < q1 - 1.5 * iqr) | (out[TARGET] > q3 + 1.5 * iqr)).sum())
+    b1, b3 = out["bmi"].quantile([0.25, 0.75])
+    biqr = b3 - b1
+    bmi_iqr = int(((out["bmi"] < b1 - 1.5 * biqr) | (out["bmi"] > b3 + 1.5 * biqr)).sum())
+    info = {"rows_raw": n0, "dropped_duplicate_rows": dup_rows, "rows_clean": len(out),
+            "missing": int(df.isna().sum().sum()),
+            "charges_iqr_flagged_kept": tgt_iqr, "bmi_iqr_flagged_kept": bmi_iqr,
+            "charges_changed": 0}
+    if verbose:
+        print("rule | rows changed")
+        print("drop exact duplicate | %d (row %s)" % (len(dup_rows), dup_rows))
+        print("charges IQR flagged, kept as is | %d" % tgt_iqr)
+        print("bmi IQR flagged, kept as is | %d" % bmi_iqr)
+        print("missing values | %d" % info["missing"])
+    return out, info
+
+
+def encode(df):
+    """③ Tạo X (one-hot, drop_first) và y (charges). Thứ tự cột cố định."""
+    y = df[TARGET].astype(float)
+    X = pd.get_dummies(df.drop(columns=TARGET), columns=CAT_COLS, drop_first=True).astype(float)
+    cols = ["age", "bmi", "children", "sex_male", "smoker_yes",
+            "region_northwest", "region_southeast", "region_southwest"]
+    for c in cols:
+        if c not in X.columns:
+            X[c] = 0.0
+    return X[cols], y
+
+
+def add_interactions(X):
+    """⑥ Tương tác hút thuốc x béo phì. Để hồi quy tuyến tính bắt được việc chi phí của người vừa hút thuốc vừa có BMI từ 30 tăng vọt riêng."""
+    X = X.copy()
+    X["bmi30"] = (X["bmi"] >= BMI_OBESE).astype(float)
+    X["smoker_bmi30"] = X["smoker_yes"] * X["bmi30"]
+    X["smoker_bmi"] = X["smoker_yes"] * X["bmi"]
+    return X
+
+
+def strata(y, q=10):
+    """Mã phân tầng: số nhóm thứ q khi chia số tiền thành q nhóm."""
+    return pd.qcut(y, q, labels=False, duplicates="drop")
+
+
+def split(X, y):
+    """④ Chia học/thử của Phần 1 (phân tầng phân vị chi phí 10, 80:20, random_state=42)."""
+    return train_test_split(X, y, test_size=0.2, stratify=strata(y), random_state=SEED)
+
+
+def folds(y, n_splits=5):
+    """5-Fold của Phần 2: StratifiedKFold(shuffle=True, random_state=42) phân tầng theo phân vị 10 của charges."""
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=SEED)
+    return list(skf.split(np.zeros(len(y)), strata(y)))
+
+
+def baseline(y_train, n):
+    """⑤ Đường cơ sở: chỉ trả lời trung bình dữ liệu học cho mọi người."""
+    return np.full(n, float(np.mean(y_train)))
+
+
+def metrics(y, p):
+    """Chỉ số chính + chỉ số phụ. MAE là chỉ số chính; RMSE · R² · MAE chi phí cao (top 10%) · tỷ lệ đoán thấp đi kèm."""
+    y = np.asarray(y, float)
+    p = np.asarray(p, float)
+    e = y - p
+    top = y >= np.quantile(y, 0.9)
+    ss_res = float(np.sum(e ** 2))
+    ss_tot = float(np.sum((y - y.mean()) ** 2))
+    return {"MAE": float(np.mean(np.abs(e))), "RMSE": float(np.sqrt(np.mean(e ** 2))),
+            "R2": 1 - ss_res / ss_tot, "MAE_top10": float(np.mean(np.abs(e[top]))),
+            "under_rate": float(np.mean(p < y)), "bias": float(np.mean(p - y))}
+
+
+# Cấu hình mô hình cuối: giá trị được chọn trong Phần 1 Tập 3 bằng kiểm định chéo 5-Fold (MAE) chỉ trên dữ liệu học
+# (n_estimators 100/200/300 x max_depth 2/3/4 x learning_rate 0.05/0.1, hạng nhất)
+FINAL_PARAMS = {"n_estimators": 200, "max_depth": 3, "learning_rate": 0.05, "random_state": SEED}
+
+MODEL_NAMES = ["Linear", "Ridge", "Decision Tree", "KNN", "Gradient Boosting"]
+MODEL_KO = {"Linear": "Hồi quy tuyến tính", "Ridge": "Ridge", "Decision Tree": "Cây quyết định", "KNN": "KNN",
+            "Gradient Boosting": "Gradient Boosting"}
+
+
+def models():
+    """Năm mô hình dùng chung cho cả hai phần. Mô hình cần chuẩn hóa được fit trên dữ liệu học bên trong Pipeline."""
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LinearRegression, Ridge
+    from sklearn.tree import DecisionTreeRegressor
+    from sklearn.neighbors import KNeighborsRegressor
+    from sklearn.ensemble import GradientBoostingRegressor
+    return {
+        "Linear": make_pipeline(StandardScaler(), LinearRegression()),
+        "Ridge": make_pipeline(StandardScaler(), Ridge(alpha=1.0)),
+        "Decision Tree": DecisionTreeRegressor(max_depth=4, random_state=SEED),
+        "KNN": make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=10)),
+        "Gradient Boosting": GradientBoostingRegressor(**FINAL_PARAMS),
+    }
+
+
+def final_model():
+    from sklearn.ensemble import GradientBoostingRegressor
+    return GradientBoostingRegressor(**FINAL_PARAMS)
+
+
+def load_clean_xy():
+    """Một dòng: đọc -> làm sạch -> X, y (giữ số dòng gốc làm index)."""
+    df, info = clean(load_raw())
+    X, y = encode(df)
+    return df, X, y, info
+</script>
+<details class="run"><summary>Xem kết quả chạy (đầu ra thực tế khi chạy mã chính thức f5.py)</summary><pre>GBM (teacher) test: MAE=2470  MAE_top10=3612  R2=0.8597
+surrogate = tree trained on GBM train predictions; direct = same-size tree trained on charges
+        depth  cv_fid_R2  fid_R2  fid_MAE     MAE  MAE_top10  direct_MAE  direct_MAE_top10  under_rate
+leaves                                                                                                
+2           1     0.7087  0.6999   4768.0  5753.0    10237.0      5750.0           10123.0       0.448
+3           2     0.8654  0.8791   3338.0  4476.0     5382.0      4476.0            5392.0       0.433
+4           2     0.9375  0.9441   2063.0  3403.0     5242.0      3399.0            5251.0       0.354
+5           3     0.9449  0.9556   1892.0  3241.0     4104.0      3257.0            4289.0       0.366
+6           3     0.9508  0.9607   1750.0  3113.0     4140.0      3109.0            4259.0       0.362
+7           3     0.9595  0.9715   1554.0  2963.0     4111.0      2979.0            4293.0       0.369
+8           3     0.9649  0.9744   1449.0  2839.0     4111.0      2850.0            4293.0       0.340
+9           4     0.9683  0.9765   1372.0  2763.0     4064.0      2840.0            4293.0       0.306
+10          4     0.9704  0.9787   1321.0  2752.0     4287.0      2830.0            4607.0       0.295
+11          4     0.9709  0.9809   1229.0  2724.0     4287.0      2758.0            4561.0       0.246
+12          4     0.9728  0.9809   1228.0  2716.0     4287.0      2757.0            4555.0       0.246
+13          5     0.9743  0.9830   1112.0  2673.0     4287.0      2757.0            4555.0       0.254
+14          5     0.9747  0.9829   1105.0  2646.0     4024.0      2710.0            4555.0       0.257
+15          5     0.9761  0.9843   1040.0  2643.0     4024.0      2713.0            4555.0       0.246
+16          5     0.9770  0.9843   1041.0  2646.0     4051.0      2637.0            4555.0       0.246
+
+chosen leaves (smallest with train 5-fold fidelity R2 &gt;= 0.95): 6
+features used: [&#x27;age&#x27;, &#x27;bmi&#x27;, &#x27;smoker_yes&#x27;]
+root split: smoker_yes 0.5
+  leaf  5  n= 474  quote=  5452.28  | smoker_yes &lt;= 0.5 &amp; age &lt;= 42.5
+  leaf  9  n= 289  quote= 11303.73  | smoker_yes &lt;= 0.5 &amp; age &gt; 42.5 &amp; age &lt;= 58.5
+  leaf 10  n=  92  quote= 15311.21  | smoker_yes &lt;= 0.5 &amp; age &gt; 42.5 &amp; age &gt; 58.5
+  leaf  3  n=  98  quote= 21338.87  | smoker_yes &gt; 0.5 &amp; bmi &lt;= 30.01
+  leaf  7  n=  62  quote= 38310.21  | smoker_yes &gt; 0.5 &amp; bmi &gt; 30.01 &amp; age &lt;= 41.5
+  leaf  8  n=  54  quote= 45151.25  | smoker_yes &gt; 0.5 &amp; bmi &gt; 30.01 &amp; age &gt; 41.5</pre></details></div></div></section><section class="part" id="prompt"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">✦</div><h2>Học thêm cùng AI<span class="en">AI tutor prompt</span></h2><p>Dán nguyên văn vào ChatGPT, Claude, Gemini, v.v. Chỉ cần đổi phần trong [ ].</p></div><div class="body"><div class="prompt"><pre id="prompt-5"># Vai trò
+Bạn là một gia sư thân thiện dạy phân tích dữ liệu bảo hiểm. Tôi đang học Phần 1, Bài 5 «Cái cây bắt chước mô hình tốt nhất» của «AI (trí tuệ nhân tạo) x Kinh doanh #1 InsurTech_03_Mô hình hồi quy».
+
+# Bối cảnh
+- Dữ liệu: dữ liệu chi phí y tế bảo hiểm sức khỏe công khai dùng để học, 1,338 hàng (https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv)
+- Các cột: age (tuổi) · sex (giới tính) · bmi (chỉ số khối cơ thể) · children (số con) · smoker (có hút thuốc hay không) · region (4 vùng của Mỹ) · charges (số tiền chi phí y tế được yêu cầu bồi thường trong 1 năm, tính bằng đô la = giá trị cần dự đoán)
+- Bỏ 1 hàng giống hệt và dùng 1,337 hàng. Giá trị mục tiêu charges không bị cắt hay sửa (số tiền lớn không phải lỗi mà là phần đuôi).
+- Cách chia huấn luyện/kiểm tra đã được định sẵn: phân tầng theo thập phân vị của charges, tỷ lệ 80:20, random_state=42 (huấn luyện 1,069 người, kiểm tra 268 người).
+- Đường cơ sở: chỉ trả lời mức trung bình của dữ liệu huấn luyện cho mọi người (R² gần 0)
+- Trình độ của tôi: [ví dụ: biết chút Python, chưa biết thống kê]
+
+# Việc cần làm
+1. Hãy viết mã huấn luyện mô hình thay thế dạng cây hồi quy, lấy dự đoán trên dữ liệu huấn luyện của mô hình cuối cùng làm đáp án.
+2. Hãy giải thích phân biệt độ trung thực (R² so với dự đoán của mô hình gốc) và độ chính xác (MAE so với giá trị thực).
+3. Hãy chỉ cho tôi cách chọn số lá bằng độ trung thực trong kiểm định chéo trên dữ liệu huấn luyện.
+4. Hãy cho tôi biết bảng quy tắc của tôi [dán vào] có dùng giới tính · vùng hay không, và nếu có thì cần kiểm tra điều gì.
+
+# Điều bắt buộc phải tuân thủ
+- Ký hiệu hay từ viết tắt (MAE, RMSE, R² v.v.) khi xuất hiện lần đầu phải giải thích trong một dòng
+- Không dùng tăng cường dữ liệu (hàng tổng hợp · nhân bản hàng · thêm nhiễu vào đáp án)
+- Tiền xử lý (chuẩn hóa · mã hóa) chỉ fit trên dữ liệu huấn luyện bên trong Pipeline (cấm rò rỉ dữ liệu)
+- Phần dự phòng · siêu tham số chỉ được chọn bằng kiểm định chéo trên dữ liệu huấn luyện (dữ liệu kiểm tra chỉ dùng một lần ở cuối)
+- Không chỉ báo cáo mỗi R²: hãy đưa MAE · RMSE · MAE nhóm chi phí cao (top 10%) · tỷ lệ dự đoán thiếu cùng với đường cơ sở
+- Nếu đã dùng biến đổi log, hãy chuyển dự đoán về đô la rồi mới đánh giá
+- Mã phải chạy ngay được trên Google Colab, cố định random_state=42, ở dòng tôi sẽ đổi hãy ghi chú # [thay đổi]
+
+Kết quả của tôi: [dán số liệu]
+Câu tôi đã viết: [dán vào]
+
+# Định dạng trả lời
+1) Diễn giải số liệu của tôi so với đường cơ sở  2) Chỗ sai hoặc phóng đại trong câu của tôi  3) Trước khi đưa đáp án ngay, hãy đưa 3 câu hỏi để tôi tự kiểm tra</pre></div><div class="btns"><button class="btn small" data-copy="prompt-5">Sao chép prompt</button><button class="btn small" data-save="prompt-5" data-name="ai_prompt_5.txt">Tải .txt</button></div></div></div></section><section class="part" id="glossary"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">?</div><h2>Từ điển thuật ngữ<span class="en">Glossary</span></h2><p>Ví dụ trước, định nghĩa sau.</p></div><div class="body"><dl class="gloss"><div><dt>Mô hình thay thế</dt><dd><i>Học sinh chép bài của thầy.</i> Mô hình đơn giản học từ dự đoán của mô hình phức tạp làm đáp án.</dd></div><div><dt>Độ trung thực</dt><dd><i>Mức độ nói giống thầy.</i> R² · MAE so với dự đoán mô hình gốc. Khác với sai số so với giá trị thực.</dd></div><div><dt>Cây hồi quy</dt><dd><i>Định số tiền bằng trò hai mươi câu hỏi.</i> Chia người bằng các câu hỏi, rồi trả cùng một số tiền cho những người ở cùng một lá.</dd></div><div><dt>Lá</dt><dd><i>Một dòng trên giấy.</i> Đầu cành cây. Một lá = một quy tắc = một mức phí báo giá.</dd></div><div><dt>max_leaf_nodes</dt><dd><i>Giới hạn số dòng trên giấy.</i> Số lá tối đa cây có thể có.</dd></div><div><dt>Thu hồi chìa khóa ẩn</dt><dd><i>Thu hồi mồi nhử của tập 1.</i> Hút thuốc, thứ không có trên mặt phẳng, trở thành câu hỏi đầu tiên của cây.</dd></div></dl></div></div></section><section class="part" id="author-sec"><div class="wrap"><div class="body"><a class="teach-link" href="answers.html#a5">Giảng viên/gia sư → đáp án cho người dạy (tập 5): đáp án · tiêu chí chấm · lời dẫn bài giảng</a>
+<div class="card"><h3>Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo)</h3><p class="cap">Giám đốc điều hành M-Robo. Chúng tôi làm tài liệu học giúp bạn áp dụng dữ liệu tài chính · bảo hiểm và AI ngoài thực tế, chỉ cần bấm nút là làm theo được.</p></div></div></div></section><section class="outro" id="outro"><div class="wrap"><div class="body"><h2>Làm tốt lắm!</h2><img class="scene" src="assets/s5.webp" alt="Trước mô hình rừng lớn, tiến sĩ và trợ lý treo sáu thẻ quy tắc lên một chậu cây nhỏ" width="1440" height="800" loading="lazy"><div class="chat"><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Tiến sĩ<span class="npc" title="NPC">NPC</span></b><ul><li>Cây đại diện học dự đoán của GBM. 6 lá cho R² kiểm tra độ trung thực 0.961</li><li>Câu hỏi đầu là hút thuốc, sau đó là BMI quanh mức 30: thu hồi chìa khóa ẩn của tập 1</li><li>Cái giá: MAE $2,470 → $3,113. Không dùng giới tính · vùng</li></ul></div></div><div class="say bomi"><div class="av" data-face="proud" aria-hidden="true"><img src="assets/av_bomi_proud.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Trợ giảng</b><p>Có dòng còn chép đáp án của thầy, và còn đoán đúng khách có phí cao hơn. AbaBot cũng muốn được chép.</p></div></div><div class="say fly"><div class="av" data-face="side" aria-hidden="true"><img src="assets/av_fly_side.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Nhà nghiên cứu Ruồi giấm</b><p>Chỉ một tờ giấy là xong sao? Đưa thành ứng dụng thì sao? Nếu mất mạng thì sao? Tôi lo lắm, gió thổi là bay mất.</p></div></div></div><div class="nav-eps"><a class="btn" href="4_margin_lab.html">← Tập trước</a><a class="btn" href="index.html">Trang chủ</a><a class="btn primary" href="6_quote_app.html">Tập sau: bảng quy tắc là báo giá: ứng dụng báo phí y tế →</a></div></div></div></section></main><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, đối chiếu sinh học, luận điểm và câu hỏi mở xuất hiện trên trang này. Tìm kiếm, bấm từng mục để xem quan hệ với các mục khác, và bấm “Xem giải thích” để quay lại phần chính.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn về thành tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "5_surrogate_tree", "nodes": [{"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "vi": "Độ chính xác"}, "page": "5_surrogate_tree", "anchor": "#teacher", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다.", "vi": "Tỷ lệ đoán đúng. Dễ bị đánh lừa khi dữ liệu mất cân bằng."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt", "vi": "Prompt"}, "page": "5_surrogate_tree", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "vi": "Đoạn văn cho AI biết cần tạo ra thứ gì."}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "vi": "Giáo dục"}, "page": "5_surrogate_tree", "anchor": "#author-sec", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/s10-01", "type": "Method", "label": {"ko": "SPLIT", "en": "SPLIT"}, "page": "5_surrogate_tree", "anchor": "#practice", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "구분기호로 문자열을 여러 셀에 나눠요.", "vi": "Tách chuỗi thành nhiều ô bằng ký tự phân cách."}}, {"id": "lab:concept/cross-validation", "type": "Method", "label": {"ko": "교차검증", "en": "Cross-validation", "vi": "Kiểm định chéo"}, "page": "5_surrogate_tree", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "ml", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다섯 조각으로 다섯 번 재기", "vi": "Đo năm lần trên năm phần"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "5_surrogate_tree", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "vi": "Cộng tất cả giá trị rồi chia cho số lượng. Thể hiện điểm giữa của dữ liệu."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "vi": "Chỉ số độ chính xác và hàm mất mát"}, "page": "5_surrogate_tree", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting", "vi": "Prompting"}, "page": "5_surrogate_tree", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "vi": "Giáo dục"}, "page": "5_surrogate_tree", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/data-cleaning", "type": "Topic", "label": {"ko": "데이터 정제·결측치", "en": "Data cleaning and missing values", "vi": "Làm sạch dữ liệu · giá trị thiếu"}, "page": "5_surrogate_tree", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/cross-validation", "type": "Topic", "label": {"ko": "교차검증", "en": "Cross-validation", "vi": "Kiểm định chéo"}, "page": "5_surrogate_tree", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "vi": "Giá trị đại diện"}, "page": "5_surrogate_tree", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#teacher", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#author-sec", "confidence": "medium"}, {"s": "lab:method/s10-01", "p": "lab:broader", "o": "lab:topic/data-cleaning", "anchor": "#practice", "confidence": "medium"}, {"s": "lab:concept/cross-validation", "p": "lab:broader", "o": "lab:topic/cross-validation", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#prompt", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5편 · 최고 모델을 흉내 내는 나무 | 인슈어테크 #3","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"인슈어테크 #3","schema:about":[{"@id":"lab:metric/accuracy"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/training-development"},{"@id":"lab:method/s10-01"},{"@id":"lab:concept/cross-validation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_surrogate_tree","lab:anchor":"#teacher","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_surrogate_tree","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"5_surrogate_tree","lab:anchor":"#author-sec","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:method/s10-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SPLIT","@language":"ko"},{"@value":"SPLIT","@language":"en"}],"skos:definition":[{"@value":"구분기호로 문자열을 여러 셀에 나눠요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#practice","lab:broader":[{"@id":"lab:topic/data-cleaning"}],"skos:broader":[{"@id":"lab:topic/data-cleaning"}]},{"@id":"lab:concept/cross-validation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"skos:definition":[{"@value":"다섯 조각으로 다섯 번 재기","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/cross-validation"}],"skos:broader":[{"@id":"lab:topic/cross-validation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#kg"},{"@id":"lab:topic/data-cleaning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 정제·결측치","@language":"ko"},{"@value":"Data cleaning and missing values","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#kg"},{"@id":"lab:topic/cross-validation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교차검증","@language":"ko"},{"@value":"Cross-validation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"5_surrogate_tree","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Tập 5 · Cây bắt chước mô hình giỏi nhất | Insurtech #3", "number": "06", "series": "Insurtech #3", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:concept/prompt", "lab:concept/training-development", "lab:method/s10-01", "lab:concept/cross-validation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/5_surrogate_tree.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Tập 5 · Cây bắt chước mô hình giỏi nhất | Insurtech #3. Insurtech #3, v1.1.", "title_ko": "5편 · 최고 모델을 흉내 내는 나무 | 인슈어테크 #3", "series_ko": "인슈어테크 #3", "suggestedCitation_ko": "안상선 (2026). 5편 · 최고 모델을 흉내 내는 나무 | 인슈어테크 #3. 인슈어테크 #3, v1.1.", "language": ["vi"], "translationOf": "5_surrogate_tree.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>Cây bắt chước mô hình giỏi nhất</b> · AI (trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy</p><p>Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo)</p><p><b>Đây là mô hình minh họa:</b> chuỗi bài này dùng nguyên bộ dữ liệu chi phí y tế bảo hiểm công khai để học (1.338 dòng). Không tạo dữ liệu giả hay tăng cường dữ liệu. Chỉ loại bỏ một dòng trùng hoàn toàn, còn biến mục tiêu (charges) không cắt hay sửa. Con số trên núm chọn số lá và bảng quy tắc được tính trước bằng cách học mọi cây từ 2 đến 16 lá trong Python.</p><p><b>Lưu ý:</b> series này là giải thích phục vụ giáo dục. Không phải tư vấn mua bảo hiểm · phí bảo hiểm · thẩm định bồi thường · đầu tư · y tế. Dữ liệu là bản gốc dùng để học công khai, không phản ánh tiêu chí định phí hay thẩm định hiện hành của bất kỳ công ty bảo hiểm nào. Thông tin sức khỏe (hút thuốc · BMI) chỉ để giải thích, không phải tư vấn y tế. Trong định phí bảo hiểm thực tế, việc dùng các đặc điểm như giới tính · vùng · tuổi có thể bị cấm hoặc hạn chế theo quy định giám sát.</p><p><b>Dữ liệu:</b> Medical Cost (insurance.csv) công khai dùng để học (<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">CSV gốc</a>) · bản sao trong kho <a href="data/insurance.csv">data/insurance.csv</a> (md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>) · cách chia <a href="data/split.csv">data/split.csv</a></p><p><b>Tham khảo:</b> scikit-learn User Guide (Linear Models, Nearest Neighbors, Decision Trees, Ensembles, Model evaluation)</p><p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.vi">CC BY-NC 4.0</a> — Ví dụ ghi nguồn: “AI (Trí tuệ nhân tạo) x Kinh doanh #1 Insurtech_03_Mô hình hồi quy, Ahn Sangsun (Giám đốc điều hành M-Robo), CC BY-NC 4.0”</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-03/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>Chính xác.</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>Hãy nghĩ lại.</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='Đã sao chép';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='Chọn trực tiếp rồi sao chép'})}catch(e){btn.textContent='Chọn trực tiếp rồi sao chép'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# Tải mã chung (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+
+// ---------- 회귀용 도우미 ----------
+const fmtD=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(x,d=3)=>Number(x).toFixed(d);
+function setBarV(el,frac,base,txt){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,frac))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+Math.max(0,Math.min(1,base))*100+'% - 1px)'}}el.querySelector('.v').textContent=txt}
+// 간단한 좌표 그림: plot(cv,{h,x:[min,max],y:[min,max],xt:[...],yt:[...],xl,yl,xf,yf,draw:(c,X,Y)=>{}})
+function plot(cv,o){const {c,w,h}=prep(cv,o.h||320);const L=o.left||62,R=12,T=12,B=o.bottom||40;const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R);const Y=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-T-B);
+ c.clearRect(0,0,w,h);c.font='11px '+cssv('--f-mono');c.lineWidth=1;
+ (o.yt||[]).forEach(t=>{c.strokeStyle=cssv('--grid');c.beginPath();c.moveTo(L,Math.round(Y(t))+.5);c.lineTo(w-R,Math.round(Y(t))+.5);c.stroke();c.fillStyle=cssv('--muted');c.textAlign='right';c.fillText((o.yf||String)(t),L-6,Y(t)+4)});
+ (o.xt||[]).forEach(t=>{c.fillStyle=cssv('--muted');c.textAlign='center';c.fillText((o.xf||String)(t),X(t),h-B+16)});
+ c.strokeStyle=cssv('--line');c.strokeRect(L+.5,T+.5,w-L-R-1,h-T-B-1);
+ c.fillStyle=cssv('--muted');c.textAlign='center';if(o.xl)c.fillText(o.xl,L+(w-L-R)/2,h-6);
+ if(o.yl){c.save();c.translate(12,T+(h-T-B)/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore()}
+ c.save();c.beginPath();c.rect(L,T,w-L-R,h-T-B);c.clip();if(o.draw)o.draw(c,X,Y,w,h);c.restore();return {c,X,Y,w,h,L,R,T,B}}
+function dot(c,x,y,r,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1}
+function line(c,pts,col,lw,dash){c.strokeStyle=col;c.lineWidth=lw||2;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);c.lineWidth=1}
+const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(0)+'k':'$'+v;
+
+const D={"per":{"2":{"p":[8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,32264.5,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,32264.5,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,32264.5,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,32264.5,8491.0,8491.0,8491.0,32264.5,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,32264.5,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,8491.0,32264.5,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,32264.5,32264.5,8491.0,32264.5,32264.5,32264.5,32264.5,32264.5,8491.0,32264.5,8491.0,8491.0,8491.0,32264.5,8491.0,8491.0,8491.0],"rules":[["Không hút thuốc",8490.98,855],["Hút thuốc",32264.53,214]],"m":{"depth":1.0,"cv_fid_R2":0.7086553346051441,"fid_R2":0.6999387537234656,"fid_MAE":4768.284230036267,"MAE":5752.997629007145,"MAE_top10":10237.036599614064,"direct_MAE":5749.884223511006,"direct_MAE_top10":10123.490210057584,"under_rate":0.44776119402985076},"root":"Hút thuốc"},"3":{"p":[8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,41494.8,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,41494.8,41494.8,8491.0,8491.0,8491.0,21338.9,8491.0,41494.8,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,8491.0,41494.8,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,41494.8,21338.9,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,21338.9,21338.9,21338.9,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0,41494.8,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,21338.9,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,21338.9,8491.0,8491.0,8491.0,21338.9,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0,21338.9,8491.0,21338.9,41494.8,8491.0,8491.0,8491.0,8491.0,41494.8,8491.0,21338.9,8491.0,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,41494.8,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,8491.0,21338.9,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,8491.0,21338.9,21338.9,8491.0,41494.8,21338.9,21338.9,41494.8,41494.8,8491.0,21338.9,8491.0,8491.0,8491.0,21338.9,8491.0,8491.0,8491.0],"rules":[["Không hút thuốc",8490.98,855],["Hút thuốc · BMI ≤ 30,01",21338.87,98],["Hút thuốc · BMI > 30,01",41494.83,116]],"m":{"depth":2.0,"cv_fid_R2":0.8654177532976896,"fid_R2":0.8791102175857456,"fid_MAE":3337.70346135079,"MAE":4476.241777018587,"MAE_top10":5382.468379119901,"direct_MAE":4476.130601630289,"direct_MAE_top10":5392.401060233061,"under_rate":0.43283582089552236},"root":"Hút thuốc"},"4":{"p":[5452.3,5452.3,41494.8,12271.4,5452.3,12271.4,12271.4,5452.3,5452.3,12271.4,12271.4,41494.8,5452.3,5452.3,5452.3,41494.8,12271.4,12271.4,5452.3,5452.3,41494.8,41494.8,12271.4,5452.3,5452.3,5452.3,5452.3,12271.4,41494.8,5452.3,5452.3,5452.3,5452.3,12271.4,5452.3,5452.3,5452.3,12271.4,5452.3,21338.9,5452.3,41494.8,41494.8,12271.4,12271.4,12271.4,21338.9,5452.3,41494.8,5452.3,12271.4,21338.9,12271.4,5452.3,5452.3,41494.8,5452.3,5452.3,5452.3,5452.3,5452.3,12271.4,12271.4,5452.3,12271.4,5452.3,5452.3,21338.9,5452.3,5452.3,21338.9,5452.3,5452.3,12271.4,12271.4,12271.4,12271.4,5452.3,12271.4,5452.3,5452.3,5452.3,5452.3,5452.3,5452.3,12271.4,21338.9,5452.3,5452.3,41494.8,5452.3,5452.3,21338.9,5452.3,5452.3,12271.4,5452.3,41494.8,12271.4,12271.4,41494.8,12271.4,12271.4,12271.4,5452.3,5452.3,12271.4,5452.3,41494.8,21338.9,5452.3,12271.4,12271.4,5452.3,5452.3,5452.3,12271.4,12271.4,5452.3,5452.3,5452.3,12271.4,12271.4,12271.4,5452.3,12271.4,5452.3,21338.9,12271.4,21338.9,21338.9,21338.9,12271.4,5452.3,12271.4,5452.3,12271.4,12271.4,5452.3,12271.4,12271.4,41494.8,5452.3,5452.3,5452.3,12271.4,5452.3,5452.3,12271.4,12271.4,41494.8,12271.4,12271.4,12271.4,5452.3,12271.4,5452.3,5452.3,5452.3,12271.4,5452.3,5452.3,21338.9,12271.4,5452.3,12271.4,41494.8,12271.4,41494.8,5452.3,5452.3,12271.4,5452.3,41494.8,12271.4,21338.9,5452.3,5452.3,21338.9,5452.3,5452.3,12271.4,5452.3,12271.4,12271.4,5452.3,5452.3,21338.9,21338.9,12271.4,12271.4,12271.4,21338.9,41494.8,5452.3,12271.4,12271.4,12271.4,5452.3,41494.8,12271.4,5452.3,21338.9,5452.3,12271.4,5452.3,5452.3,21338.9,5452.3,5452.3,5452.3,21338.9,5452.3,21338.9,41494.8,5452.3,5452.3,5452.3,12271.4,41494.8,12271.4,21338.9,5452.3,5452.3,41494.8,5452.3,5452.3,5452.3,5452.3,21338.9,12271.4,41494.8,12271.4,5452.3,12271.4,5452.3,12271.4,5452.3,5452.3,21338.9,5452.3,21338.9,5452.3,5452.3,5452.3,12271.4,12271.4,12271.4,12271.4,5452.3,5452.3,21338.9,21338.9,12271.4,41494.8,21338.9,21338.9,41494.8,41494.8,5452.3,21338.9,12271.4,12271.4,12271.4,21338.9,5452.3,12271.4,12271.4],"rules":[["Không hút · tuổi ≤ 42,5",5452.28,474],["Không hút · tuổi > 42,5",12271.42,381],["Hút thuốc · BMI ≤ 30,01",21338.87,98],["Hút thuốc · BMI > 30,01",41494.83,116]],"m":{"depth":2.0,"cv_fid_R2":0.937464152741782,"fid_R2":0.9441097734728177,"fid_MAE":2063.3081054719223,"MAE":3403.4698530973924,"MAE_top10":5242.452280933412,"direct_MAE":3399.3883754162994,"direct_MAE_top10":5250.996485384507,"under_rate":0.35447761194029853},"root":"Hút thuốc"},"5":{"p":[5452.3,5452.3,45151.3,12271.4,5452.3,12271.4,12271.4,5452.3,5452.3,12271.4,12271.4,45151.3,5452.3,5452.3,5452.3,45151.3,12271.4,12271.4,5452.3,5452.3,38310.2,45151.3,12271.4,5452.3,5452.3,5452.3,5452.3,12271.4,45151.3,5452.3,5452.3,5452.3,5452.3,12271.4,5452.3,5452.3,5452.3,12271.4,5452.3,21338.9,5452.3,38310.2,45151.3,12271.4,12271.4,12271.4,21338.9,5452.3,38310.2,5452.3,12271.4,21338.9,12271.4,5452.3,5452.3,38310.2,5452.3,5452.3,5452.3,5452.3,5452.3,12271.4,12271.4,5452.3,12271.4,5452.3,5452.3,21338.9,5452.3,5452.3,21338.9,5452.3,5452.3,12271.4,12271.4,12271.4,12271.4,5452.3,12271.4,5452.3,5452.3,5452.3,5452.3,5452.3,5452.3,12271.4,21338.9,5452.3,5452.3,38310.2,5452.3,5452.3,21338.9,5452.3,5452.3,12271.4,5452.3,38310.2,12271.4,12271.4,38310.2,12271.4,12271.4,12271.4,5452.3,5452.3,12271.4,5452.3,45151.3,21338.9,5452.3,12271.4,12271.4,5452.3,5452.3,5452.3,12271.4,12271.4,5452.3,5452.3,5452.3,12271.4,12271.4,12271.4,5452.3,12271.4,5452.3,21338.9,12271.4,21338.9,21338.9,21338.9,12271.4,5452.3,12271.4,5452.3,12271.4,12271.4,5452.3,12271.4,12271.4,45151.3,5452.3,5452.3,5452.3,12271.4,5452.3,5452.3,12271.4,12271.4,45151.3,12271.4,12271.4,12271.4,5452.3,12271.4,5452.3,5452.3,5452.3,12271.4,5452.3,5452.3,21338.9,12271.4,5452.3,12271.4,38310.2,12271.4,38310.2,5452.3,5452.3,12271.4,5452.3,38310.2,12271.4,21338.9,5452.3,5452.3,21338.9,5452.3,5452.3,12271.4,5452.3,12271.4,12271.4,5452.3,5452.3,21338.9,21338.9,12271.4,12271.4,12271.4,21338.9,38310.2,5452.3,12271.4,12271.4,12271.4,5452.3,38310.2,12271.4,5452.3,21338.9,5452.3,12271.4,5452.3,5452.3,21338.9,5452.3,5452.3,5452.3,21338.9,5452.3,21338.9,45151.3,5452.3,5452.3,5452.3,12271.4,45151.3,12271.4,21338.9,5452.3,5452.3,38310.2,5452.3,5452.3,5452.3,5452.3,21338.9,12271.4,38310.2,12271.4,5452.3,12271.4,5452.3,12271.4,5452.3,5452.3,21338.9,5452.3,21338.9,5452.3,5452.3,5452.3,12271.4,12271.4,12271.4,12271.4,5452.3,5452.3,21338.9,21338.9,12271.4,38310.2,21338.9,21338.9,45151.3,38310.2,5452.3,21338.9,12271.4,12271.4,12271.4,21338.9,5452.3,12271.4,12271.4],"rules":[["Không hút · tuổi ≤ 42,5",5452.28,474],["Không hút · tuổi > 42,5",12271.42,381],["Hút thuốc · BMI ≤ 30,01",21338.87,98],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5",38310.21,62],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":3.0,"cv_fid_R2":0.9448827378788779,"fid_R2":0.9556257553896972,"fid_MAE":1891.721531988254,"MAE":3241.2390581463055,"MAE_top10":4103.95743589439,"direct_MAE":3257.084898069643,"direct_MAE_top10":4288.709909210387,"under_rate":0.3656716417910448},"root":"Hút thuốc"},"6":{"p":[5452.3,5452.3,45151.3,11303.7,5452.3,11303.7,11303.7,5452.3,5452.3,11303.7,15311.2,45151.3,5452.3,5452.3,5452.3,45151.3,11303.7,11303.7,5452.3,5452.3,38310.2,45151.3,11303.7,5452.3,5452.3,5452.3,5452.3,11303.7,45151.3,5452.3,5452.3,5452.3,5452.3,15311.2,5452.3,5452.3,5452.3,11303.7,5452.3,21338.9,5452.3,38310.2,45151.3,11303.7,15311.2,11303.7,21338.9,5452.3,38310.2,5452.3,15311.2,21338.9,11303.7,5452.3,5452.3,38310.2,5452.3,5452.3,5452.3,5452.3,5452.3,11303.7,15311.2,5452.3,11303.7,5452.3,5452.3,21338.9,5452.3,5452.3,21338.9,5452.3,5452.3,11303.7,11303.7,11303.7,15311.2,5452.3,11303.7,5452.3,5452.3,5452.3,5452.3,5452.3,5452.3,11303.7,21338.9,5452.3,5452.3,38310.2,5452.3,5452.3,21338.9,5452.3,5452.3,11303.7,5452.3,38310.2,11303.7,11303.7,38310.2,11303.7,15311.2,11303.7,5452.3,5452.3,11303.7,5452.3,45151.3,21338.9,5452.3,11303.7,11303.7,5452.3,5452.3,5452.3,15311.2,15311.2,5452.3,5452.3,5452.3,11303.7,11303.7,15311.2,5452.3,11303.7,5452.3,21338.9,11303.7,21338.9,21338.9,21338.9,15311.2,5452.3,11303.7,5452.3,11303.7,11303.7,5452.3,11303.7,11303.7,45151.3,5452.3,5452.3,5452.3,11303.7,5452.3,5452.3,11303.7,15311.2,45151.3,11303.7,15311.2,15311.2,5452.3,11303.7,5452.3,5452.3,5452.3,11303.7,5452.3,5452.3,21338.9,11303.7,5452.3,11303.7,38310.2,11303.7,38310.2,5452.3,5452.3,11303.7,5452.3,38310.2,11303.7,21338.9,5452.3,5452.3,21338.9,5452.3,5452.3,11303.7,5452.3,15311.2,11303.7,5452.3,5452.3,21338.9,21338.9,11303.7,11303.7,11303.7,21338.9,38310.2,5452.3,11303.7,11303.7,11303.7,5452.3,38310.2,11303.7,5452.3,21338.9,5452.3,11303.7,5452.3,5452.3,21338.9,5452.3,5452.3,5452.3,21338.9,5452.3,21338.9,45151.3,5452.3,5452.3,5452.3,11303.7,45151.3,11303.7,21338.9,5452.3,5452.3,38310.2,5452.3,5452.3,5452.3,5452.3,21338.9,11303.7,38310.2,11303.7,5452.3,11303.7,5452.3,11303.7,5452.3,5452.3,21338.9,5452.3,21338.9,5452.3,5452.3,5452.3,11303.7,11303.7,11303.7,11303.7,5452.3,5452.3,21338.9,21338.9,11303.7,38310.2,21338.9,21338.9,45151.3,38310.2,5452.3,21338.9,11303.7,11303.7,11303.7,21338.9,5452.3,15311.2,11303.7],"rules":[["Không hút · tuổi ≤ 42,5",5452.28,474],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5",11303.73,289],["Không hút · tuổi > 42,5 · tuổi > 58,5",15311.21,92],["Hút thuốc · BMI ≤ 30,01",21338.87,98],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5",38310.21,62],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":3.0,"cv_fid_R2":0.9508141007572458,"fid_R2":0.9607096094442733,"fid_MAE":1749.8954171740597,"MAE":3113.4140354308242,"MAE_top10":4139.797646533209,"direct_MAE":3108.6560128183482,"direct_MAE_top10":4258.705339992435,"under_rate":0.3619402985074627},"root":"Hút thuốc"},"7":{"p":[5452.3,5452.3,45151.3,11303.7,5452.3,11303.7,11303.7,5452.3,5452.3,11303.7,15311.2,45151.3,5452.3,5452.3,5452.3,45151.3,11303.7,11303.7,5452.3,5452.3,38310.2,45151.3,11303.7,5452.3,5452.3,5452.3,5452.3,11303.7,45151.3,5452.3,5452.3,5452.3,5452.3,15311.2,5452.3,5452.3,5452.3,11303.7,5452.3,24941.7,5452.3,38310.2,45151.3,11303.7,15311.2,11303.7,24941.7,5452.3,38310.2,5452.3,15311.2,24941.7,11303.7,5452.3,5452.3,38310.2,5452.3,5452.3,5452.3,5452.3,5452.3,11303.7,15311.2,5452.3,11303.7,5452.3,5452.3,24941.7,5452.3,5452.3,18522.1,5452.3,5452.3,11303.7,11303.7,11303.7,15311.2,5452.3,11303.7,5452.3,5452.3,5452.3,5452.3,5452.3,5452.3,11303.7,18522.1,5452.3,5452.3,38310.2,5452.3,5452.3,18522.1,5452.3,5452.3,11303.7,5452.3,38310.2,11303.7,11303.7,38310.2,11303.7,15311.2,11303.7,5452.3,5452.3,11303.7,5452.3,45151.3,24941.7,5452.3,11303.7,11303.7,5452.3,5452.3,5452.3,15311.2,15311.2,5452.3,5452.3,5452.3,11303.7,11303.7,15311.2,5452.3,11303.7,5452.3,18522.1,11303.7,24941.7,18522.1,18522.1,15311.2,5452.3,11303.7,5452.3,11303.7,11303.7,5452.3,11303.7,11303.7,45151.3,5452.3,5452.3,5452.3,11303.7,5452.3,5452.3,11303.7,15311.2,45151.3,11303.7,15311.2,15311.2,5452.3,11303.7,5452.3,5452.3,5452.3,11303.7,5452.3,5452.3,24941.7,11303.7,5452.3,11303.7,38310.2,11303.7,38310.2,5452.3,5452.3,11303.7,5452.3,38310.2,11303.7,24941.7,5452.3,5452.3,18522.1,5452.3,5452.3,11303.7,5452.3,15311.2,11303.7,5452.3,5452.3,18522.1,24941.7,11303.7,11303.7,11303.7,18522.1,38310.2,5452.3,11303.7,11303.7,11303.7,5452.3,38310.2,11303.7,5452.3,24941.7,5452.3,11303.7,5452.3,5452.3,18522.1,5452.3,5452.3,5452.3,24941.7,5452.3,24941.7,45151.3,5452.3,5452.3,5452.3,11303.7,45151.3,11303.7,18522.1,5452.3,5452.3,38310.2,5452.3,5452.3,5452.3,5452.3,18522.1,11303.7,38310.2,11303.7,5452.3,11303.7,5452.3,11303.7,5452.3,5452.3,18522.1,5452.3,24941.7,5452.3,5452.3,5452.3,11303.7,11303.7,11303.7,11303.7,5452.3,5452.3,18522.1,18522.1,11303.7,38310.2,18522.1,18522.1,45151.3,38310.2,5452.3,24941.7,11303.7,11303.7,11303.7,18522.1,5452.3,15311.2,11303.7],"rules":[["Không hút · tuổi ≤ 42,5",5452.28,474],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5",11303.73,289],["Không hút · tuổi > 42,5 · tuổi > 58,5",15311.21,92],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5",38310.21,62],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":3.0,"cv_fid_R2":0.9595053906160903,"fid_R2":0.9715311041053095,"fid_MAE":1554.1472889335187,"MAE":2963.206175166581,"MAE_top10":4110.684039108977,"direct_MAE":2978.7752808321525,"direct_MAE_top10":4293.092402302198,"under_rate":0.3694029850746269},"root":"Hút thuốc"},"8":{"p":[3510.1,6283.0,45151.3,11303.7,6283.0,11303.7,11303.7,6283.0,6283.0,11303.7,15311.2,45151.3,6283.0,3510.1,6283.0,45151.3,11303.7,11303.7,3510.1,3510.1,38310.2,45151.3,11303.7,3510.1,6283.0,3510.1,6283.0,11303.7,45151.3,6283.0,6283.0,3510.1,3510.1,15311.2,6283.0,6283.0,6283.0,11303.7,3510.1,24941.7,6283.0,38310.2,45151.3,11303.7,15311.2,11303.7,24941.7,6283.0,38310.2,3510.1,15311.2,24941.7,11303.7,6283.0,6283.0,38310.2,6283.0,6283.0,3510.1,6283.0,3510.1,11303.7,15311.2,3510.1,11303.7,6283.0,6283.0,24941.7,6283.0,6283.0,18522.1,6283.0,6283.0,11303.7,11303.7,11303.7,15311.2,6283.0,11303.7,3510.1,3510.1,6283.0,3510.1,3510.1,6283.0,11303.7,18522.1,6283.0,6283.0,38310.2,6283.0,6283.0,18522.1,6283.0,6283.0,11303.7,3510.1,38310.2,11303.7,11303.7,38310.2,11303.7,15311.2,11303.7,6283.0,6283.0,11303.7,6283.0,45151.3,24941.7,3510.1,11303.7,11303.7,6283.0,6283.0,3510.1,15311.2,15311.2,6283.0,6283.0,6283.0,11303.7,11303.7,15311.2,6283.0,11303.7,3510.1,18522.1,11303.7,24941.7,18522.1,18522.1,15311.2,6283.0,11303.7,6283.0,11303.7,11303.7,6283.0,11303.7,11303.7,45151.3,3510.1,6283.0,6283.0,11303.7,6283.0,6283.0,11303.7,15311.2,45151.3,11303.7,15311.2,15311.2,6283.0,11303.7,6283.0,6283.0,3510.1,11303.7,6283.0,6283.0,24941.7,11303.7,6283.0,11303.7,38310.2,11303.7,38310.2,6283.0,6283.0,11303.7,6283.0,38310.2,11303.7,24941.7,6283.0,6283.0,18522.1,6283.0,6283.0,11303.7,6283.0,15311.2,11303.7,6283.0,6283.0,18522.1,24941.7,11303.7,11303.7,11303.7,18522.1,38310.2,6283.0,11303.7,11303.7,11303.7,6283.0,38310.2,11303.7,6283.0,24941.7,6283.0,11303.7,6283.0,3510.1,18522.1,6283.0,3510.1,3510.1,24941.7,3510.1,24941.7,45151.3,6283.0,6283.0,6283.0,11303.7,45151.3,11303.7,18522.1,6283.0,3510.1,38310.2,3510.1,6283.0,6283.0,6283.0,18522.1,11303.7,38310.2,11303.7,6283.0,11303.7,6283.0,11303.7,6283.0,6283.0,18522.1,3510.1,24941.7,6283.0,6283.0,6283.0,11303.7,11303.7,11303.7,11303.7,3510.1,6283.0,18522.1,18522.1,11303.7,38310.2,18522.1,18522.1,45151.3,38310.2,3510.1,24941.7,11303.7,11303.7,11303.7,18522.1,6283.0,15311.2,11303.7],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5",3510.06,142],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5",6282.99,332],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5",11303.73,289],["Không hút · tuổi > 42,5 · tuổi > 58,5",15311.21,92],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5",38310.21,62],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":3.0,"cv_fid_R2":0.9648659178326463,"fid_R2":0.9744264089168707,"fid_MAE":1449.0753714616844,"MAE":2839.142176007807,"MAE_top10":4110.684039108977,"direct_MAE":2849.8065474781847,"direct_MAE_top10":4293.092402302198,"under_rate":0.33955223880597013},"root":"Hút thuốc"},"9":{"p":[3510.1,6283.0,45151.3,12574.2,6283.0,10307.7,10307.7,6283.0,6283.0,10307.7,15311.2,45151.3,6283.0,3510.1,6283.0,45151.3,12574.2,12574.2,3510.1,3510.1,38310.2,45151.3,10307.7,3510.1,6283.0,3510.1,6283.0,10307.7,45151.3,6283.0,6283.0,3510.1,3510.1,15311.2,6283.0,6283.0,6283.0,10307.7,3510.1,24941.7,6283.0,38310.2,45151.3,12574.2,15311.2,10307.7,24941.7,6283.0,38310.2,3510.1,15311.2,24941.7,12574.2,6283.0,6283.0,38310.2,6283.0,6283.0,3510.1,6283.0,3510.1,10307.7,15311.2,3510.1,10307.7,6283.0,6283.0,24941.7,6283.0,6283.0,18522.1,6283.0,6283.0,12574.2,10307.7,10307.7,15311.2,6283.0,12574.2,3510.1,3510.1,6283.0,3510.1,3510.1,6283.0,12574.2,18522.1,6283.0,6283.0,38310.2,6283.0,6283.0,18522.1,6283.0,6283.0,12574.2,3510.1,38310.2,12574.2,10307.7,38310.2,12574.2,15311.2,12574.2,6283.0,6283.0,12574.2,6283.0,45151.3,24941.7,3510.1,10307.7,10307.7,6283.0,6283.0,3510.1,15311.2,15311.2,6283.0,6283.0,6283.0,12574.2,10307.7,15311.2,6283.0,10307.7,3510.1,18522.1,12574.2,24941.7,18522.1,18522.1,15311.2,6283.0,10307.7,6283.0,10307.7,10307.7,6283.0,10307.7,12574.2,45151.3,3510.1,6283.0,6283.0,12574.2,6283.0,6283.0,10307.7,15311.2,45151.3,10307.7,15311.2,15311.2,6283.0,10307.7,6283.0,6283.0,3510.1,10307.7,6283.0,6283.0,24941.7,12574.2,6283.0,12574.2,38310.2,12574.2,38310.2,6283.0,6283.0,10307.7,6283.0,38310.2,10307.7,24941.7,6283.0,6283.0,18522.1,6283.0,6283.0,10307.7,6283.0,15311.2,12574.2,6283.0,6283.0,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,38310.2,6283.0,10307.7,12574.2,10307.7,6283.0,38310.2,10307.7,6283.0,24941.7,6283.0,12574.2,6283.0,3510.1,18522.1,6283.0,3510.1,3510.1,24941.7,3510.1,24941.7,45151.3,6283.0,6283.0,6283.0,12574.2,45151.3,12574.2,18522.1,6283.0,3510.1,38310.2,3510.1,6283.0,6283.0,6283.0,18522.1,12574.2,38310.2,10307.7,6283.0,12574.2,6283.0,12574.2,6283.0,6283.0,18522.1,3510.1,24941.7,6283.0,6283.0,6283.0,12574.2,12574.2,12574.2,10307.7,3510.1,6283.0,18522.1,18522.1,10307.7,38310.2,18522.1,18522.1,45151.3,38310.2,3510.1,24941.7,10307.7,10307.7,12574.2,18522.1,6283.0,15311.2,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5",3510.06,142],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5",6282.99,332],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5",15311.21,92],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5",38310.21,62],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":4.0,"cv_fid_R2":0.9682701466535609,"fid_R2":0.9765002607852703,"fid_MAE":1372.0606486304434,"MAE":2762.9189281182566,"MAE_top10":4063.629103812846,"direct_MAE":2839.932674698717,"direct_MAE_top10":4293.092402302198,"under_rate":0.30597014925373134},"root":"Hút thuốc"},"10":{"p":[3510.1,6283.0,45151.3,12574.2,6283.0,10307.7,10307.7,6283.0,6283.0,10307.7,15311.2,45151.3,6283.0,3510.1,6283.0,45151.3,12574.2,12574.2,3510.1,3510.1,40580.1,45151.3,10307.7,3510.1,6283.0,3510.1,6283.0,10307.7,45151.3,6283.0,6283.0,3510.1,3510.1,15311.2,6283.0,6283.0,6283.0,10307.7,3510.1,24941.7,6283.0,36040.4,45151.3,12574.2,15311.2,10307.7,24941.7,6283.0,40580.1,3510.1,15311.2,24941.7,12574.2,6283.0,6283.0,36040.4,6283.0,6283.0,3510.1,6283.0,3510.1,10307.7,15311.2,3510.1,10307.7,6283.0,6283.0,24941.7,6283.0,6283.0,18522.1,6283.0,6283.0,12574.2,10307.7,10307.7,15311.2,6283.0,12574.2,3510.1,3510.1,6283.0,3510.1,3510.1,6283.0,12574.2,18522.1,6283.0,6283.0,40580.1,6283.0,6283.0,18522.1,6283.0,6283.0,12574.2,3510.1,36040.4,12574.2,10307.7,40580.1,12574.2,15311.2,12574.2,6283.0,6283.0,12574.2,6283.0,45151.3,24941.7,3510.1,10307.7,10307.7,6283.0,6283.0,3510.1,15311.2,15311.2,6283.0,6283.0,6283.0,12574.2,10307.7,15311.2,6283.0,10307.7,3510.1,18522.1,12574.2,24941.7,18522.1,18522.1,15311.2,6283.0,10307.7,6283.0,10307.7,10307.7,6283.0,10307.7,12574.2,45151.3,3510.1,6283.0,6283.0,12574.2,6283.0,6283.0,10307.7,15311.2,45151.3,10307.7,15311.2,15311.2,6283.0,10307.7,6283.0,6283.0,3510.1,10307.7,6283.0,6283.0,24941.7,12574.2,6283.0,12574.2,40580.1,12574.2,36040.4,6283.0,6283.0,10307.7,6283.0,36040.4,10307.7,24941.7,6283.0,6283.0,18522.1,6283.0,6283.0,10307.7,6283.0,15311.2,12574.2,6283.0,6283.0,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,36040.4,6283.0,10307.7,12574.2,10307.7,6283.0,36040.4,10307.7,6283.0,24941.7,6283.0,12574.2,6283.0,3510.1,18522.1,6283.0,3510.1,3510.1,24941.7,3510.1,24941.7,45151.3,6283.0,6283.0,6283.0,12574.2,45151.3,12574.2,18522.1,6283.0,3510.1,36040.4,3510.1,6283.0,6283.0,6283.0,18522.1,12574.2,36040.4,10307.7,6283.0,12574.2,6283.0,12574.2,6283.0,6283.0,18522.1,3510.1,24941.7,6283.0,6283.0,6283.0,12574.2,12574.2,12574.2,10307.7,3510.1,6283.0,18522.1,18522.1,10307.7,36040.4,18522.1,18522.1,45151.3,40580.1,3510.1,24941.7,10307.7,10307.7,12574.2,18522.1,6283.0,15311.2,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5",3510.06,142],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5",6282.99,332],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5",15311.21,92],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi ≤ 27,5",36040.35,31],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi > 27,5",40580.07,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":4.0,"cv_fid_R2":0.9704034354539263,"fid_R2":0.9786662012677039,"fid_MAE":1320.8249108141968,"MAE":2751.5014449973773,"MAE_top10":4286.575631736151,"direct_MAE":2830.446076271295,"direct_MAE_top10":4607.343545711923,"under_rate":0.2947761194029851},"root":"Hút thuốc"},"11":{"p":[3510.1,5710.7,45151.3,12574.2,5710.7,10307.7,10307.7,5710.7,5710.7,10307.7,15311.2,45151.3,5710.7,3510.1,5710.7,45151.3,12574.2,12574.2,3510.1,3510.1,40580.1,45151.3,10307.7,3510.1,7669.4,3510.1,5710.7,10307.7,45151.3,5710.7,7669.4,3510.1,3510.1,15311.2,5710.7,5710.7,7669.4,10307.7,3510.1,24941.7,7669.4,36040.4,45151.3,12574.2,15311.2,10307.7,24941.7,5710.7,40580.1,3510.1,15311.2,24941.7,12574.2,5710.7,5710.7,36040.4,5710.7,5710.7,3510.1,5710.7,3510.1,10307.7,15311.2,3510.1,10307.7,5710.7,7669.4,24941.7,5710.7,5710.7,18522.1,5710.7,7669.4,12574.2,10307.7,10307.7,15311.2,5710.7,12574.2,3510.1,3510.1,5710.7,3510.1,3510.1,5710.7,12574.2,18522.1,7669.4,5710.7,40580.1,5710.7,7669.4,18522.1,7669.4,5710.7,12574.2,3510.1,36040.4,12574.2,10307.7,40580.1,12574.2,15311.2,12574.2,5710.7,5710.7,12574.2,5710.7,45151.3,24941.7,3510.1,10307.7,10307.7,7669.4,7669.4,3510.1,15311.2,15311.2,5710.7,5710.7,7669.4,12574.2,10307.7,15311.2,7669.4,10307.7,3510.1,18522.1,12574.2,24941.7,18522.1,18522.1,15311.2,5710.7,10307.7,5710.7,10307.7,10307.7,5710.7,10307.7,12574.2,45151.3,3510.1,5710.7,7669.4,12574.2,5710.7,7669.4,10307.7,15311.2,45151.3,10307.7,15311.2,15311.2,7669.4,10307.7,7669.4,5710.7,3510.1,10307.7,5710.7,7669.4,24941.7,12574.2,5710.7,12574.2,40580.1,12574.2,36040.4,5710.7,7669.4,10307.7,5710.7,36040.4,10307.7,24941.7,5710.7,5710.7,18522.1,5710.7,5710.7,10307.7,5710.7,15311.2,12574.2,5710.7,5710.7,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,36040.4,5710.7,10307.7,12574.2,10307.7,5710.7,36040.4,10307.7,7669.4,24941.7,7669.4,12574.2,5710.7,3510.1,18522.1,5710.7,3510.1,3510.1,24941.7,3510.1,24941.7,45151.3,5710.7,7669.4,7669.4,12574.2,45151.3,12574.2,18522.1,5710.7,3510.1,36040.4,3510.1,5710.7,7669.4,7669.4,18522.1,12574.2,36040.4,10307.7,5710.7,12574.2,7669.4,12574.2,5710.7,5710.7,18522.1,3510.1,24941.7,5710.7,5710.7,7669.4,12574.2,12574.2,12574.2,10307.7,3510.1,5710.7,18522.1,18522.1,10307.7,36040.4,18522.1,18522.1,45151.3,40580.1,3510.1,24941.7,10307.7,10307.7,12574.2,18522.1,5710.7,15311.2,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5",3510.06,142],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5",5710.72,235],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi > 36,5",7669.41,97],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5",15311.21,92],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi ≤ 27,5",36040.35,31],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi > 27,5",40580.07,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":4.0,"cv_fid_R2":0.9709384068029632,"fid_R2":0.980895483811071,"fid_MAE":1228.5127756910636,"MAE":2723.981343277619,"MAE_top10":4286.575631736151,"direct_MAE":2757.6064759558244,"direct_MAE_top10":4561.03432634471,"under_rate":0.2462686567164179},"root":"Hút thuốc"},"12":{"p":[3510.1,5710.7,45151.3,12574.2,5710.7,10307.7,10307.7,5710.7,5710.7,10307.7,15142.8,45151.3,5710.7,3510.1,5710.7,45151.3,12574.2,12574.2,3510.1,3510.1,40580.1,45151.3,10307.7,3510.1,7669.4,3510.1,5710.7,10307.7,45151.3,5710.7,7669.4,3510.1,3510.1,15142.8,5710.7,5710.7,7669.4,10307.7,3510.1,24941.7,7669.4,36040.4,45151.3,12574.2,15142.8,10307.7,24941.7,5710.7,40580.1,3510.1,15142.8,24941.7,12574.2,5710.7,5710.7,36040.4,5710.7,5710.7,3510.1,5710.7,3510.1,10307.7,15142.8,3510.1,10307.7,5710.7,7669.4,24941.7,5710.7,5710.7,18522.1,5710.7,7669.4,12574.2,10307.7,10307.7,15142.8,5710.7,12574.2,3510.1,3510.1,5710.7,3510.1,3510.1,5710.7,12574.2,18522.1,7669.4,5710.7,40580.1,5710.7,7669.4,18522.1,7669.4,5710.7,12574.2,3510.1,36040.4,12574.2,10307.7,40580.1,12574.2,15142.8,12574.2,5710.7,5710.7,12574.2,5710.7,45151.3,24941.7,3510.1,10307.7,10307.7,7669.4,7669.4,3510.1,15142.8,15142.8,5710.7,5710.7,7669.4,12574.2,10307.7,15142.8,7669.4,10307.7,3510.1,18522.1,12574.2,24941.7,18522.1,18522.1,15142.8,5710.7,10307.7,5710.7,10307.7,10307.7,5710.7,10307.7,12574.2,45151.3,3510.1,5710.7,7669.4,12574.2,5710.7,7669.4,10307.7,15142.8,45151.3,10307.7,15142.8,15142.8,7669.4,10307.7,7669.4,5710.7,3510.1,10307.7,5710.7,7669.4,24941.7,12574.2,5710.7,12574.2,40580.1,12574.2,36040.4,5710.7,7669.4,10307.7,5710.7,36040.4,10307.7,24941.7,5710.7,5710.7,18522.1,5710.7,5710.7,10307.7,5710.7,15142.8,12574.2,5710.7,5710.7,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,36040.4,5710.7,10307.7,12574.2,10307.7,5710.7,36040.4,10307.7,7669.4,24941.7,7669.4,12574.2,5710.7,3510.1,18522.1,5710.7,3510.1,3510.1,24941.7,3510.1,24941.7,45151.3,5710.7,7669.4,7669.4,12574.2,45151.3,12574.2,18522.1,5710.7,3510.1,36040.4,3510.1,5710.7,7669.4,7669.4,18522.1,12574.2,36040.4,10307.7,5710.7,12574.2,7669.4,12574.2,5710.7,5710.7,18522.1,3510.1,24941.7,5710.7,5710.7,7669.4,12574.2,12574.2,12574.2,10307.7,3510.1,5710.7,18522.1,18522.1,10307.7,36040.4,18522.1,18522.1,45151.3,40580.1,3510.1,24941.7,10307.7,10307.7,12574.2,18522.1,5710.7,15142.8,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5",3510.06,142],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5",5710.72,235],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi > 36,5",7669.41,97],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con ≤ 3,5",15142.81,91],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con > 3,5",30636.18,1],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi ≤ 27,5",36040.35,31],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi > 27,5",40580.07,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":4.0,"cv_fid_R2":0.9728089354406373,"fid_R2":0.9809120845357848,"fid_MAE":1228.0591276780888,"MAE":2716.440767660205,"MAE_top10":4286.575631736151,"direct_MAE":2756.9873410522655,"direct_MAE_top10":4554.888839153825,"under_rate":0.2462686567164179},"root":"Hút thuốc"},"13":{"p":[3510.1,6929.8,45151.3,12574.2,6929.8,10307.7,10307.7,4967.6,6929.8,10307.7,15142.8,45151.3,4967.6,3510.1,4967.6,45151.3,12574.2,12574.2,3510.1,3510.1,40580.1,45151.3,10307.7,3510.1,7669.4,3510.1,4967.6,10307.7,45151.3,4967.6,7669.4,3510.1,3510.1,15142.8,4967.6,6929.8,7669.4,10307.7,3510.1,24941.7,7669.4,36040.4,45151.3,12574.2,15142.8,10307.7,24941.7,4967.6,40580.1,3510.1,15142.8,24941.7,12574.2,4967.6,4967.6,36040.4,4967.6,4967.6,3510.1,6929.8,3510.1,10307.7,15142.8,3510.1,10307.7,4967.6,7669.4,24941.7,6929.8,4967.6,18522.1,4967.6,7669.4,12574.2,10307.7,10307.7,15142.8,4967.6,12574.2,3510.1,3510.1,4967.6,3510.1,3510.1,6929.8,12574.2,18522.1,7669.4,6929.8,40580.1,4967.6,7669.4,18522.1,7669.4,4967.6,12574.2,3510.1,36040.4,12574.2,10307.7,40580.1,12574.2,15142.8,12574.2,4967.6,4967.6,12574.2,4967.6,45151.3,24941.7,3510.1,10307.7,10307.7,7669.4,7669.4,3510.1,15142.8,15142.8,4967.6,6929.8,7669.4,12574.2,10307.7,15142.8,7669.4,10307.7,3510.1,18522.1,12574.2,24941.7,18522.1,18522.1,15142.8,4967.6,10307.7,4967.6,10307.7,10307.7,4967.6,10307.7,12574.2,45151.3,3510.1,4967.6,7669.4,12574.2,4967.6,7669.4,10307.7,15142.8,45151.3,10307.7,15142.8,15142.8,7669.4,10307.7,7669.4,6929.8,3510.1,10307.7,4967.6,7669.4,24941.7,12574.2,4967.6,12574.2,40580.1,12574.2,36040.4,4967.6,7669.4,10307.7,6929.8,36040.4,10307.7,24941.7,4967.6,6929.8,18522.1,6929.8,6929.8,10307.7,4967.6,15142.8,12574.2,4967.6,6929.8,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,36040.4,4967.6,10307.7,12574.2,10307.7,4967.6,36040.4,10307.7,7669.4,24941.7,7669.4,12574.2,4967.6,3510.1,18522.1,4967.6,3510.1,3510.1,24941.7,3510.1,24941.7,45151.3,4967.6,7669.4,7669.4,12574.2,45151.3,12574.2,18522.1,6929.8,3510.1,36040.4,3510.1,4967.6,7669.4,7669.4,18522.1,12574.2,36040.4,10307.7,4967.6,12574.2,7669.4,12574.2,4967.6,4967.6,18522.1,3510.1,24941.7,6929.8,4967.6,7669.4,12574.2,12574.2,12574.2,10307.7,3510.1,4967.6,18522.1,18522.1,10307.7,36040.4,18522.1,18522.1,45151.3,40580.1,3510.1,24941.7,10307.7,10307.7,12574.2,18522.1,4967.6,15142.8,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5",3510.06,142],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con ≤ 1,5",4967.61,146],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con > 1,5",6929.76,89],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi > 36,5",7669.41,97],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con ≤ 3,5",15142.81,91],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con > 3,5",30636.18,1],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi ≤ 27,5",36040.35,31],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi > 27,5",40580.07,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5",45151.25,54]],"m":{"depth":5.0,"cv_fid_R2":0.974296613247457,"fid_R2":0.9830144056258593,"fid_MAE":1111.6844260188996,"MAE":2672.6198930274973,"MAE_top10":4286.575631736151,"direct_MAE":2756.73023580489,"direct_MAE_top10":4554.888839153825,"under_rate":0.2537313432835821},"root":"Hút thuốc"},"14":{"p":[3510.1,6929.8,42929.6,12574.2,6929.8,10307.7,10307.7,4967.6,6929.8,10307.7,15142.8,46678.7,4967.6,3510.1,4967.6,42929.6,12574.2,12574.2,3510.1,3510.1,40580.1,42929.6,10307.7,3510.1,7669.4,3510.1,4967.6,10307.7,42929.6,4967.6,7669.4,3510.1,3510.1,15142.8,4967.6,6929.8,7669.4,10307.7,3510.1,24941.7,7669.4,36040.4,46678.7,12574.2,15142.8,10307.7,24941.7,4967.6,40580.1,3510.1,15142.8,24941.7,12574.2,4967.6,4967.6,36040.4,4967.6,4967.6,3510.1,6929.8,3510.1,10307.7,15142.8,3510.1,10307.7,4967.6,7669.4,24941.7,6929.8,4967.6,18522.1,4967.6,7669.4,12574.2,10307.7,10307.7,15142.8,4967.6,12574.2,3510.1,3510.1,4967.6,3510.1,3510.1,6929.8,12574.2,18522.1,7669.4,6929.8,40580.1,4967.6,7669.4,18522.1,7669.4,4967.6,12574.2,3510.1,36040.4,12574.2,10307.7,40580.1,12574.2,15142.8,12574.2,4967.6,4967.6,12574.2,4967.6,46678.7,24941.7,3510.1,10307.7,10307.7,7669.4,7669.4,3510.1,15142.8,15142.8,4967.6,6929.8,7669.4,12574.2,10307.7,15142.8,7669.4,10307.7,3510.1,18522.1,12574.2,24941.7,18522.1,18522.1,15142.8,4967.6,10307.7,4967.6,10307.7,10307.7,4967.6,10307.7,12574.2,46678.7,3510.1,4967.6,7669.4,12574.2,4967.6,7669.4,10307.7,15142.8,42929.6,10307.7,15142.8,15142.8,7669.4,10307.7,7669.4,6929.8,3510.1,10307.7,4967.6,7669.4,24941.7,12574.2,4967.6,12574.2,40580.1,12574.2,36040.4,4967.6,7669.4,10307.7,6929.8,36040.4,10307.7,24941.7,4967.6,6929.8,18522.1,6929.8,6929.8,10307.7,4967.6,15142.8,12574.2,4967.6,6929.8,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,36040.4,4967.6,10307.7,12574.2,10307.7,4967.6,36040.4,10307.7,7669.4,24941.7,7669.4,12574.2,4967.6,3510.1,18522.1,4967.6,3510.1,3510.1,24941.7,3510.1,24941.7,46678.7,4967.6,7669.4,7669.4,12574.2,46678.7,12574.2,18522.1,6929.8,3510.1,36040.4,3510.1,4967.6,7669.4,7669.4,18522.1,12574.2,36040.4,10307.7,4967.6,12574.2,7669.4,12574.2,4967.6,4967.6,18522.1,3510.1,24941.7,6929.8,4967.6,7669.4,12574.2,12574.2,12574.2,10307.7,3510.1,4967.6,18522.1,18522.1,10307.7,36040.4,18522.1,18522.1,42929.6,40580.1,3510.1,24941.7,10307.7,10307.7,12574.2,18522.1,4967.6,15142.8,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5",3510.06,142],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con ≤ 1,5",4967.61,146],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con > 1,5",6929.76,89],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi > 36,5",7669.41,97],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con ≤ 3,5",15142.81,91],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con > 3,5",30636.18,1],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi ≤ 27,5",36040.35,31],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi > 27,5",40580.07,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5 · tuổi ≤ 50,5",42929.56,22],["Hút thuốc · BMI > 30,01 · tuổi > 41,5 · tuổi > 50,5",46678.67,32]],"m":{"depth":5.0,"cv_fid_R2":0.9746922998779866,"fid_R2":0.9828523687631177,"fid_MAE":1104.9025045238855,"MAE":2646.2051120816222,"MAE_top10":4024.384472717836,"direct_MAE":2709.9264580285894,"direct_MAE_top10":4554.888839153825,"under_rate":0.2574626865671642},"root":"Hút thuốc"},"15":{"p":[6151.4,6929.8,42929.6,12574.2,6929.8,10307.7,10307.7,4967.6,6929.8,10307.7,15142.8,46678.7,4967.6,3102.1,4967.6,42929.6,12574.2,12574.2,3102.1,3102.1,40580.1,42929.6,10307.7,3102.1,7669.4,6151.4,4967.6,10307.7,42929.6,4967.6,7669.4,3102.1,3102.1,15142.8,4967.6,6929.8,7669.4,10307.7,3102.1,24941.7,7669.4,36040.4,46678.7,12574.2,15142.8,10307.7,24941.7,4967.6,40580.1,3102.1,15142.8,24941.7,12574.2,4967.6,4967.6,36040.4,4967.6,4967.6,3102.1,6929.8,6151.4,10307.7,15142.8,3102.1,10307.7,4967.6,7669.4,24941.7,6929.8,4967.6,18522.1,4967.6,7669.4,12574.2,10307.7,10307.7,15142.8,4967.6,12574.2,3102.1,3102.1,4967.6,3102.1,6151.4,6929.8,12574.2,18522.1,7669.4,6929.8,40580.1,4967.6,7669.4,18522.1,7669.4,4967.6,12574.2,3102.1,36040.4,12574.2,10307.7,40580.1,12574.2,15142.8,12574.2,4967.6,4967.6,12574.2,4967.6,46678.7,24941.7,3102.1,10307.7,10307.7,7669.4,7669.4,3102.1,15142.8,15142.8,4967.6,6929.8,7669.4,12574.2,10307.7,15142.8,7669.4,10307.7,3102.1,18522.1,12574.2,24941.7,18522.1,18522.1,15142.8,4967.6,10307.7,4967.6,10307.7,10307.7,4967.6,10307.7,12574.2,46678.7,3102.1,4967.6,7669.4,12574.2,4967.6,7669.4,10307.7,15142.8,42929.6,10307.7,15142.8,15142.8,7669.4,10307.7,7669.4,6929.8,3102.1,10307.7,4967.6,7669.4,24941.7,12574.2,4967.6,12574.2,40580.1,12574.2,36040.4,4967.6,7669.4,10307.7,6929.8,36040.4,10307.7,24941.7,4967.6,6929.8,18522.1,6929.8,6929.8,10307.7,4967.6,15142.8,12574.2,4967.6,6929.8,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,36040.4,4967.6,10307.7,12574.2,10307.7,4967.6,36040.4,10307.7,7669.4,24941.7,7669.4,12574.2,4967.6,6151.4,18522.1,4967.6,3102.1,3102.1,24941.7,3102.1,24941.7,46678.7,4967.6,7669.4,7669.4,12574.2,46678.7,12574.2,18522.1,6929.8,6151.4,36040.4,3102.1,4967.6,7669.4,7669.4,18522.1,12574.2,36040.4,10307.7,4967.6,12574.2,7669.4,12574.2,4967.6,4967.6,18522.1,3102.1,24941.7,6929.8,4967.6,7669.4,12574.2,12574.2,12574.2,10307.7,3102.1,4967.6,18522.1,18522.1,10307.7,36040.4,18522.1,18522.1,42929.6,40580.1,6151.4,24941.7,10307.7,10307.7,12574.2,18522.1,4967.6,15142.8,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5 · con ≤ 1,5",3102.05,123],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con ≤ 1,5",4967.61,146],["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5 · con > 1,5",6151.36,19],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con > 1,5",6929.76,89],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi > 36,5",7669.41,97],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con ≤ 3,5",15142.81,91],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con > 3,5",30636.18,1],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi ≤ 27,5",36040.35,31],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi > 27,5",40580.07,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5 · tuổi ≤ 50,5",42929.56,22],["Hút thuốc · BMI > 30,01 · tuổi > 41,5 · tuổi > 50,5",46678.67,32]],"m":{"depth":5.0,"cv_fid_R2":0.9761221693026975,"fid_R2":0.9843133982110556,"fid_MAE":1040.4792623358655,"MAE":2643.313645500811,"MAE_top10":4024.384472717836,"direct_MAE":2713.499481536052,"direct_MAE_top10":4554.888839153825,"under_rate":0.2462686567164179},"root":"Hút thuốc"},"16":{"p":[6151.4,6929.8,42929.6,12574.2,6929.8,10307.7,10307.7,4967.6,6929.8,10307.7,15142.8,46322.6,4967.6,3102.1,4967.6,42929.6,12574.2,12574.2,3102.1,3102.1,40580.1,42929.6,10307.7,3102.1,7669.4,6151.4,4967.6,10307.7,42929.6,4967.6,7669.4,3102.1,3102.1,15142.8,4967.6,6929.8,7669.4,10307.7,3102.1,24941.7,7669.4,36040.4,46322.6,12574.2,15142.8,10307.7,24941.7,4967.6,40580.1,3102.1,15142.8,24941.7,12574.2,4967.6,4967.6,36040.4,4967.6,4967.6,3102.1,6929.8,6151.4,10307.7,15142.8,3102.1,10307.7,4967.6,7669.4,24941.7,6929.8,4967.6,18522.1,4967.6,7669.4,12574.2,10307.7,10307.7,15142.8,4967.6,12574.2,3102.1,3102.1,4967.6,3102.1,6151.4,6929.8,12574.2,18522.1,7669.4,6929.8,40580.1,4967.6,7669.4,18522.1,7669.4,4967.6,12574.2,3102.1,36040.4,12574.2,10307.7,40580.1,12574.2,15142.8,12574.2,4967.6,4967.6,12574.2,4967.6,46322.6,24941.7,3102.1,10307.7,10307.7,7669.4,7669.4,3102.1,15142.8,15142.8,4967.6,6929.8,7669.4,12574.2,10307.7,15142.8,7669.4,10307.7,3102.1,18522.1,12574.2,24941.7,18522.1,18522.1,15142.8,4967.6,10307.7,4967.6,10307.7,10307.7,4967.6,10307.7,12574.2,46322.6,3102.1,4967.6,7669.4,12574.2,4967.6,7669.4,10307.7,15142.8,42929.6,10307.7,15142.8,15142.8,7669.4,10307.7,7669.4,6929.8,3102.1,10307.7,4967.6,7669.4,24941.7,12574.2,4967.6,12574.2,40580.1,12574.2,36040.4,4967.6,7669.4,10307.7,6929.8,36040.4,10307.7,24941.7,4967.6,6929.8,18522.1,6929.8,6929.8,10307.7,4967.6,15142.8,12574.2,4967.6,6929.8,18522.1,24941.7,12574.2,10307.7,10307.7,18522.1,36040.4,4967.6,10307.7,12574.2,10307.7,4967.6,36040.4,10307.7,7669.4,24941.7,7669.4,12574.2,4967.6,6151.4,18522.1,4967.6,3102.1,3102.1,24941.7,3102.1,24941.7,46322.6,4967.6,7669.4,7669.4,12574.2,46322.6,12574.2,18522.1,6929.8,6151.4,36040.4,3102.1,4967.6,7669.4,7669.4,18522.1,12574.2,36040.4,10307.7,4967.6,12574.2,7669.4,12574.2,4967.6,4967.6,18522.1,3102.1,24941.7,6929.8,4967.6,7669.4,12574.2,12574.2,12574.2,10307.7,3102.1,4967.6,18522.1,18522.1,10307.7,36040.4,18522.1,18522.1,42929.6,40580.1,6151.4,24941.7,10307.7,10307.7,12574.2,18522.1,4967.6,15142.8,12574.2],"rules":[["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5 · con ≤ 1,5",3102.05,123],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con ≤ 1,5",4967.61,146],["Không hút · tuổi ≤ 42,5 · tuổi ≤ 22,5 · con > 1,5",6151.36,19],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi ≤ 36,5 · con > 1,5",6929.76,89],["Không hút · tuổi ≤ 42,5 · tuổi > 22,5 · tuổi > 36,5",7669.41,97],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi ≤ 51,5",10307.74,162],["Không hút · tuổi > 42,5 · tuổi ≤ 58,5 · tuổi > 51,5",12574.22,127],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con ≤ 3,5",15142.81,91],["Hút thuốc · BMI ≤ 30,01 · tuổi ≤ 41",18522.13,55],["Hút thuốc · BMI ≤ 30,01 · tuổi > 41",24941.68,43],["Không hút · tuổi > 42,5 · tuổi > 58,5 · con > 3,5",30636.18,1],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi ≤ 27,5",36040.35,31],["Hút thuốc · BMI > 30,01 · tuổi ≤ 41,5 · tuổi > 27,5",40580.07,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5 · tuổi ≤ 50,5",42929.56,22],["Hút thuốc · BMI > 30,01 · tuổi > 41,5 · tuổi > 50,5 · BMI ≤ 45,16",46322.56,31],["Hút thuốc · BMI > 30,01 · tuổi > 41,5 · tuổi > 50,5 · BMI > 45,16",57717.89,1]],"m":{"depth":5.0,"cv_fid_R2":0.9770228959658548,"fid_R2":0.9842773657732814,"fid_MAE":1040.569135078134,"MAE":2645.9711383876906,"MAE_top10":4050.762550261677,"direct_MAE":2637.470942172634,"direct_MAE_top10":4554.888839153825,"under_rate":0.2462686567164179},"root":"Hút thuốc"}},"g":[6487.3,7602.2,44313.5,11929.8,6985.9,10666.9,11704.6,5325.2,7156.8,11726.4,14264.2,47984.0,5545.9,2412.2,4269.1,44589.7,12278.5,12281.3,8440.4,2634.4,41148.1,46046.4,11713.0,2157.4,9066.3,6845.8,3416.4,10294.8,41890.3,4680.9,6995.5,3273.2,3674.9,15281.9,4562.3,7535.2,9008.9,10192.7,3674.9,22566.8,8062.0,34566.3,43988.9,11443.6,15468.7,9758.8,27831.0,8155.6,40640.6,2780.7,17111.4,29319.6,11372.5,5211.3,4922.6,39446.3,5520.2,4232.9,2009.0,7357.3,5214.3,9676.1,14250.3,2318.0,10256.2,4622.4,7355.3,24252.0,5836.9,3924.2,18485.9,6255.6,6697.7,12753.5,11189.7,7760.8,16190.8,4104.5,13928.2,3674.9,7116.1,4956.2,4260.0,5747.7,7236.5,13297.7,19838.2,7531.1,7967.0,38939.1,3542.8,7308.6,20176.7,7445.5,7710.1,13686.7,2323.6,37794.2,11114.7,9963.8,40162.2,13800.7,15279.7,12290.6,6554.1,4540.7,11811.0,3922.1,45699.1,27733.9,2192.0,11697.2,10542.3,6920.2,6436.4,2986.2,15116.5,14178.4,3495.5,7138.9,8561.5,13772.5,8452.6,14035.7,7203.0,9130.8,2791.6,20774.1,13933.1,21699.4,18179.4,19763.7,14421.5,5649.0,9032.4,5336.9,9951.6,11636.6,4103.7,11878.5,12011.3,48700.4,3135.3,4479.1,7295.9,11454.0,4520.2,6545.9,11637.3,13649.0,50486.3,11151.7,15676.8,17665.7,7865.3,11625.1,8708.3,6726.2,2737.2,9418.6,4192.7,7480.1,22245.6,13061.5,4145.0,14205.6,43575.6,11814.3,34374.8,5111.8,9075.3,12403.0,6881.5,38333.4,11737.3,22387.1,5166.9,6806.1,17761.0,6193.4,7642.1,9443.4,3447.9,13616.6,13049.3,5179.2,7511.6,17416.6,28651.4,13972.6,9892.6,10261.6,19374.2,35266.2,5745.4,9594.1,12104.2,10191.6,4817.3,36345.0,9258.8,5935.1,27585.0,6285.2,12424.8,4069.8,6619.8,17255.0,4236.9,4074.8,5652.4,27099.9,2780.7,24504.3,47998.4,5924.8,9068.6,7275.2,12517.7,46334.6,11424.7,18010.2,8756.0,5248.6,34639.9,2745.8,5950.6,5627.5,8734.9,17118.6,11508.0,36416.1,12221.4,4243.6,12038.1,7466.5,13739.6,4279.2,3447.9,21968.0,2580.3,24541.6,8454.7,4871.0,7671.3,13508.8,12458.7,11978.7,9983.3,2924.1,6430.8,19147.8,18538.2,12095.4,38300.8,16805.4,14673.8,41728.7,41984.2,7371.4,25479.8,10951.4,10808.5,12020.9,19692.4,4672.5,15766.9,10621.4],"Lf":6};
+
+
+let L=D.Lf;
+function draw(){const p=D.per[L].p,g=D.g;
+ plot(document.getElementById('fid-cv'),{h:280,x:[0,60000],y:[0,60000],xt:[0,20000,40000,60000],yt:[0,20000,40000,60000],xf:kfmt,yf:kfmt,xl:'Dự đoán của thầy (GBM)',yl:'Dự đoán của cây học trò',draw:(c,X,Y)=>{
+  line(c,[[X(0),Y(0)],[X(60000),Y(60000)]],cssv('--ink'),1,[4,4]);for(let i=0;i<g.length;i++)dot(c,X(g[i]),Y(p[i]),3,cssv('--c-3'),.7)}})}
+function show(){const d=D.per[L],m=d.m;document.getElementById('l-dial-o').textContent=L+'cái';
+ setBarV(document.getElementById('b-fid'),Math.max(0,m.fid_R2),1,fmt(m.fid_R2,3));
+ setBarV(document.getElementById('b-mae'),m.MAE/8000,2470/8000,fmtD(m.MAE));
+ setBarV(document.getElementById('b-top'),m.MAE_top10/12000,3612/12000,fmtD(m.MAE_top10));
+ document.getElementById('dial-cap').textContent='Lá '+L+'개 (깊이 '+m.depth+'): độ trung thực CV khi học '+fmt(m.cv_fid_R2,4)+', độ trung thực kiểm tra '+fmt(m.fid_R2,4)+', chênh lệch trung bình với thầy '+fmtD(m.fid_MAE)+' khác biệt. Cây học trực tiếp cùng kích thước có MAE '+fmtD(m.direct_MAE)+'.';
+ document.querySelector('#rules-t tbody').innerHTML=d.rules.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td class="r">'+fmtD(r[1],2)+'</td><td class="r">'+r[2]+'</td></tr>').join('');
+ document.getElementById('rules-h').textContent='Bảng quy tắc (lá '+L+'개, 금액 순)';
+ robo('robo-5','thinking');setTimeout(()=>robo('robo-5',m.cv_fid_R2<0.9?'wrong':L>12?'confused':m.cv_fid_R2>=0.95?'success':'idle'),300);draw()}
+document.getElementById('l-dial').addEventListener('input',e=>{L=+e.target.value;show()});
+show();onTheme(draw);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

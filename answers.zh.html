@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "answers.html", "en": "answers.en.html", "zh": "answers.zh.html", "ja": "answers.ja.html", "uz": "answers.uz.html", "ru": "answers.ru.html", "vi": "answers.vi.html"}, "cur": "zh", "auto": true, "key": "insurtech_case_regreesio_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it3_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='本语言版本尚在准备中（'+l+'）。为您显示韩语版。'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='未找到语言版本文件：'+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>教育者标准答案 | 保险科技 #3</title>
+<meta name="description" content="AI（人工智能）x 商业 #1 保险科技_03_回归模型 教育者标准答案与讲解话术">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.crew{align-content:start}
+.crew .faces{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:var(--r)}
+.crew .cf{position:absolute;inset:0;display:none;border-radius:var(--r);flex-direction:column;gap:4px}
+.crew .cf.on{display:grid;align-content:center}
+.crew .moods{display:flex;flex-wrap:wrap;gap:6px}
+.crew .moods button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--sunken);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1.1;color:var(--avc)}
+.crew .moods button small{font-size:.58rem;color:var(--muted)}
+.crew .moods button[aria-pressed="true"]{border-color:var(--avc)}
+.cline{font-weight:500}
+.keyvis{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.stop{border-top:4px solid var(--kc)}
+.stop .pic{aspect-ratio:480/440;border-radius:6px}
+.stop .no{font-family:var(--f-pixel);color:var(--kc)}
+.bigq{font-size:1.15rem;font-weight:600;border-left:4px solid var(--accent);padding:6px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+
+:root{--c-under:var(--c-claim);--c-over:var(--c-no)}
+.say .sbub p b,.say .sbub li b,.say .sbub p strong{display:inline;font-size:inherit;color:inherit}
+.review{text-decoration:none;color:inherit;border-left:4px solid var(--seq)}
+.review:hover{border-color:var(--accent)}
+.scene.placeholder{width:100%;max-width:720px;aspect-ratio:9/5;border-radius:var(--r)}
+.keyvis.placeholder{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.pic.placeholder{width:100%;aspect-ratio:720/660;border-radius:6px}
+.otherpart{font-size:.78rem;text-decoration:none;border:1px dashed var(--seq);color:var(--seq);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.box{border:1px solid var(--seq);background:var(--surface);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.box .tt{font-family:var(--f-pixel);font-size:.78rem;color:var(--seq)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:.84rem;font-weight:500}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}
+.path span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--sunken)}
+.path span.leaf{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.big{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mono{overflow-wrap:anywhere}
+@media (max-width:640px){nav.top .links{order:3;flex-basis:100%}}
+td.r.under{color:var(--c-under);font-weight:600}td.r.over{color:var(--c-over)}
+
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="教育者标准答案 | 保险科技 #3">
+<meta name="dc.title" content="教育者标准答案 | 保险科技 #3">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="保险科技 #3">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="answers.html"><link rel="alternate" hreflang="en" href="answers.en.html"><link rel="alternate" hreflang="zh-CN" href="answers.zh.html"><link rel="alternate" hreflang="ja" href="answers.ja.html"><link rel="alternate" hreflang="uz" href="answers.uz.html"><link rel="alternate" hreflang="ru" href="answers.ru.html"><link rel="alternate" hreflang="vi" href="answers.vi.html"><link rel="alternate" hreflang="x-default" href="answers.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">保险科技 #3</a><div class="links"><a href="index.html">首页</a><a href="#a1">第1篇</a><a href="#a2">第2篇</a><a href="#a3">第3篇</a><a href="#a4">第4篇</a><a href="#a5">第5篇</a><a href="#a6">第6篇</a></div><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">第2部 实战篇 →</a><select id="lang-sel" aria-label="选择语言" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><p class="kicker">ANSWER KEY FOR EDUCATORS</p><h1>教育者用标准答案</h1>
+<p class="lead">AI（人工智能）x 商业 #1 保险科技_03_回归模型 第6篇的练习题标准答案、评分标准、实验作业示例答案、授课指南及分段讲解话术。</p>
+<ul><li>学员请先在各篇中自行作答，再对照本页。</li><li>讲师可根据课程调整分值与话术。每段话术分为“导入·核心·常见误解·总结”四行，可直接照读。</li><li>数字为使用 Python 3 · scikit-learn 实际运行标准代码所得（测试数据 268 人，random_state=42）。因版本不同，小数点第三位可能略有差异。</li></ul></div></header><main><section class="part" id="a1"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">1</div><h2>只说平均：平均的陷阱<span class="en">解说型</span></h2><p><a href="1_charges_question.html#author-sec">返回第1篇的教育者说明</a></p></div><div class="body"><h3>练习题（4题）</h3><div class="card"><h3>第1题</h3><p>Q1. 对测试 268 人全部回答训练平均 $13,250，预测合计比实际合计低 1.1%。关于此基准线的说明，正确的是？</p><ol><li>总额基本吻合，所以是好的估价模型<br><span class=cap>误解：总额是平均值的性质自然吻合的。每人平均都差 $9,151。</span></li><li><b>总额虽吻合，但每人平均仍差 $9,151，R² 接近 0 ✔ 正确</b></li><li>R² 接近 1<br><span class=cap>误解：R² 的基准点正是“只说平均”，所以基准线的 R² 接近 0（−0.0001）。</span></li></ol><p><b>解析</b> 基准线 MAE $9,151，R² −0.0001。对高额前 10% 客户，平均每人差 $28,371。总额差 −1.1% 是使用平均值造成的性质。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第2题</h3><p>Q2. “按吸烟与否的平均”规则把 MAE 从 $9,151 降到 $5,750，但低估比例从 31.7% 增到 44.8%。正确的解读是？</p><ol><li>低估增多，所以比基准线更差<br><span class=cap>误解：低估的“比例”增多，但金额误差大幅减少。高额 MAE 也从 $28,371 → $10,123。</span></li><li><b>平均误差与高额误差大幅减少，但少算的人增多，因此要另外计算低估的成本 ✔ 正确</b></li><li>只看 MAE 就足够<br><span class=cap>误解：即使 MAE 相同，是少算还是多算，保险公司的成本也不同（第4篇）。</span></li></ol><p><b>解说</b> 吸烟规则对1,063位非吸烟者中的大多数人给出非吸烟者平均值（$8,461），而非吸烟者的中位数是 $7,346，所以对多数人给得稍多，对一部分高额非吸烟者则给得偏少。不能只凭一个数字下判断。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第3题</h3><p>Q3. 下列关于 MAE 的含义，正确的是？</p><ol><li><b>每人实际与预测平均相差多少美元（忽略正负）✔ 正确</b></li><li>预测总额与实际总额的差<br><span class=cap>误解：那是总额差。基准线也只有 −1.1%，看起来很小。</span></li><li>比只说平均时，平方误差减少了多少%<br><span class=cap>误解：那是 R²。</span></li></ol><p><b>解析</b> MAE = mean(|实际 − 预测|)。最终模型为 $2,470，基准线为 $9,151。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第4题</h3><p>Q4. 在年龄 × 医疗费平面上看到三条带子。按下吸烟 × 肥胖按钮后，最上面的带子大多是“吸烟且 BMI 30 以上”。这说明什么？</p><ol><li>吸烟者都肥胖<br><span class=cap>误解：274 名吸烟者中，BMI 低于 30 的也有 129 人，他们位于中间的带状区域。</span></li><li><b>仅凭年龄信息不足，吸烟（以及吸烟 × 肥胖）这类隐藏钥匙才大幅区分金额 ✔ 正确答案</b></li><li>吸烟列很敏感，应删除<br><span class=cap>误解：吸烟是医疗费用最强的线索。但性别、地区等不应使用的特征，将在第6篇单独检查。</span></li></ol><p><b>解析</b> 吸烟者平均 $32,050，是非吸烟者 $8,441 的 3.8 倍。BMI 30 以上的 145 名吸烟者平均 $41,558，构成最上层带。第5篇代理模型的第一个问题也是“是否吸烟？”。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><h3>讲解话术</h3><div class="cols"><div class="card"><h3>基准线</h3><p><span class="tagx">导入</span> 今天先看一个只说平均的“什么都不做的模型”。</p><p><span class="tagx">核心</span> 按按钮前先问：如果对所有人都说平均，预测总额会与实际相差百分之几？</p><p><span class="tagx">常见误解</span> 常见误解：“总额对了就是好模型”。总额是平均值的性质自然吻合的（−1.1%）。但每人平均差 $9,151。</p><p><span class="tagx">总结</span> 总结：R² 的零点就是基准线。所有分数都要与基准线一起看。</p></div><div class="card"><h3>坐标平面</h3><p><span class="tagx">导入</span> 展开年龄 × 医疗费用平面，让学员数一数有几条带。</p><p><span class="tagx">核心</span> 按吸烟按钮前，先让学员预测最上层带的人有什么共同点。</p><p><span class="tagx">常见误解</span> 常见误解：“吸烟者都肥胖”。274 名吸烟者中有 129 人 BMI 低于 30，位于中间带。</p><p><span class="tagx">总结</span> 总结：平面上没有的列（吸烟）划分了金额 = 隐藏钥匙。第5篇再回收。</p></div><div class="card"><h3>要看的数字</h3><p><span class="tagx">导入</span> 先固定 MAE · RMSE · R² · 高额 MAE 四把尺。</p><p><span class="tagx">核心</span> 核心：MAE 为主指标，R² 为相对平均的改善，高额 MAE 为尾部误差。</p><p><span class="tagx">常见误解</span> 常见误解：“R² 0.86 就几乎全对”。最终模型仍有 19.4% 被低估。</p><p><span class="tagx">总结</span> 总结：不要只用一个数字判断。主指标 + 辅助指标 + 基准线放在同一表中。</p></div></div></div></div></section><section class="part" id="a2"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">2</div><h2>不删除，而是保留：重复 · 异常值 · 对数<span class="en">方法型</span></h2><p><a href="2_data_cleaning.html#author-sec">返回第2篇的教育者说明</a></p></div><div class="body"><h3>练习题（3题）</h3><div class="card"><h3>第1题</h3><p>Q1. 用 IQR × 1.5 标出 charges 的话会有139人被标为异常值。删除这139人会带来什么？请选择正确的说法。</p><ol><li>数据变干净了，模型不受影响<br><span class=cap>误解：训练时没见过高额的模型，会把测试中的高额客户估得偏低。最终模型的高额 MAE 从 $3,612 增至 $14,379。</span></li><li><b>被删的人中 97.8% 是吸烟者，既失去了隐藏钥匙（吸烟）的信号，也失去了高额尾部 ✔ 正确</b></li><li>平均下降了，所以保险公司能更准确地预留<br><span class=cap>误解：平均下降是因为删除了昂贵客户。实际客户依然昂贵（低估率 30.2%）。</span></li></ol><p><b>解说</b> 以全部1,337人计，139人中有97.8%是吸烟者。如果在训练数据中把他们删掉（119人），最终模型在测试集上的高额10% MAE 会从 $3,612 变成 $14,379，约为4倍。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第2题</h3><p>Q2. 截断上限（winsorizing）不删除行，而是把超过 $33,240 的金额改为 $33,240。这种方法的问题是什么？</p><ol><li>不删行就没问题<br><span class=cap>误解：行虽保留，但目标值被改了。模型学不到 $33,240 以上的金额。</span></li><li><b>模型无法学到上限以上的金额，因此系统性地低估高额客户 ✔ 正确</b></li><li>学习会变慢<br><span class=cap>误解：速度没有问题，问题在于高额误差。</span></li></ol><p><b>解析</b> 以最终模型计，高额 10% MAE 保持原样为 $3,612，设上限则为 $10,120。平均偏差也从 −$15 变为 −$971，仍然偏低。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第3题</h3><p>Q3. 用对数金额训练最终模型并用 exp 还原后，MAE 从 $2,470 降到 $2,139，但低估比例从 19.4% 增至 24.3%。正确的解读是？</p><ol><li>MAE 降低了，所以对数一定更好<br><span class=cap>误解：高额 MAE（$3,612 → $4,635）与平均偏差（−$533）都变差了。不能只用一个数字选择。</span></li><li><b>还原后的预测更接近中位数而非平均，因此典型客户估得准，但平均而言偏低 ✔ 正确</b></li><li>对数变换等同于删除行<br><span class=cap>误解：对数变换既不删行也不改金额，只在训练时改变刻度。</span></li></ol><p><b>解析</b> exp(对数平均) = $8,955 比平均 $13,279 更接近中位数 $9,386。因此 MAE 变好但合计（预留金）不足。第2部分再校正。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><h3>讲解话术</h3><div class="cols"><div class="card"><h3>重复</h3><p><span class="tagx">导入</span> 今天先找出同一记录重复出现两次的行。</p><p><span class="tagx">核心</span> 核心：若保留重复，同一人可能同时进入训练和测试（泄漏）。因此只删除第 1 行。</p><p><span class="tagx">常见误解</span> 常见误解：“只是第 1 行，没关系”。这次划分两者都进了训练，但划分改变后（第2部分 5 折）可能会分开。</p><p><span class="tagx">总结</span> 总结：只删除错误明确的行，并写明理由与行数。</p></div><div class="card"><h3>异常值检测</h3><p><span class="tagx">导入</span> 转动旋钮前，先让学员预测在 k = 1.5 时会有多少人被标出。</p><p><span class="tagx">核心</span> 核心：139 人被标出，其中 97.8% 是吸烟者。标记与删除是两回事。</p><p><span class="tagx">常见误解</span> 常见误解：“IQR 之外 = 错误”。医疗费用 $63,770、BMI 53 都是可能的值。</p><p><span class="tagx">总结</span> 总结：删除异常值会连同第1篇的隐藏钥匙（吸烟）一起删除。</p></div><div class="card"><h3>处理比较</h3><p><span class="tagx">导入</span> 同一模型、同样 268 名测试者，只改变训练数据的处理方式。</p><p><span class="tagx">核心</span> 核心：最终模型高额 MAE — 原样 $3,612，设上限 $10,120，删除 $14,379。</p><p><span class="tagx">常见误解</span> 常见误解：“平均变整齐了，所以变好了”（算盘宝）。测试中的实际客户依然昂贵。</p><p><span class="tagx">总结</span> 总结：处理只用于训练，评估在未触碰的测试集上进行。不截断目标值。</p></div><div class="card"><h3>对数变换</h3><p><span class="tagx">导入</span> 先按对数按钮，看分布如何变得对称（偏度 1.52 → −0.09）。</p><p><span class="tagx">核心</span> 核心：对数在保留行与金额的同时压平尾部。预测经 exp 还原后用美元衡量。</p><p><span class="tagx">常见误解</span> 常见误解：“MAE 降低了，所以对数一定更好”。低估率 24.3%，偏差 −$533。</p><p><span class="tagx">总结</span> 总结：还原的值偏向中位数。校正见第2部分第3、4篇。</p></div></div></div></div></section><section class="part" id="a3"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">3</div><h2>五个模型，五条曲线<span class="en">动画型</span></h2><p><a href="3_five_models.html#author-sec">返回第3篇的教育者说明</a></p></div><div class="body"><h3>练习题（4题）</h3><div class="card"><h3>第1题</h3><p>Q1. 只用年龄的 KNN，邻居数从 500 → 1 后，训练 MAE 几乎没变（$8,996 → $8,993），但测试 MAE 从 $9,056 → $9,792 变差了。发生了什么？</p><ol><li>模型越复杂就一定越好<br><span class=cap>误解：测试 MAE 比基准线（$9,151）还差。复杂度并非免费。</span></li><li><b>把一个邻居原样照抄，连训练数据中的偶然差异也记住了（过拟合）✔ 正确</b></li><li>KNN 不能用于回归<br><span class=cap>误解：KNN 用全部 8 个特征可得测试 MAE $3,306。问题在于如何确定邻居数。</span></li></ol><p><b>解析</b> 同年龄的人中费用相差三四倍的人混在一起，只跟随 1 个邻居就会原样复制那份偶然。测试 MAE $9,792 比基准线 $9,151 更差。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第2题</h3><p>Q2. 线性回归的 R² 为 0.748，最终模型（GBM）为 0.860。高额 10% 的 MAE 分别是 $8,151 和 $3,612。线性回归对高额客户较弱的最大原因是？</p><ol><li>因为特征做了标准化<br><span class=cap>误解：标准化只改变系数的单位，不改变预测。</span></li><li><b>线性模型把吸烟效应对所有 BMI 加上相同的金额，无法表示“吸烟且肥胖”时额外增加的金额 ✔ 正确</b></li><li>训练数据太少<br><span class=cap>误解：用同样的1,069人，GBM 的高额 MAE 就能做到 $3,612。</span></li></ol><p><b>解析</b> 线性系数分别加上：吸烟 +$9,686（标准化 1 单位）、BMI +$1,865。吸烟 × 肥胖带（平均 $41,558）的移动像两者的乘积，直线画不出。第2部分加入交互特征后，此差距会缩小。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第3题</h3><p>Q3. 选择最终模型的设置（200 棵树，深度3，学习率0.05）时使用的数据是？</p><ol><li>测试 268 人中 MAE 最低的设置<br><span class=cap>误解：用测试数据选择会虚增测试分数（泄漏）。测试只在最后用一次。</span></li><li><b>在训练数据1,069人内 5-Fold 交叉验证 MAE 最低的设置 ✔ 正确答案</b></li><li>在全部1,337人上训练 MAE 最低的设置<br><span class=cap>误解：训练 MAE 会随着复杂度提高而持续下降，结果会选中过拟合的设置（400棵树：训练 $1,668，CV $2,597）。</span></li></ol><p><b>解析</b> 18 种设置仅在训练数据内比较，第 1 名 CV MAE 为 $2,483。测试 MAE（$2,470）在其之后只测量一次。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第4题</h3><p>Q4. 播放器图（只用年龄）中五个模型的测试 MAE 都在 $9,000 左右，而全部特征表中为 $2,470 ~ $4,213。这个差异说明了什么？</p><ol><li>曲线图画错了<br><span class=cap>误解：曲线是只用年龄实际训练的模型。仅为教学用，不用于判断性能。</span></li><li><b>比起模型种类，先给哪些特征（如吸烟）更重要。平面图用于看模型的性质 ✔ 正确</b></li><li>年龄是没用的特征<br><span class=cap>误解：线性系数中年龄为 +$3,638（标准化 1 单位），仅次于吸烟。只是单独不够。</span></li></ol><p><b>解析</b> 只用年龄，任何模型都接近基准线（$8,745 ~ $9,792）。必须加入吸烟才能划分带，之后模型差异（直线 vs 阶梯）才体现在高额误差上。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><h3>讲课指南（动画型）</h3><ul><li>播放一次到底，第二次用滑块停在第 4 步，让学员比较五个面板。</li><li>指着 KNN 面板第 8 步（1 个邻居）的锯齿与测试 MAE $9,792，一起定义过拟合。</li><li>在“同一客户”中选最贵的客户，再用金额读出线性与 GBM 的差异。</li><li>手机上面板会竖向排列。课堂上建议使用电脑屏幕。</li></ul><h3>讲解话术</h3><div class="cols"><div class="card"><h3>五条曲线</h3><p><span class="tagx">导入</span> 同时训练只给年龄一个特征的五个模型。按播放前先问它们会呈现什么形状。</p><p><span class="tagx">核心</span> 核心：直线 · 波纹（岭回归）· 阶梯（树）· 邻居平均（KNN）· 叠加阶梯（GBM）。但测试 MAE 都在 $8,745 ~ $9,792。</p><p><span class="tagx">常见误解</span> 常见误解：“越复杂越准”。KNN 单邻居为 $9,792，比基准线还差。</p><p><span class="tagx">总结</span> 总结：平面图是用于看模型性质的教学工具。性能请看全特征表。</p></div><div class="card"><h3>同一客户</h3><p><span class="tagx">导入</span> 选出测试中最贵的客户，并排查看五个模型的估价。</p><p><span class="tagx">核心</span> 核心：即使是同一客户，各模型也给出相差数千美元的答案。橙色 = 低估。</p><p><span class="tagx">常见误解</span> 常见误解：“平均误差小就对所有客户都准确”。高额客户的误差仍然很大。</p><p><span class="tagx">总结</span> 总结：逐一查看后，表中的数字就像一个个人的估价。</p></div><div class="card"><h3>性能表</h3><p><span class="tagx">导入</span> 把基准线 $9,151 与五个模型放在同一张表里。</p><p><span class="tagx">核心</span> 核心：GBM MAE $2,470 · 高额 $3,612，线性 MAE $4,212 · 高额 $8,151。</p><p><span class="tagx">常见误解</span> 常见误解：“R² 0.86 几乎完美”。但仍有 19.4% 被低估（第4篇）。</p><p><span class="tagx">总结</span> 总结：直线无法表示吸烟 × 肥胖的交互作用。阶梯模型能自行发现。</p></div><div class="card"><h3>选择最终模型</h3><p><span class="tagx">导入</span> 仅在训练数据内比较 18 种设置。</p><p><span class="tagx">核心</span> 核心：第 1 名 = 200 棵树 · 深度 3 · 学习率 0.05（CV MAE $2,483）。</p><p><span class="tagx">常见误解</span> 常见误解：“选测试分数最高的设置就行”。那是泄漏。</p><p><span class="tagx">总结</span> 总结：选择用训练 CV，测试只做最后一次。</p></div></div></div></div></section><section class="part" id="a4"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">4</div><h2>余量与成本实验室<span class="en">实验室型</span></h2><p><a href="4_margin_lab.html#author-sec">返回第4篇的教育者说明</a></p></div><div class="body"><h3>练习题（3题）</h3><div class="card"><h3>第1题</h3><p>Q1. 在成本比 3 : 1 下，最终模型的最优缓冲为 k = 0，线性回归为 k = +0.19。最恰当的理由是？</p><ol><li>线性回归更准确<br><span class=cap>误解：线性回归的 MAE $4,212 大于最终模型的 $2,470。</span></li><li><b>线性回归有很多人被少算（35.4%），需要用余量补足；而最终模型已只少算 19.4% ✔ 正确</b></li><li>k 应与模型无关，始终相同<br><span class=cap>误解：k 取决于该模型的误差形状（多频繁、多大幅度地少算）。</span></li></ol><p><b>解析</b> 线性回归的低估率在 k=0 时为 35.4%，k=+0.19 时降至 24.6%，成本由 $8,288 → $7,070。最终模型在 k=0 时成本 $4,955 已是最小。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第2题</h3><p>Q2. 若以实验室虚线（测试成本）的最低点来选 k 并写入报告，为什么不行？</p><ol><li>虚线总比实线高<br><span class=cap>误解：与高低无关。关键是用什么选出来。</span></li><li>测试数据有 268 人所以计算慢<br><span class=cap>误解：与速度无关。</span></li><li><b>因为用测试数据选一次、又用它打一次分，导致分数比实际好看 ✔ 正确</b></li></ol><p><b>解析</b> 吸烟规则用测试选择时 k=+0.25，成本 $9,392；用训练 CV 选择时 k=+0.31，成本 $9,442。测试一侧便宜的 $50 是偷看的代价。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第3题</h3><p>Q3. 当低估:高估的成本为 3 : 1 时，理论上最便宜的报价是？</p><ol><li><b>医疗费用分布的 75% 分位数 ✔ 正确</b></li><li>医疗费用分布的平均值<br><span class=cap>误解：平均值是平方误差的答案。1 : 1 成本（绝对误差）的答案是中位数（50% 分位数）。</span></li><li>医疗费用分布的最大值<br><span class=cap>误解：以最大值为准会使多算成本暴增。</span></li></ol><p><b>解析</b> cu ÷ (cu + co) = 3 ÷ 4 = 0.75。75% 分位数模型的测试低估率为 25.7%，人均成本 $4,397，比最终模型（k=0）的 $4,955 更便宜。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><h3>实验作业与示例答案</h3><ol>
+<li><b>作业 1.</b> 将模型设为线性回归，成本比 3 : 1 下只把 k 从 0 改为 +0.19 并记录。<br><span class=cap>示例答：测试人均成本 $8,288 → $7,070，少算比例 35.4% → 24.6%。只改变 1 个旋钮。</span></li>
+<li><b>作业 2.</b> 在最终模型中，只把成本比从 1 : 1 改为 10 : 1，并按“用训练 CV 最优 k 对齐”，记录 k。<br><span class=cap>示例答：−0.05, −0.01, 0, +0.01, +0.02, +0.03, +0.04, +0.05, +0.05, +0.07。成本比越大，k 越大。</span></li>
+<li><b>作业 3.</b> 在吸烟规则中分别读出实线最低点与虚线最低点的 k，并写出应在报告中采用哪一个及理由。<br><span class=cap>示例答：训练 CV +0.31（测试成本 $9,442）vs 测试 +0.25（$9,392）。报告应采用 +0.31。用测试选择等于把测试用了两次。</span></li>
+<li><b>作业 4.</b> 同时改变两个旋钮做一条记录，并写出在该行无法得出的结论。<br><span class=cap>示例答：同时改变模型与 k，无法分辨成本变化是模型造成还是余量造成的。</span></li></ol><h3>讲解话术</h3><div class="cols"><div class="card"><h3>为什么是余量</h3><p><span class="tagx">导入</span> 少算的 1 美元和多算的 1 美元，哪个更痛？请学员举手。</p><p><span class="tagx">核心</span> 核心：估价 = 预测 ×（1 + k）。3 : 1 是用于说明的假设。</p><p><span class="tagx">常见误解</span> 常见误解：“MAE 最小的预测就是最好的估价”。成本不对称时并非如此。</p><p><span class="tagx">总结</span> 总结：先决定要最小化什么（MAE 还是成本）。</p></div><div class="card"><h3>实验室</h3><p><span class="tagx">导入</span> 介绍三个旋钮，并约定一次只转动一个。</p><p><span class="tagx">核心</span> 演示：换成线性回归并把 k 从 0 → +0.19。橙色柱缩短，成本下降。</p><p><span class="tagx">常见误解</span> 常见误解：“k 越大越安全”。在 +0.6 时蓝色金额会爆炸性增长。</p><p><span class="tagx">总结</span> 总结：只比较实验记录表中“改动旋钮数”为 1 的行。</p></div><div class="card"><h3>正式决定</h3><p><span class="tagx">导入</span> 询问为什么不能用虚线最低点来选择。</p><p><span class="tagx">核心</span> 核心：k 只能通过训练数据 5 折 OOF 来确定，测试只用一次。</p><p><span class="tagx">흔한 오해</span> 흔한 오해: “시험 비용이 더 싸니 그 k 가 맞다”. 흡연 규칙의 $50 차이는 엿본 대가.</p><p><span class="tagx">总结</span> 总结：模型越弱，余量越大（GBM 0，线性 +0.19，吸烟规则 +0.31）。</p></div><div class="card"><h3>分位数</h3><p><span class="tagx">导入</span> 3 : 1 时，理论上答案是第几百分位数？</p><p><span class="tagx">核心</span> 核心：cu ÷ (cu + co) = 0.75。少算的人约占 25%。</p><p><span class="tagx">常见误解</span> 常见误解：“分位数模型的 MAE 一定差”。在本数据中反而更小（因数据而异）。</p><p><span class="tagx">总结</span> 总结：乘以余量是近似，分位数损失是从一开始就按成本学习。</p></div></div></div></div></section><section class="part" id="a5"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">5</div><h2>模仿最佳模型的树<span class="en">解说型</span></h2><p><a href="5_surrogate_tree.html#author-sec">返回第5篇的教育者说明</a></p></div><div class="body"><h3>练习题（4题）</h3><div class="card"><h3>第1题</h3><p>Q1. 替代模型的树是以什么作为“正确答案”来学习的？</p><ol><li>训练数据的实际医疗费用（charges）<br><span class=cap>误解：那是“直接学到的树”。</span></li><li>测试数据的真实医疗费用<br><span class=cap>误解：测试数据不用于训练。</span></li><li><b>最终模型（GBM）对训练数据1,069人给出的预测值 ✔ 正确答案</b></li></ol><p><b>解析</b> 因为它模仿老师的预测，所以在 6 片叶子时，保真度（与测试 GBM 预测的 R²）为 0.9607。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第2题</h3><p>Q2. 为什么不以测试忠实度最高的叶子数（15 个，0.9843）来选择？</p><ol><li>15 片叶子计算太慢<br><span class=cap>误解：计算时间不是问题。</span></li><li><b>如果用测试数据选择，就是数据泄露；学习时 5 折保真度超过 0.95 的最小树，符合一页纸的目标 ✔ 正确答案</b></li><li>叶子越多保真度越低<br><span class=cap>误解：叶子越多，保真度大体越高（0.70 → 0.98）。</span></li></ol><p><b>解析</b> 6 片叶子的学习 CV 保真度为 0.9508，首次超过 0.95。测试保真度只在最后确认（0.9607）。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第3题</h3><p>Q3. 最终规则表的第一个问题是“是否吸烟者？”，这说明什么？</p><ol><li><b>在老师模型的报价中，最大的分界线是吸烟与否（第 1 篇的隐藏线索）✔ 正确答案</b></li><li>应该把吸烟者从保险中剔除<br><span class=cap>误解：规则表只决定报价金额，不谈拒保。</span></li><li>这是树随机选择的结果<br><span class=cap>误解：树会选择最能减少误差的问题先问（random_state 只用于平局处理）。</span></li></ol><p><b>解析</b> 吸烟一侧的下一个问题是 BMI 30.01。第 1 篇的三条带（非吸烟、吸烟、吸烟且 BMI 30 以上）以树的形状再次出现。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第4题</h3><p>Q4. 6 片叶子替代模型的实际 MAE 为 $3,113，原模型为 $2,470。应当如何报告这个差异？</p><ol><li>代理模型与原模型一样，差异可以忽略<br><span class=cap>误解：保真度不是 1，所以有些客户的金额不同。</span></li><li><b>用说明为了放进一页纸而损失的部分，并与保真度和基准线一起报告 ✔ 正确答案</b></li><li>代理模型更准确<br><span class=cap>误解：这种情况下，它的 MAE 比原模型大。</span></li></ol><p><b>解析</b> 基准 $9,151 → 代理模型 $3,113 → 原模型 $2,470。第 6 篇接受这一损失，并将规则表做成应用。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><h3>讲解话术</h3><div class="cols"><div class="card"><h3>替代模型</h3><p><span class="tagx">引言</span> 能否把复杂模型放进柜台的一页纸里？</p><p><span class="tagx">重点</span> 重点：学生树学习的不是真实值，而是老师（GBM）的预测。</p><p><span class="tagx">常见误解</span> 常见误解：“代理模型 = 原模型的摘要，所以准确率也一样”。保真度与准确率是不同的数字。</p><p><span class="tagx">总结</span> 总结：同时看保真度、准确率和易读性三者。</p></div><div class="card"><h3>叶子数量转盘</h3><p><span class="tagx">引言</span> 从 2 片叶子开始逐步增加，观察保真度柱状图。</p><p><span class="tagx">重点</span> 重点：6 片叶子时，学习 CV 保真度首次超过 0.95。</p><p><span class="tagx">常见误解</span> 常见误解：“选择测试保真度最高的叶子数”。那是数据泄露。</p><p><span class="tagx">总结</span> 总结：以一页纸的目标和学习 CV 为标准来确定。</p></div><div class="card"><h3>规则表</h3><p><span class="tagx">引言</span> 让大家大声读出规则表的第一行。</p><p><span class="tagx">重点</span> 重点：第一个问题吸烟与否 = 第 1 篇的隐藏线索。吸烟者在 BMI 30 附近再次分开。</p><p><span class="tagx">常见误解</span> 常见误解：“吸烟者会被拒保”。规则表只决定金额。</p><p><span class="tagx">总结</span> 总结：这张规则表不使用性别、地区。原模型使用它们 → 第 6 篇来计数。</p></div><div class="card"><h3>与直接树比较</h3><p><span class="tagx">引言</span> 代理树是否一定比直接学习的树更准确？</p><p><span class="tagx">重点</span> 重点：在这份数据中 MAE 几乎相同。高额 MAE 在 7 片叶子以上时代理更小。</p><p><span class="tagx">常见误解</span> 常见误解：“代理模型总是更准确”。</p><p><span class="tagx">总结</span> 总结：代理模型的目的是与原模型说同样的话。</p></div></div></div></div></section><section class="part" id="a6"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">6</div><h2>标准文件即报价：医疗费用报价应用<span class="en">Summary</span></h2><p><a href="6_quote_app.html#author-sec">返回第 6 篇页面的教育者说明</a></p></div><div class="body"><h3>练习题（4题）</h3><div class="card"><h3>第1题</h3><p>Q1. 本篇为什么选择规则表应用，而不是把原模型（GBM）放到服务器上？</p><ol><li>规则表比原模型更准确<br><span class=cap>误解：MAE 规则表为 $3,113，原模型为 $2,470，原模型更准确。</span></li><li><b>柜台没有 Python 和服务器，纸质标准与应用必须使用相同的规则，人才能进行确认 ✔ 正确答案</b></li><li>原模型无法移植到 JS<br><span class=cap>误解：可以移植（第 2 部第 4 篇）。只是文件很大，人无法跟着读。</span></li></ol><p><b>解析</b> 规则表应用由一个 HTML 文件 + 规则 JSON 组成，无需网络即可运行，代价是接受 R² 0.961。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第2题</h3><p>Q2. 在“测试 268 人批量验证”中，不一致为 0 人意味着什么？</p><ol><li>规则表与 268 名真实医疗费用全部完全吻合<br><span class=cap>误解：比较对象不是真实值，而是笔记本（sklearn 代理模型）。</span></li><li>与原模型的规则表相同<br><span class=cap>误解：与原模型的相似度是 0.961，所以并不相同。</span></li><li><b>页面中的 JS 计算与笔记本中代理模型的预测在所有客户上一致（部署过程中规则没有遗漏或改变）✔ 正确答案</b></li></ol><p><b>解析</b> 在 f6.py 中也做了同样的比对：不一致 0 人，最大差异 $0.0036（因为 JSON 只保存到小数点后两位）。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第3题</h3><p>Q3. 把规则表报价乘以余量 +0.06 后成本降低了，但少算超过 $10,000 的人仍是 17 人。正确的解释是？</p><ol><li>再增加缓冲就能解决<br><span class=cap>误解：即使加上 +60%，实际金额仍是报价的数倍的客户仍然存在。而且其余客户的报价会暴涨。</span></li><li><b>缓冲只能填补平均缺口，超出数据范围的大额理赔应单独处理（再保险 · 准备金）✔ 正确答案</b></li><li>应该从数据中删除这些人<br><span class=cap>误解：不应删除或截断目标值。尾部不是错误，而是事实（第 2 篇）。</span></li></ol><p><b>解析</b> 人均费用 $6,394 → $6,142，少报比例 36.2% → 26.5%。大额理赔的尾部在第 2 部第 5 篇（再保险 大额事故）中再次讨论。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><div class="card"><h3>第4题</h3><p>Q4. 把性别反过来时，规则表报价改变的人为 0 人，原模型为 268 人。能从这个结果得出什么结论？</p><ol><li><b>实际确认规则表没有将性别用于报价，而原模型确认性别会改变报价 ✔ 正确答案</b></li><li>可以断定原模型歧视性别<br><span class=cap>误解：必须同时看变化的金额（最多 $1,360）、理由和规定。数字只是检查的起点。</span></li><li>规则表在所有方面都公平<br><span class=cap>误解：年龄、BMI、吸烟可能与其他群体交织，仅凭性别 0 人不能断定公平。</span></li></ol><p><b>解析</b> 把地区全部改为 northeast 后，规则表 0 人、原模型 159 人（最大 $1,153）的报价发生变化。</p><p class="cap"><b>分值</b> 2分 · 答对+一句理由=2分，只答对=1分，答错但说出核心理由=1分</p></div><h3>课程指南</h3><ul>
+<li>引入 5 分钟：展示四种部署方式表，问“如果是我们公司？”。答案不止一个。</li>
+<li>演示 10 分钟：在报价应用中输入两三名学生的虚拟客户，大声读出路径。输入年龄 70、BMI 60，展示超出范围的警告。</li>
+<li>验证 5 分钟：点击“运行验证”→ 不一致 0。强调比较对象是笔记本，而不是真实值。</li>
+<li>讨论 10 分钟：看看少报超过 $10,000 的人，问“缓冲能否填补？”，并衔接到第 2 部第 5 篇（再保险 · 大额事故）。</li>
+<li>结语：果蝇问题“测一次的数字，不是运气吗？” → 进入第 2 部（实战）。</li></ul><h3>讲解话术</h3><div class="cols"><div class="card"><h3>部署方式</h3><p><span class="tagx">引言</span> 如果咨询柜台没有 Python，模型该怎样交付？</p><p><span class="tagx">重点</span> 重点：服务器 API · 原模型 JS 移植 · 规则表应用 · 纸质。本篇是规则表应用。</p><p><span class="tagx">常见误解</span> 常见误解：“直接交付最准确的模型总是正解”。现场限制和可确认性也是标准。</p><p><span class="tagx">总结</span> 总结：规则表应用以保真度 0.961 为代价，实现一个 HTML 文件 · 无需网络 · 人可以确认。</p></div><div class="card"><h3>报价应用</h3><p><span class="tagx">引言</span> 输入吸烟者、45 岁、BMI 31，并一起读取路径。</p><p><span class="tagx">重点</span> 重点：报价 = 叶子金额，建议准备金 = 报价 × (1 +0.06)。</p><p><span class="tagx">常见误解</span> 常见误解：“改变性别，报价就会变”。这张规则表中没有性别问题。</p><p><span class="tagx">总结</span> 总结：超出范围的输入（年龄 70）直接给出最近叶子的金额 → 显示警告。</p></div><div class="card"><h3>批量验证</h3><p><span class="tagx">引言</span> 在按按钮前，先让大家预测会有多少人不一致。</p><p><span class="tagx">重点</span> 重点：不一致 0 人 = 部署过程中规则没有遗漏。</p><p><span class="tagx">常见误解</span> 常见误解：“不一致 0 = 真实值也全部猜中”。比较对象是笔记本的代理模型。</p><p><span class="tagx">总结</span> 总结：少报超过 $10,000 的 17 人即使有缓冲也补不上 → 尾部另行处理。</p></div><div class="card"><h3>公平性</h3><p><span class="tagx">引言</span> 只改变性别，报价会变的人有多少？</p><p><span class="tagx">重点</span> 重点：规则表 0 人，原模型 268 人（最大 $1,360）。</p><p><span class="tagx">常见误解</span> 常见误解：“0 人就是公平”。与其他变量交织的间接影响仍然存在。</p><p><span class="tagx">总结</span> 总结：不用“没用到”，而是用“改变后有几人”这一数字来报告。</p></div></div></div></div></section></main><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">汇集本页出现的概念、方法、生物对应、主张与开放问题。可搜索，点击条目查看邻接关系，通过“查看说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "answers", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "zh": "把所有值相加再除以个数，用来表示数据的中心。"}}, {"id": "lab:concept/training-development", "type": "Concept", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/estimation", "type": "Concept", "label": {"ko": "추정", "en": "estimation", "zh": "推断"}, "page": "answers", "anchor": "#a1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "표본의 결과를 모집단의 값으로 쓰는 일.", "zh": "用样本的结果作为总体值的做法。"}}, {"id": "lab:method/knn", "type": "Method", "label": {"ko": "KNN", "en": "k-nearest neighbors"}, "page": "answers", "anchor": "#a3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.", "zh": "通过离新数据最近的 K 个邻居的多数投票（或平均）进行预测的算法。"}}, {"id": "lab:term/inconsistency", "type": "Concept", "label": {"ko": "불일치", "en": "inconsistency", "zh": "不一致"}, "page": "answers", "anchor": "#a6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.", "zh": "同一数据重复保存后各自取不同值的状态。"}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss", "zh": "损失"}, "page": "answers", "anchor": "#a5", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.", "zh": "衡量绿色图形与正确答案差距的数字。本页中为像素差的平方平均。"}}, {"id": "lab:concept/fairness", "type": "Concept", "label": {"ko": "공정성", "en": "Fairness", "zh": "公平性"}, "page": "answers", "anchor": "#a6", "level": 4, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation", "zh": "相关"}, "page": "answers", "anchor": "#a2", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "zh": "代表值"}, "page": "answers", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/training-development", "type": "Topic", "label": {"ko": "교육", "en": "Training and development", "zh": "教育"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["biz"], "match": []}, {"id": "lab:topic/unbiasedness", "type": "Topic", "label": {"ko": "불편성", "en": "Unbiasedness", "zh": "无偏性"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knn", "type": "Topic", "label": {"ko": "k-최근접 이웃", "en": "k-nearest neighbors", "zh": "k-最近邻"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normalization-db", "type": "Topic", "label": {"ko": "정규화", "en": "Normalization", "zh": "正则化"}, "page": "answers", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function", "zh": "损失函数"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/fairness", "type": "Topic", "label": {"ko": "공정성", "en": "Fairness", "zh": "公平性"}, "page": "answers", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation", "zh": "相关"}, "page": "answers", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:concept/training-development", "p": "lab:broader", "o": "lab:topic/training-development", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:concept/estimation", "p": "lab:broader", "o": "lab:topic/unbiasedness", "anchor": "#a1", "confidence": "medium"}, {"s": "lab:method/knn", "p": "lab:broader", "o": "lab:topic/knn", "anchor": "#a3", "confidence": "medium"}, {"s": "lab:term/inconsistency", "p": "lab:broader", "o": "lab:topic/normalization-db", "anchor": "#a6", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#a5", "confidence": "medium"}, {"s": "lab:concept/fairness", "p": "lab:broader", "o": "lab:topic/fairness", "anchor": "#a6", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#a2", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"교육자용 정답 | 인슈어테크 #3","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"인슈어테크 #3","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/training-development"},{"@id":"lab:concept/estimation"},{"@id":"lab:method/knn"},{"@id":"lab:term/inconsistency"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/training-development","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/training-development"}],"skos:broader":[{"@id":"lab:topic/training-development"}]},{"@id":"lab:concept/estimation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"추정","@language":"ko"},{"@value":"estimation","@language":"en"}],"skos:definition":[{"@value":"표본의 결과를 모집단의 값으로 쓰는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a1","lab:broader":[{"@id":"lab:topic/unbiasedness"}],"skos:broader":[{"@id":"lab:topic/unbiasedness"}]},{"@id":"lab:method/knn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"KNN","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"skos:definition":[{"@value":"새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3","lab:broader":[{"@id":"lab:topic/knn"}],"skos:broader":[{"@id":"lab:topic/knn"}]},{"@id":"lab:term/inconsistency","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"불일치","@language":"ko"},{"@value":"inconsistency","@language":"en"}],"skos:definition":[{"@value":"중복 저장된 같은 데이터가 서로 다른 값을 갖는 상태.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a6","lab:broader":[{"@id":"lab:topic/normalization-db"}],"skos:broader":[{"@id":"lab:topic/normalization-db"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a5","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/fairness","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"공정성","@language":"ko"},{"@value":"Fairness","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a6","lab:broader":[{"@id":"lab:topic/fairness"}],"skos:broader":[{"@id":"lab:topic/fairness"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a2","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/training-development","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교육","@language":"ko"},{"@value":"Training and development","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/unbiasedness","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"불편성","@language":"ko"},{"@value":"Unbiasedness","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/knn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"k-최근접 이웃","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/normalization-db","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정규화","@language":"ko"},{"@value":"Normalization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/fairness","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"공정성","@language":"ko"},{"@value":"Fairness","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "教育者标准答案 | 保险科技 #3", "number": "08", "series": "保险科技 #3", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/training-development", "lab:concept/estimation", "lab:method/knn", "lab:term/inconsistency"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/answers.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026). 教育者标准答案 | 保险科技 #3. 保险科技 #3, v1.1.", "title_ko": "교육자용 정답 | 인슈어테크 #3", "series_ko": "인슈어테크 #3", "suggestedCitation_ko": "안상선 (2026). 교육자용 정답 | 인슈어테크 #3. 인슈어테크 #3, v1.1.", "language": ["zh"], "translationOf": "answers.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>AI（人工智能）x 商业 #1 保险科技_03_回归模型</b> · 文章 · 安相善（(株)M-Robo 代表）</p><p><b>属于说明用模型的部分：</b>本系列直接使用公开的教学用健康保险医疗费数据（1,338行）。不制造虚拟数据，也不做数据增强。只去掉完全相同的1行，目标值（charges）不裁剪也不修改。</p><p><b>注意：</b>本系列是教学说明，不构成投保、保费、理赔审核、投资或医疗建议。数据为公开学习数据原件，不代表任何实际保险公司当前的保费计算或审核标准。健康信息（吸烟 · BMI）仅用于说明，不构成医疗建议。在实际保费计算中，使用性别 · 地区 · 年龄等特征可能受监管规定禁止或限制。</p><p><b>数据：</b> <a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">原始 CSV</a> · 仓库副本 <a href="data/insurance.csv">data/insurance.csv</a>（md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>）</p><p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a> — 注明出处示例：“AI（人工智能）x 商业 #1 保险科技_03_回归模型，文：安尚善（M-Robo 公司 CEO），CC BY-NC 4.0”</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-03/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>回答正确。</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>请再想一想。</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='已复制';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='请直接选中后复制'})}catch(e){btn.textContent='请直接选中后复制'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# 下载公共代码（Colab）','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+
+// ---------- 회귀용 도우미 ----------
+const fmtD=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(x,d=3)=>Number(x).toFixed(d);
+function setBarV(el,frac,base,txt){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,frac))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+Math.max(0,Math.min(1,base))*100+'% - 1px)'}}el.querySelector('.v').textContent=txt}
+// 간단한 좌표 그림: plot(cv,{h,x:[min,max],y:[min,max],xt:[...],yt:[...],xl,yl,xf,yf,draw:(c,X,Y)=>{}})
+function plot(cv,o){const {c,w,h}=prep(cv,o.h||320);const L=o.left||62,R=12,T=12,B=o.bottom||40;const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R);const Y=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-T-B);
+ c.clearRect(0,0,w,h);c.font='11px '+cssv('--f-mono');c.lineWidth=1;
+ (o.yt||[]).forEach(t=>{c.strokeStyle=cssv('--grid');c.beginPath();c.moveTo(L,Math.round(Y(t))+.5);c.lineTo(w-R,Math.round(Y(t))+.5);c.stroke();c.fillStyle=cssv('--muted');c.textAlign='right';c.fillText((o.yf||String)(t),L-6,Y(t)+4)});
+ (o.xt||[]).forEach(t=>{c.fillStyle=cssv('--muted');c.textAlign='center';c.fillText((o.xf||String)(t),X(t),h-B+16)});
+ c.strokeStyle=cssv('--line');c.strokeRect(L+.5,T+.5,w-L-R-1,h-T-B-1);
+ c.fillStyle=cssv('--muted');c.textAlign='center';if(o.xl)c.fillText(o.xl,L+(w-L-R)/2,h-6);
+ if(o.yl){c.save();c.translate(12,T+(h-T-B)/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore()}
+ c.save();c.beginPath();c.rect(L,T,w-L-R,h-T-B);c.clip();if(o.draw)o.draw(c,X,Y,w,h);c.restore();return {c,X,Y,w,h,L,R,T,B}}
+function dot(c,x,y,r,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1}
+function line(c,pts,col,lw,dash){c.strokeStyle=col;c.lineWidth=lw||2;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);c.lineWidth=1}
+const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(0)+'k':'$'+v;
+
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

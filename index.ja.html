@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "insurtech_case_regreesio_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it3_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='この言語版はまだ準備中です（'+l+'）。日本語版をご覧ください。'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='言語版のファイルが見つかりませんでした：'+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>インシュアテック #3 | 最初の画面</title>
+<meta name="description" content="健康保険の医療費1,337人で回帰モデルを最初から最後まで作る、6編のインタラクティブ教材。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.crew{align-content:start}
+.crew .faces{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:var(--r)}
+.crew .cf{position:absolute;inset:0;display:none;border-radius:var(--r);flex-direction:column;gap:4px}
+.crew .cf.on{display:grid;align-content:center}
+.crew .moods{display:flex;flex-wrap:wrap;gap:6px}
+.crew .moods button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--sunken);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1.1;color:var(--avc)}
+.crew .moods button small{font-size:.58rem;color:var(--muted)}
+.crew .moods button[aria-pressed="true"]{border-color:var(--avc)}
+.cline{font-weight:500}
+.keyvis{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.stop{border-top:4px solid var(--kc)}
+.stop .pic{aspect-ratio:480/440;border-radius:6px}
+.stop .no{font-family:var(--f-pixel);color:var(--kc)}
+.bigq{font-size:1.15rem;font-weight:600;border-left:4px solid var(--accent);padding:6px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+
+:root{--c-under:var(--c-claim);--c-over:var(--c-no)}
+.say .sbub p b,.say .sbub li b,.say .sbub p strong{display:inline;font-size:inherit;color:inherit}
+.review{text-decoration:none;color:inherit;border-left:4px solid var(--seq)}
+.review:hover{border-color:var(--accent)}
+.scene.placeholder{width:100%;max-width:720px;aspect-ratio:9/5;border-radius:var(--r)}
+.keyvis.placeholder{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.pic.placeholder{width:100%;aspect-ratio:720/660;border-radius:6px}
+.otherpart{font-size:.78rem;text-decoration:none;border:1px dashed var(--seq);color:var(--seq);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.box{border:1px solid var(--seq);background:var(--surface);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.box .tt{font-family:var(--f-pixel);font-size:.78rem;color:var(--seq)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:.84rem;font-weight:500}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}
+.path span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--sunken)}
+.path span.leaf{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.big{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mono{overflow-wrap:anywhere}
+@media (max-width:640px){nav.top .links{order:3;flex-basis:100%}}
+td.r.under{color:var(--c-under);font-weight:600}td.r.over{color:var(--c-over)}
+
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="インシュアテック #3 | 最初の画面">
+<meta name="dc.title" content="インシュアテック #3 | 最初の画面">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="インシュアテック #3 | 最初の画面">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">インシュアテック #3</a><div class="links"><a href="#crew">仲間たち</a><a href="#data">共通の素材</a><a href="#map">研究マップ：6編</a><a href="#how">見方</a><a href="answers.html">教育者向け正解</a></div><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">第2部 実践編 →</a><select id="lang-sel" aria-label="言語選択" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><img class="keyvis" src="assets/hero.webp" alt="健康保険データ研究所の助手、アバボット、博士、ショウジョウバエ研究員。画面では帯3本の点の絵" width="1100" height="320">
+<p class="kicker">AI x BUSINESS #1 · INSURTECH 03 · REGRESSION</p><h1>AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル</h1>
+<p class="lead">健康保険加入者1,337人の年齢・性別・BMI・子ども数・喫煙の有無・地域から、<b>1年の医療費(請求額)</b>を当てる<b>回帰モデル</b>を最初から最後まで作ります。平均の落とし穴 → テールを守るデータ整理 → モデル5つの曲線 → 余裕分と費用 → 最良のモデルを規則表へ移す → 窓口の見積もりアプリまで、6編すべてボタンを押してたどれ、同じコードをColabでそのまま実行できます。前のシリーズ(インシュアテック_01・02)の「請求するか？」(分類)が、今回は「いくらか？」(回帰)に変わります。</p>
+<p class="bigq">加入者の情報だけで、1年の医療費(請求額)を事前に分かるだろうか？</p>
+<div class="chat"><div class="say bomi"><div class="av" data-face="smile" aria-hidden="true"><img src="assets/av_bomi_smile.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>助手</b><p>こんにちは、博士の研究室の助手です。今回は「誰が請求するか？」ではなく「いくら請求するか？」だそうです。金額も当てられるんですか？</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>博士<span class="npc" title="NPC">NPC</span></b><p>（手のひらを広げる）…当てられます。ただ、平均 $13,279 を全員に伝えるやり方に勝つ必要があります。基準線から見ましょう。</p></div></div></div><div class="say robo robo-w" id="robo-i" data-st="idle" aria-live="polite"><div class="av" data-rs="idle" aria-hidden="true"><img src="assets/av_robo_idle.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="thinking" hidden aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="wrong" hidden aria-hidden="true"><img src="assets/av_robo_wrong.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="confused" hidden aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="success" hidden aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>アバボット</b><p data-rs="idle">ピッ。アバボットです。今回は金額を当てます。少なく見積もると、私の画面が赤くなります。</p><p data-rs="thinking" hidden>ピッ、見積もり中…</p><p data-rs="wrong" hidden>大きな請求を少なく見積もりました！</p><p data-rs="confused" hidden>全員に平均だけ…</p><p data-rs="success" hidden>誤差がぐっと減りました！</p></div></div><div class="btns"><a class="btn primary" href="1_charges_question.html">1編から始める</a><a class="btn" href="#map">研究マップ</a><a class="btn" href="data/insurance.csv">データCSV</a><a class="btn" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">2部 実践編：インシュアテック_04</a></div>
+<p class="byline">文・安相善（(株)M-Robo 代表）· CC BY-NC 4.0</p></div></header><main><section class="part" id="crew"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">♥</div><h2>仲間たち<span class="en">The crew</span></h2><p>インシュアテック_01・02と同じ仲間です。絵のボタンを押すと姿が変わります。</p></div><div class="body"><div class="crewgrid"><div class="card crew bomi"><div class="faces"><div class="cf on" data-face="smile"><img src="assets/bomi_smile.webp" alt="助手 · ほほえみ" width="320" height="440" loading="lazy"></div><div class="cf" data-face="curious"><img src="assets/bomi_curious.webp" alt="助手 · 好奇心" width="320" height="440" loading="lazy"></div><div class="cf" data-face="surprised"><img src="assets/bomi_surprised.webp" alt="助手 · 驚き" width="320" height="440" loading="lazy"></div><div class="cf" data-face="worried"><img src="assets/bomi_worried.webp" alt="助手 · 困惑" width="320" height="440" loading="lazy"></div><div class="cf" data-face="proud"><img src="assets/bomi_proud.webp" alt="助手 · 得意げ" width="320" height="440" loading="lazy"></div></div><h3>助手 · 博士の研究室の助手</h3>
+<p><span class="tagx">역할</span> 학습자 대신 &quot;왜요?&quot;를 묻고, 박사님 말에 제일 먼저 반응한다</p><p><span class="tagx">性格</span> 数字より加入者の顔が先に浮かぶ助手。気になると我慢できず、博士が同じことを言うとすぐ「また？」と出る。</p><p class="cline">「平均が $13,279 なのに、その金額を払った人はほとんどいないんですか？…博士、まさかまた基準線ですか？」</p>
+<div class="moods" role="group" aria-label="助手の姿を変える"><button data-fb="smile" aria-pressed="true" title="ほほえみ"><img src="assets/av_bomi_smile.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="curious" aria-pressed="false" title="好奇心"><img src="assets/av_bomi_curious.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="surprised" aria-pressed="false" title="驚き"><img src="assets/av_bomi_surprised.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="worried" aria-pressed="false" title="困惑"><img src="assets/av_bomi_worried.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="proud" aria-pressed="false" title="得意げ"><img src="assets/av_bomi_proud.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew actuary"><div class="faces"><div class="cf on" data-face="front"><img src="assets/actuary_front.webp" alt="博士 · 正面" width="320" height="440" loading="lazy"></div><div class="cf" data-face="explain"><img src="assets/actuary_explain.webp" alt="博士 · 説明" width="320" height="440" loading="lazy"></div><div class="cf" data-face="calc"><img src="assets/actuary_calc.webp" alt="博士 · 計算" width="320" height="440" loading="lazy"></div><div class="cf" data-face="note"><img src="assets/actuary_note.webp" alt="博士 · 記録" width="320" height="440" loading="lazy"></div></div><h3>博士<span class="npc" title="NPC">NPC</span> · 保険データ研究所の博士</h3>
+<p><span class="tagx">役割</span> たとえと実際の数字で説明し、編の最後に核心の3行をまとめる</p><p><span class="tagx">性格</span> 研究所の同じ場所にいつも立っているNPC。話しかけるたびに落ち着いて同じ原則を繰り返す。片手のひらを挙げると説明が始まる。</p><p class="cline">「(話しかけた)…その数字は、まず基準線を見ましょう。(もう一度話しかけた)…まず基準線を見ましょう。」</p>
+<div class="moods" role="group" aria-label="博士の姿を変える"><button data-fb="front" aria-pressed="true" title="正面"><img src="assets/av_actuary_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="explain" aria-pressed="false" title="説明"><img src="assets/av_actuary_explain.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="calc" aria-pressed="false" title="計算"><img src="assets/av_actuary_calc.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="note" aria-pressed="false" title="記録"><img src="assets/av_actuary_note.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew fly"><div class="faces"><div class="cf on" data-face="front"><img src="assets/fly_front.webp" alt="ショウジョウバエ研究員 · 正面" width="320" height="440" loading="lazy"></div><div class="cf" data-face="side"><img src="assets/fly_side.webp" alt="ショウジョウバエ研究員 · 横顔" width="320" height="440" loading="lazy"></div><div class="cf" data-face="idea"><img src="assets/fly_idea.webp" alt="ショウジョウバエ研究員 · ひらめき" width="320" height="440" loading="lazy"></div><div class="cf" data-face="cry"><img src="assets/fly_cry.webp" alt="ショウジョウバエ研究員 · 涙目" width="320" height="440" loading="lazy"></div></div><h3>ショウジョウバエ研究員 · 次の質問担当</h3>
+<p><span class="tagx">役割</span> 編の最後ごとに次の編の質問を投げかける</p><p><span class="tagx">性格</span> もともとは実験対象だったが、研究員に昇進した。短くて突拍子もないが、質問はいつも的を射ている。</p><p class="cline">「ところで、その金額は紙1枚に書けるんですか？」</p>
+<div class="moods" role="group" aria-label="ショウジョウバエ研究員の姿を変える"><button data-fb="front" aria-pressed="true" title="正面"><img src="assets/av_fly_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="side" aria-pressed="false" title="横顔"><img src="assets/av_fly_side.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="idea" aria-pressed="false" title="ひらめき"><img src="assets/av_fly_idea.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="cry" aria-pressed="false" title="涙目"><img src="assets/av_fly_cry.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew robo"><div class="faces"><div class="cf on" data-face="idle"><img src="assets/robo_idle.webp" alt="アバボット · 待機" width="320" height="440" loading="lazy"></div><div class="cf" data-face="thinking"><img src="assets/robo_thinking.webp" alt="アバボット · 計算中" width="320" height="440" loading="lazy"></div><div class="cf" data-face="wrong"><img src="assets/robo_wrong.webp" alt="アバボット · 過小推定" width="320" height="440" loading="lazy"></div><div class="cf" data-face="confused"><img src="assets/robo_confused.webp" alt="アバボット · 平均だけ" width="320" height="440" loading="lazy"></div><div class="cf" data-face="success"><img src="assets/robo_success.webp" alt="アバボット · 誤差減少" width="320" height="440" loading="lazy"></div></div><h3>アバボット · AbaBot · 見積もりロボット(状態キャラクター)</h3>
+<p><span class="tagx">役割</span> 今のモデルの状態を顔の表示窓で見せる</p><p><span class="tagx">性格</span> ピッ。そろばんの玉ははじくけれど、お金は受け取らない。「費用」という言葉が出るとランプがつき、大きな請求を少なく見積もると表示窓が赤くなる。</p><p class="cline">「ピッ、見積もり中…過小推定の警報！」</p>
+<div class="moods" role="group" aria-label="アバボットの姿を変える"><button data-fb="idle" aria-pressed="true" title="待機"><img src="assets/av_robo_idle.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="thinking" aria-pressed="false" title="計算中"><img src="assets/av_robo_thinking.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="wrong" aria-pressed="false" title="過小推定"><img src="assets/av_robo_wrong.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="confused" aria-pressed="false" title="平均だけ"><img src="assets/av_robo_confused.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="success" aria-pressed="false" title="誤差減少"><img src="assets/av_robo_success.webp" alt="" width="36" height="36" loading="lazy"></button></div></div></div></div></div></section><section class="part" id="data"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">◆</div><h2>共通の素材<span class="en">The shared data</span></h2><p>健康保険加入者1,337人、当てるのは1年の医療費。</p></div><div class="body"><p>すべての編が同じデータ、同じ学習/テストの分け方を使います。<b>公開された学習用の実データ</b>で、仮想データを作ったり行を増やす水増しをしたりしません。完全に同じ行1件だけを除き(2編)、当てる金額は切ったり直したりしません。</p><div class="tblwrap"><table><thead><tr><th>種類</th><th>smoker</th><th class="r">加入者数</th><th class="r">平均医療費</th><th class="r">中央値</th><th class="r">平均年齢</th><th class="r">平均BMI</th><th>シリーズでの役割</th></tr></thead><tbody><tr><td>非喫煙者</td><td>no</td><td class="r">1,063</td><td class="r">$8,441</td><td class="r">$7,346</td><td class="r">39.4</td><td class="r">30.7</td><td>79.5% — 下の帯、年齢とともに緩やかに上がる</td></tr><tr><td>喫煙者</td><td>yes</td><td class="r">274</td><td class="r">$32,050</td><td class="r">$34,456</td><td class="r">38.5</td><td class="r">30.7</td><td>20.5% — 上の2本の帯、全体の医療費の49.5%</td></tr></tbody></table></div><div class="cols"><div class="card"><h3>共通の座標平面</h3><p>横軸 = 年齢、縦軸 = 1年の医療費。1・3編の図はこの平面の上に描かれます。この平面では点が<b>帯3本</b>に見えます。</p></div><div class="card"><h3>隠れた鍵</h3><p><b>喫煙の有無</b>。加入者の20.5%なのに、平均医療費は非喫煙者の3.8倍で、全体の医療費の49.5%を占めます。平面にないこの情報が、5編の見積もり基準書の最初の質問になります。</p></div><div class="card"><h3>基準線</h3><p>모두에게 학습 데이터 평균 <b>$13,250</b> 만 답하기. 시험 데이터에서 MAE <b>$9,151</b>, R² <b>0</b> 근처, 고액 고객 MAE <b>$28,371</b>. 모든 점수는 이 숫자와 함께 읽습니다.</p></div></div><p class="cap">データ：公開学習用のMedical Costデータ(<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">元のCSV</a>、リポジトリのコピーmd5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>) · 学習1,069 / テスト268(charges10分位で層化した80:20、random_state=42、<a href="data/split.csv">data/split.csv</a>) · 処理ルールは2編、コードは <a href="code/common.py">code/common.py</a></p></div></div></section><section class="part" id="map"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">★</div><h2>研究マップ：6編<span class="en">Research map</span></h2><p>前の編で行き詰まった質問が、次の編の出発点です。</p></div><div class="body"><div class="guide"><span style="--c:var(--core)">原理</span><span style="--c:var(--data)">性能・データ</span><span style="--c:var(--seq)">直接実験</span></div><div class="stops"><a class="card stop" href="1_charges_question.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c1.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 1 · 解説型 · 原理</span><h3>みんなに平均だけ: 平均の罠</h3><p class="cap">모두에게 평균 $13,250 만 말해도 예측 합계는 −1.1% 로 맞는다. 그래도 한 사람당 $9,151 씩 틀리는 이유와, 대신 봐야 할 숫자.</p><p><span class="tagx">こんなことをやってみよう</span> ルールのボタンを切り替えて、MAEと高額の誤差がどう動くかを見る</p></a><a class="card stop" href="2_data_cleaning.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c2.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 2 · 方法型 · 性能・データ</span><h3>捨てずに守る: 重複 · 外れ値 · 対数</h3><p class="cap">同じ行1件、IQR外れ値139件、右に長いテール。何を除き、何を守るべきかを数字で選ぶ。</p><p><span class="tagx">こんなことをやってみよう</span> 外れ値の処理方法を切り替えて、テストデータの高額誤差を比べる</p></a><a class="card stop" href="3_five_models.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c3.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 3 · アニメーション型 · 原理</span><h3>モデル五つ、曲線五本</h3><p class="cap">線形・リッジ・決定木・KNN・勾配ブースティングを同じ平面で同時に学習させ、曲線の形を比べる。</p><p><span class="tagx">こんなことをやってみよう</span> 再生機で複雑さを上げ、5つの曲線がどう変わるかを見る</p></a><a class="card stop" href="4_margin_lab.html" style="--kc:var(--seq);text-decoration:none;color:inherit"><img class="pic" src="assets/c4.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 4 · 実験室型 · 直接実験</span><h3>余裕分と費用ラボ</h3><p class="cap">少なく見積もると3倍高いなら、見積もりにどれだけ余裕分を乗せるべきか？ダイヤルで最小費用の点を探す。</p><p><span class="tagx">こんなことをやってみよう</span> ダイヤルを1つずつ変えて、実験記録表で比べる</p></a><a class="card stop" href="5_surrogate_tree.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c5.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 5 · 解説型 · 原理</span><h3>最強モデルをまねる木</h3><p class="cap">最終モデルの見積もりを正解にして木を学習させると、いくつのルールでどれだけ同じ見積もりができるか？</p><p><span class="tagx">こんなことをやってみよう</span> 木の大きさを変えて、忠実度と読みやすさのバランスを探す</p></a><a class="card stop" href="6_quote_app.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c6.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 6 · まとめ型 · 性能・データ</span><h3>基準書がそのまま見積もり: 医療費見積もりアプリ</h3><p class="cap">配布方法4つを比べ、規則表で見積もりを出すアプリをテストデータ268人で検証する。</p><p><span class="tagx">こんなことをやってみよう</span> 加入者の情報を入れて見積もりの根拠を見て、ノートブックと一致するか確認する</p></a></div><h3>編と編をつなぐ質問</h3><ul><li><b>1 → 2</b> · でも同じ人が二回入っていますよね？それに $63,770 のは外れ値だと聞きましたけど、消すんですか？私は二か月で最年長なので、裾の話に敏感なんです。</li><li><b>2 → 3</b> · データは守れたので、モデルは何匹連れてきますか？私は足が6本あるので、5匹までなら背負って運べますよ。</li><li><b>3 → 4</b> · でも最終モデルも19.4%は少なく見積もっていますよね？少し多めに呼べませんか？私は果物一切れでも足りないと大変なんです。</li><li><b>4 → 5</b> · でもこの見積もり、計算式なしで紙1枚にまとめられますか？相談窓口にはPythonがないそうですよ。私の手は小さすぎて電卓も押せません。</li><li><b>5 → 6</b> · 紙1枚でおしまいですか？これをアプリにしたら？インターネットが切れたら？私は風が吹くだけで飛ばされてしまうので、心配事がたくさんあります。</li></ul></div></div></section><section class="part" id="how"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">?</div><h2>見方<span class="en">How to use</span></h2><p>初めての方への案内。</p></div><div class="body"><ul><li><b>ボタンを押すだけ：</b>すべての図と表はボタン・スライダーで動きます。コードを知らなくても最後まで見られます。</li><li><b>数字の読み方：</b>すべての点数は基準線(全員に平均：MAE $9,151、R² 0)とあわせて読みます。金額はドルで、主な指標は一人当たりの平均誤差MAEです。</li><li><b>色：</b>オレンジ = 少なく見積もり(過小推定)、青 = 多く見積もり(過大推定)。喫煙者の強調もオレンジ系です。</li><li><b>Colabでの実行：</b>各編の「実務につなぐ」のコードボックスから.pyや.ipynbを受け取り、Colabで実行してください。初心者用(e)は関数・繰り返し・if・インデントなしで、本格版(f)は共通コードcommon.pyを使います。</li><li><b>ページの数字：</b>すべて本格版のコードを実際に実行した結果です。特徴量1つだけを使った平面の図は教育用モデルであることをその場で明記しています。</li><li><b>講師の方へ：</b>各編の最後の「教育者向け正解」リンクに、正解・採点基準・セクションごとの講義の進め方・実験課題の例の答えがあります。</li><li><b>次のステップ：</b>1部を終えたら、同じデータで課題を解く<a href="https://adminmrobo.github.io/ai-biz-insurtech-04/">2部 実践編</a>へ進みます。</li><li><b>スマートフォン：</b>どこからでも見られますが、3編(5つのモデルの同時学習)と4編(実験室)はPC画面をおすすめします。</li></ul></div></div></section></main><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物との対応、主張、未解決の問いを一か所にまとめた。検索し、項目を押して隣の関係を見て、「説明を見る」で本文に戻る。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきでファイルとしてダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使う。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:term/insurtech", "type": "Term", "label": {"ko": "인슈어테크", "en": "insurtech", "ja": "インシュアテック"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "건강보험 가입자 1,337명의 1년 의료비를 맞히는 공개 학습용 실제 데이터로 보험 예측을 다루는 시리즈의 주제이다.", "ja": "健康保険加入者1,337人の1年間の医療費を当てる、公開の学習用実データで保険予測を扱うシリーズのテーマである。"}}, {"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction", "ja": "ベースライン（全員に平均）"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.", "ja": "すべての加入者に学習データの平均$13,250万と答える方法で、すべての点数をこの数字と一緒に読むための比較基準です。"}}, {"id": "lab:metric/mae", "type": "Metric", "label": {"ko": "평균 절대 오차(MAE)", "en": "mean absolute error", "ja": "平均絶対誤差（MAE）"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "한 사람당 평균 오차를 나타내는 이 시리즈의 주지표이며 기준선은 시험 데이터에서 $9,151이다.", "ja": "一人あたりの平均誤差を示す、このシリーズの主指標です。基準線はテストデータで$9,151です。"}}, {"id": "lab:metric/r-squared", "type": "Metric", "label": {"ko": "결정계수(R²)", "en": "r-squared", "ja": "決定係数（R²）"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "기준선에서는 0 근처로 나타나는, 모델이 설명하는 정도를 보여 주는 점수이다.", "ja": "ベースラインでは0付近になる、モデルがどれだけ説明できているかを示すスコアである。"}}, {"id": "lab:concept/train-test-split", "type": "Concept", "label": {"ko": "학습/시험 나누기", "en": "train-test-split", "ja": "学習/テストの分割"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모든 편이 같은 데이터와 같은 학습/시험 나누기를 사용해 결과를 비교할 수 있게 한다.", "ja": "すべての回が同じデータと同じ学習/テストの分割を使うので、結果を比較できる。"}}, {"id": "lab:concept/mean-trap", "type": "Limitation", "label": {"ko": "평균의 함정", "en": "mean trap", "ja": "平均の落とし穴"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모두에게 평균만 말해도 예측 합계는 맞지만 한 사람당 $9,151씩 틀리는 문제이다.", "ja": "全員に平均だけを答えても予測合計は合いますが、一人あたり$9,151ずつ外れてしまうという問題です。"}}, {"id": "lab:term/outlier", "type": "Term", "label": {"ko": "이상치", "en": "outlier", "ja": "外れ値"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["stats", "ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "IQR 기준으로 139건이 나오는 값으로, 무엇을 빼고 무엇을 지킬지 숫자로 판단해야 한다.", "ja": "IQR基準で139件になる値で、何を除き何を守るかを数字で判断しなければならない。"}}, {"id": "lab:concept/model-comparison", "type": "Concept", "label": {"ko": "모델 다섯 곡선 비교", "en": "model-comparison", "ja": "モデル5本の曲線の比較"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "선형·릿지·의사결정나무·KNN·그래디언트 부스팅을 같은 평면에서 학습시켜 곡선 모양을 비교한다.", "ja": "線形・リッジ・決定木・KNN・勾配ブースティングを同じ平面で学習させ、曲線の形を比較する。"}}, {"id": "lab:concept/asymmetric-cost", "type": "Concept", "label": {"ko": "여유분과 비용", "en": "asymmetric-cost", "ja": "余裕分とコスト"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["biz", "ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "적게 잡으면 3배 비싸다면 견적에 여유분을 얼마나 얹어야 하는지 최소 비용점을 찾는 문제이다.", "ja": "低く見積もると3倍高くつく場合、見積もりに余裕分をどれだけ上乗せすべきか、最小コストの点を探す問題である。"}}, {"id": "lab:concept/smoker-hidden-key", "type": "Concept", "label": {"ko": "숨은 열쇠: 흡연 여부", "en": "smoker-hidden-key", "ja": "隠れた鍵：喫煙の有無"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "흡연자는 가입자의 20.5%인데 평균 의료비가 비흡연자의 3.8배이고 전체 의료비의 49.5%를 차지한다.", "ja": "喫煙者は加入者の20.5%だが、平均医療費は非喫煙者の3.8倍で、医療費全体の49.5%を占める。"}}, {"id": "lab:concept/underestimation-overestimation", "type": "Concept", "label": {"ko": "과소 추정과 과대 추정", "en": "under-over-estimation", "ja": "過小推定と過大推定"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "주황은 적게 잡은 과소 추정, 파랑은 많이 잡은 과대 추정을 뜻하는 색 규칙이다.", "ja": "オレンジは低く見積もった過小推定、青は高く見積もった過大推定を表す色のルールである。"}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "ja": "正確度・損失の指標"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "ja": "代表値"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/confounding", "type": "Topic", "label": {"ko": "교란", "en": "Confounding", "ja": "交絡"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/data-driven-management", "type": "Topic", "label": {"ko": "데이터 기반 경영", "en": "Data-driven management", "ja": "データドリブン経営"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split", "ja": "訓練・検証・テストの分離"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "ja": "ばらつき"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function", "ja": "損失関数"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning", "ja": "教師あり学習"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}], "edges": [{"s": "lab:term/insurtech", "p": "lab:broader", "o": "lab:topic/data-driven-management", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#data", "confidence": "low"}, {"s": "lab:metric/mae", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#how", "confidence": "low"}, {"s": "lab:metric/r-squared", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/train-test-split", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/mean-trap", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#map", "confidence": "low"}, {"s": "lab:term/outlier", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/model-comparison", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/asymmetric-cost", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/smoker-hidden-key", "p": "lab:broader", "o": "lab:topic/confounding", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/underestimation-overestimation", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#how", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:hasLimitation", "o": "lab:concept/mean-trap", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:prerequisiteOf", "o": "lab:concept/model-comparison", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:measuredBy", "o": "lab:metric/mae", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/train-test-split", "p": "lab:prerequisiteOf", "o": "lab:metric/mae", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/mean-trap", "p": "lab:addressedBy", "o": "lab:concept/smoker-hidden-key", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/asymmetric-cost", "p": "lab:relatedTo", "o": "lab:concept/underestimation-overestimation", "anchor": "#map", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"인슈어테크 #3 | 처음 화면","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"인슈어테크 #3 | 처음 화면","schema:about":[{"@id":"lab:term/insurtech"},{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:metric/mae"},{"@id":"lab:metric/r-squared"},{"@id":"lab:concept/train-test-split"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/insurtech","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"인슈어테크","@language":"ko"},{"@value":"insurtech","@language":"en"}],"skos:definition":[{"@value":"건강보험 가입자 1,337명의 1년 의료비를 맞히는 공개 학습용 실제 데이터로 보험 예측을 다루는 시리즈의 주제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/data-driven-management"}],"skos:broader":[{"@id":"lab:topic/data-driven-management"}]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}],"lab:hasLimitation":[{"@id":"lab:concept/mean-trap"}],"lab:prerequisiteOf":[{"@id":"lab:concept/model-comparison"}],"lab:measuredBy":[{"@id":"lab:metric/mae"}]},{"@id":"lab:metric/mae","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"평균 절대 오차(MAE)","@language":"ko"},{"@value":"mean absolute error","@language":"en"}],"skos:definition":[{"@value":"한 사람당 평균 오차를 나타내는 이 시리즈의 주지표이며 기준선은 시험 데이터에서 $9,151이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:metric/r-squared","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"결정계수(R²)","@language":"ko"},{"@value":"r-squared","@language":"en"}],"skos:definition":[{"@value":"기준선에서는 0 근처로 나타나는, 모델이 설명하는 정도를 보여 주는 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/train-test-split","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"학습/시험 나누기","@language":"ko"},{"@value":"train-test-split","@language":"en"}],"skos:definition":[{"@value":"모든 편이 같은 데이터와 같은 학습/시험 나누기를 사용해 결과를 비교할 수 있게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}],"lab:prerequisiteOf":[{"@id":"lab:metric/mae"}]},{"@id":"lab:concept/mean-trap","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"평균의 함정","@language":"ko"},{"@value":"mean trap","@language":"en"}],"skos:definition":[{"@value":"모두에게 평균만 말해도 예측 합계는 맞지만 한 사람당 $9,151씩 틀리는 문제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}],"lab:addressedBy":[{"@id":"lab:concept/smoker-hidden-key"}]},{"@id":"lab:term/outlier","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"이상치","@language":"ko"},{"@value":"outlier","@language":"en"}],"skos:definition":[{"@value":"IQR 기준으로 139건이 나오는 값으로, 무엇을 빼고 무엇을 지킬지 숫자로 판단해야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/model-comparison","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"모델 다섯 곡선 비교","@language":"ko"},{"@value":"model-comparison","@language":"en"}],"skos:definition":[{"@value":"선형·릿지·의사결정나무·KNN·그래디언트 부스팅을 같은 평면에서 학습시켜 곡선 모양을 비교한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/asymmetric-cost","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"여유분과 비용","@language":"ko"},{"@value":"asymmetric-cost","@language":"en"}],"skos:definition":[{"@value":"적게 잡으면 3배 비싸다면 견적에 여유분을 얼마나 얹어야 하는지 최소 비용점을 찾는 문제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:relatedTo":[{"@id":"lab:concept/underestimation-overestimation"}],"skos:related":[{"@id":"lab:concept/underestimation-overestimation"}]},{"@id":"lab:concept/smoker-hidden-key","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"숨은 열쇠: 흡연 여부","@language":"ko"},{"@value":"smoker-hidden-key","@language":"en"}],"skos:definition":[{"@value":"흡연자는 가입자의 20.5%인데 평균 의료비가 비흡연자의 3.8배이고 전체 의료비의 49.5%를 차지한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/confounding"}],"skos:broader":[{"@id":"lab:topic/confounding"}]},{"@id":"lab:concept/underestimation-overestimation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"과소 추정과 과대 추정","@language":"ko"},{"@value":"under-over-estimation","@language":"en"}],"skos:definition":[{"@value":"주황은 적게 잡은 과소 추정, 파랑은 많이 잡은 과대 추정을 뜻하는 색 규칙이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/confounding","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교란","@language":"ko"},{"@value":"Confounding","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/data-driven-management","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 기반 경영","@language":"ko"},{"@value":"Data-driven management","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "インシュアテック #3 | 最初の画面", "number": "01", "series": "インシュアテック #3 | 最初の画面", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/insurtech", "lab:concept/baseline-mean-prediction", "lab:metric/mae", "lab:metric/r-squared", "lab:concept/train-test-split"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). インシュアテック #3 | 最初の画面。", "title_ko": "인슈어테크 #3 | 처음 화면", "series_ko": "인슈어테크 #3 | 처음 화면", "suggestedCitation_ko": "안상선 (2026). 인슈어테크 #3 | 처음 화면.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル</b> · 文 · アン・サンソン ((株)M-Robo 代表)</p><p><b>説明用モデルであること：</b>このシリーズは公開学習用の健康保険医療費データ(1,338行)をそのまま使います。仮想データを作ったりデータを水増ししたりしません。完全に同じ行1件だけを除き、目標値(charges)は切ったり直したりしません。</p><p><b>注意：</b>このシリーズは教育用の説明です。保険加入・保険料・保険金の審査・投資・医療についての助言ではありません。データは公開の学習用データの原本で、実際の保険会社の現在の保険料算定・審査基準を意味するものではありません。健康情報（喫煙・BMI）は説明用であり、医療上の助言ではありません。実際の保険料算定で性別・地域・年齢などの特性を使うことは、監督規定により禁止または制限されることがあります。</p><p><b>データ：</b><a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">元のCSV</a> · リポジトリのコピー <a href="data/insurance.csv">data/insurance.csv</a>(md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>)</p><p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a> — 出典の例：「AI(人工知能) x ビジネス #1 インシュアテック_03_回帰モデル、文 · 安尚宣（株式会社M-Robo 代表）、CC BY-NC 4.0」</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-03/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>正解です。</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>もう一度考えてみてください。</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='コピーしました';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='直接選択してコピーしてください'})}catch(e){btn.textContent='直接選択してコピーしてください'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# 共通コードのダウンロード (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+
+// ---------- 회귀용 도우미 ----------
+const fmtD=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(x,d=3)=>Number(x).toFixed(d);
+function setBarV(el,frac,base,txt){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,frac))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+Math.max(0,Math.min(1,base))*100+'% - 1px)'}}el.querySelector('.v').textContent=txt}
+// 간단한 좌표 그림: plot(cv,{h,x:[min,max],y:[min,max],xt:[...],yt:[...],xl,yl,xf,yf,draw:(c,X,Y)=>{}})
+function plot(cv,o){const {c,w,h}=prep(cv,o.h||320);const L=o.left||62,R=12,T=12,B=o.bottom||40;const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R);const Y=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-T-B);
+ c.clearRect(0,0,w,h);c.font='11px '+cssv('--f-mono');c.lineWidth=1;
+ (o.yt||[]).forEach(t=>{c.strokeStyle=cssv('--grid');c.beginPath();c.moveTo(L,Math.round(Y(t))+.5);c.lineTo(w-R,Math.round(Y(t))+.5);c.stroke();c.fillStyle=cssv('--muted');c.textAlign='right';c.fillText((o.yf||String)(t),L-6,Y(t)+4)});
+ (o.xt||[]).forEach(t=>{c.fillStyle=cssv('--muted');c.textAlign='center';c.fillText((o.xf||String)(t),X(t),h-B+16)});
+ c.strokeStyle=cssv('--line');c.strokeRect(L+.5,T+.5,w-L-R-1,h-T-B-1);
+ c.fillStyle=cssv('--muted');c.textAlign='center';if(o.xl)c.fillText(o.xl,L+(w-L-R)/2,h-6);
+ if(o.yl){c.save();c.translate(12,T+(h-T-B)/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore()}
+ c.save();c.beginPath();c.rect(L,T,w-L-R,h-T-B);c.clip();if(o.draw)o.draw(c,X,Y,w,h);c.restore();return {c,X,Y,w,h,L,R,T,B}}
+function dot(c,x,y,r,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1}
+function line(c,pts,col,lw,dash){c.strokeStyle=col;c.lineWidth=lw||2;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);c.lineWidth=1}
+const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(0)+'k':'$'+v;
+
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

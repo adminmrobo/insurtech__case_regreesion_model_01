@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "insurtech_case_regreesio_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<script>
+(function(){var KEY='it3_lang',AVAILABLE=['ko'],LANGS=['ko','en','zh','ja','uz','ru'];
+var cur=document.documentElement.lang||'ko';cur=cur.slice(0,2);
+function root(){var p=location.pathname;var dir=p.replace(/[^\/]*$/,'');if(cur!=='ko'){dir=dir.replace(/[^\/]+\/$/,'')}return dir}
+function file(){var f=location.pathname.split('/').pop();if(!f)f='index.html';if(!/\.html?$/.test(f))f+='.html';return f}
+function url(l){return root()+(l==='ko'?'':l+'/')+file()+location.search.replace(/[?&]lang=[^&]*/,'').replace(/^&/,'?')+location.hash}
+function exists(u,cb){if(location.protocol==='file:'){cb(true);return}try{fetch(u,{method:'HEAD'}).then(function(r){cb(!(r.status===404||r.status===410))},function(){cb(true)})}catch(e){cb(true)}}
+function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+function drop(){try{localStorage.removeItem(KEY)}catch(e){}}
+window.itSetLang=function(l,manual){if(l===cur)return;
+ if(AVAILABLE.indexOf(l)<0){if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='This language edition is still in preparation ('+l+'). Showing the Korean edition for now.'}}else{drop()}return}
+ var u=url(l);exists(u,function(ok){if(ok){if(manual)save(l);location.href=u}else{drop();if(manual){var n=document.getElementById('lang-note');if(n){n.hidden=false;n.textContent='Could not find the language file: '+u}}}})};
+var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+if(q&&LANGS.indexOf(q)>=0){save(q);if(q!==cur)itSetLang(q,true);return}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+if(s&&s!==cur){itSetLang(s,false);return}
+if(!s){var b=(navigator.language||'ko').slice(0,2);if(b!==cur&&AVAILABLE.indexOf(b)>=0)itSetLang(b,false)}
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>InsurTech #3 | Home</title>
+<meta name="description" content="A 6-part interactive course that builds a regression model from scratch on health insurance medical costs for 1,337 people.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Silkscreen&display=swap">
+<style>
+.say .av:has(img){background:#fff}
+.say .av img{display:block}
+img.scene{display:block;width:100%;max-width:720px;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:var(--r)}
+img.keyvis{display:block;width:100%;height:auto;aspect-ratio:1100/320;object-fit:cover;border-radius:var(--r)}
+img.pic{display:block;width:100%;height:auto;aspect-ratio:480/440;object-fit:cover;border-radius:6px}
+.crew .cf{background:#fff}
+.crew .cf img{width:100%;height:100%;object-fit:contain}
+.crew .moods button img{width:36px;height:36px;border-radius:7px;display:block}
+/* 레이아웃: 보상 센터 연구 노트 — 상단 바 · 히어로(그림 자리) · 육각 번호 섹션 · 카드형 실습 */
+:root{
+  --bg:#f6f5fb; --surface:#ffffff; --sunken:#eeecf7; --ink:#1d1a2e; --muted:#5d5873; --line:#dcd8ea;
+  --accent:#5b47c9; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --core:#6a4fd8; --data:#c2417a; --seq:#13857f;
+  --c-no:#2f86c9; --c-claim:#d9730d; --c-3:#7b61d9; --c-4:#1f9e78;
+  --risk:#b4471b; --risk-bg:#fdeee6; --safe:#1f7a5c; --safe-bg:#e5f4ee; --warn:#9a620e; --warn-bg:#fbf1df;
+  --grid:#e6e3f0;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12111a; --surface:#1b1a26; --sunken:#0e0d15; --ink:#ece9f7; --muted:#a29dba; --line:#2e2b40;
+  --accent:#a998ff; --accent-ink:#14121f; --accent-soft:#2a2547;
+  --core:#a48cf0; --data:#f07aaa; --seq:#4cc3b9;
+  --c-no:#3f8fd2; --c-claim:#d8742a; --c-3:#8a74e0; --c-4:#26a17c;
+  --risk:#f08a5d; --risk-bg:#3a1f16; --safe:#5fcf9f; --safe-bg:#14302a; --warn:#e3aa52; --warn-bg:#33270f;
+  --grid:#2a2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --grid:#2a2738; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:8px}
+nav.top .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.top .brand b{font-family:var(--f-pixel);font-weight:400;color:var(--accent);margin-left:4px}
+nav.top .links{display:flex;gap:2px 12px;flex-wrap:wrap;font-size:.86rem;flex:1;min-width:0}
+nav.top .links a{color:var(--muted);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+nav.top select{width:auto;font:inherit;font-size:.82rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+header.hero{padding-block:28px 20px}
+.hero-grid{display:grid;gap:18px}
+.series{display:flex;flex-wrap:wrap;gap:6px}
+.series a{font-size:.78rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.series a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.kicker{font-family:var(--f-pixel);font-size:.82rem;color:var(--accent);letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:68ch}
+.byline{font-size:.84rem;color:var(--muted)}
+.guide{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.guide span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chat{display:grid;gap:10px;max-width:760px}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .av{flex:0 0 52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--accent-ink);background:var(--avc,var(--accent));position:relative;overflow:hidden}
+.say .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.say .av small{position:absolute;bottom:2px;left:0;right:0;font-size:.55rem;font-weight:500;text-align:center;opacity:.85}
+.say .sbub{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.say .sbub b{font-size:.8rem;color:var(--muted);display:block}
+.say .sbub ul{margin:4px 0 0;padding-left:1.2em}
+.npc{display:inline-block;margin-left:6px;font-family:var(--f-pixel);font-size:.62rem;font-weight:400;letter-spacing:.06em;color:#3a2a00;background:#f2c94c;border:1px solid #b8901a;border-radius:3px;padding:0 5px;vertical-align:1px}
+.bomi{--avc:#d9730d}.actuary{--avc:#5b47c9}.fly{--avc:#13857f}.robo{--avc:#2f86c9}
+section.part{padding-block:34px 10px;border-top:1px solid var(--line);margin-top:26px}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-bottom:16px}
+.hex{width:44px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--kc,var(--accent));color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:1.05rem;grid-row:span 2}
+.part-head h2{font-size:1.4rem}
+.part-head h2 span.en{font-family:var(--f-pixel);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:8px;letter-spacing:.03em}
+.part-head p{color:var(--muted);font-size:.94rem}
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.body>p,.body>ul,.body>ol{max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.card h3{font-size:1.02rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.btn{text-decoration:none;display:inline-block;font-size:.9rem;font-weight:600;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{font-size:.8rem;padding:3px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dial{display:grid;gap:4px;min-width:0;align-content:start}
+.dial label{font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.dial label output{font-family:var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-width:0}
+.canvas-box{position:relative;min-width:0}
+.canvas-box canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.cap{font-size:.86rem;color:var(--muted)}
+.cap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);z-index:5}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.stat>div{background:var(--sunken);border-radius:6px;padding:8px 12px;display:grid}
+.stat .l{font-size:.74rem;color:var(--muted)}
+.stat .v{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em 1fr 4.2em;gap:8px;align-items:center;font-size:.84rem}
+.bar .track{position:relative;height:16px;background:var(--sunken);border-radius:4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--c,var(--accent));transition:width .25s}
+.bar .base{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .v{font-family:var(--f-mono);text-align:right}
+@media (prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:440px;font-variant-numeric:tabular-nums}
+.cm .h{font-size:.76rem;color:var(--muted);font-weight:600;display:flex;align-items:end;padding:2px 4px}
+.cm .rh{align-items:center}
+.cm .c{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;background:var(--surface)}
+.cm .c b{font-size:1.15rem}
+.cm .c span{font-size:.74rem;color:var(--muted)}
+.cm .c.ok{background:var(--safe-bg);border-color:transparent}
+.cm .c.bad{background:var(--risk-bg);border:2px solid var(--risk)}
+.cm .c.bad span{color:var(--risk);font-weight:600}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.risk{background:var(--risk-bg);color:var(--risk)}.pill.safe{background:var(--safe-bg);color:var(--safe)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.pass{background:var(--safe-bg);color:var(--safe)}.pill.fail{background:var(--risk-bg);color:var(--risk)}
+.note{border-left:3px solid var(--warn);background:var(--warn-bg);padding:8px 14px;border-radius:0 6px 6px 0;font-size:.9rem}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px}
+.q .qt{font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.q .opts button.right{border-color:var(--safe);background:var(--safe-bg)}
+.q .opts button.wrong{border-color:var(--risk);background:var(--risk-bg)}
+.q .fb{font-size:.9rem}
+.codebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.codebox .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--sunken);padding:6px 6px 0}
+.codebox .tabs button{border:0;background:none;padding:6px 12px;border-radius:6px 6px 0 0;cursor:pointer;color:var(--muted);font-size:.84rem;font-family:var(--f-mono)}
+.codebox .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500}
+.codebox .tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);align-items:center}
+.codebox .tools span{font-size:.78rem;color:var(--muted);flex:1;min-width:12em}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font-size:.8rem;line-height:1.55;white-space:pre}
+details.run{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+details.run summary{cursor:pointer;padding:8px 14px;font-size:.88rem;font-weight:500}
+details.run pre{margin:0;padding:10px 16px 14px;overflow:auto;font-size:.78rem;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.gloss dd i{font-style:normal;color:var(--ink)}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.8rem;max-height:360px;overflow:auto;margin:0}
+.teach-link{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+section.outro{margin-top:40px;padding-block:30px;border-top:1px solid var(--line)}
+.outro .scene{width:100%;max-width:720px;aspect-ratio:720/400;border-radius:var(--r)}
+.placeholder{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,var(--sunken) 0 12px,var(--surface) 12px 24px);border:1px dashed var(--line);color:var(--muted);font-size:.82rem;padding:10px}
+.nav-eps{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-block:22px 40px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:grid;gap:8px}
+.robo-w{align-items:center}
+.robo-w .av{flex-basis:64px;height:64px;font-size:1.4rem}
+.robo-w[data-st="wrong"] .av{--avc:var(--risk)}
+.robo-w[data-st="success"] .av{--avc:var(--safe)}
+.robo-w[data-st="confused"] .av{--avc:var(--warn)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player input[type=range]{flex:1;min-width:140px}
+.stamp{justify-self:start;border:3px double currentColor;border-radius:4px;padding:6px 16px;font-weight:700;font-size:1.35rem;letter-spacing:.04em;transform:rotate(-2deg)}
+.stamp.risk{color:var(--risk)}.stamp.safe{color:var(--safe)}.stamp.reject{color:var(--warn)}
+@media (max-width:560px){body{font-size:15px}.part-head h2{font-size:1.2rem}.say .av{flex-basis:44px;height:44px}}
+.tagx{display:inline-block;font-size:.72rem;font-weight:600;background:var(--sunken);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--muted)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.crew{align-content:start}
+.crew .faces{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:var(--r)}
+.crew .cf{position:absolute;inset:0;display:none;border-radius:var(--r);flex-direction:column;gap:4px}
+.crew .cf.on{display:grid;align-content:center}
+.crew .moods{display:flex;flex-wrap:wrap;gap:6px}
+.crew .moods button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--sunken);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1.1;color:var(--avc)}
+.crew .moods button small{font-size:.58rem;color:var(--muted)}
+.crew .moods button[aria-pressed="true"]{border-color:var(--avc)}
+.cline{font-weight:500}
+.keyvis{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.stop{border-top:4px solid var(--kc)}
+.stop .pic{aspect-ratio:480/440;border-radius:6px}
+.stop .no{font-family:var(--f-pixel);color:var(--kc)}
+.bigq{font-size:1.15rem;font-weight:600;border-left:4px solid var(--accent);padding:6px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
+.task{border:1px solid var(--line);border-left:4px solid var(--data);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;display:grid;gap:8px}
+.task .tt{font-family:var(--f-pixel);font-size:.8rem;color:var(--data)}
+.task ul{margin:0;padding-left:1.2em}
+.answer{border:2px dashed var(--accent);border-radius:var(--r);padding:14px 18px;display:grid;gap:10px;background:var(--surface)}
+.answer .tt{font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--sunken)}
+.chips span.ban{border-color:var(--risk);color:var(--risk);background:var(--risk-bg)}
+
+:root{--c-under:var(--c-claim);--c-over:var(--c-no)}
+.say .sbub p b,.say .sbub li b,.say .sbub p strong{display:inline;font-size:inherit;color:inherit}
+.review{text-decoration:none;color:inherit;border-left:4px solid var(--seq)}
+.review:hover{border-color:var(--accent)}
+.scene.placeholder{width:100%;max-width:720px;aspect-ratio:9/5;border-radius:var(--r)}
+.keyvis.placeholder{width:100%;aspect-ratio:1100/320;border-radius:var(--r)}
+.pic.placeholder{width:100%;aspect-ratio:720/660;border-radius:6px}
+.otherpart{font-size:.78rem;text-decoration:none;border:1px dashed var(--seq);color:var(--seq);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.box{border:1px solid var(--seq);background:var(--surface);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.box .tt{font-family:var(--f-pixel);font-size:.78rem;color:var(--seq)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:.84rem;font-weight:500}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}
+.path span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--sunken)}
+.path span.leaf{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.big{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mono{overflow-wrap:anywhere}
+@media (max-width:640px){nav.top .links{order:3;flex-basis:100%}}
+td.r.under{color:var(--c-under);font-weight:600}td.r.over{color:var(--c-over)}
+
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="InsurTech #3 | Home">
+<meta name="dc.title" content="InsurTech #3 | Home">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="InsurTech #3 | Home">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">InsurTech #3</a><div class="links"><a href="#crew">Crew</a><a href="#data">Shared data</a><a href="#map">Research map: six episodes</a><a href="#how">How to use</a><a href="answers.html">Educator answers</a></div><a class="otherpart" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">Part 2 Practical edition →</a><select id="lang-sel" aria-label="Language" onchange="itSetLang(this.value,true)"><option value="ko" selected>한국어</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="uz">O'zbekcha</option><option value="ru">Русский</option></select></div></nav><header class="hero"><div class="wrap hero-grid"><img class="keyvis" src="assets/hero.webp" alt="Teaching assistant, AbaBot, the Doctor, and the Fruit Fly Researcher from the health-insurance data lab. On screen, a dot figure in three bands" width="1100" height="320">
+<p class="kicker">AI x BUSINESS #1 · INSURTECH 03 · REGRESSION</p><h1>AI (artificial intelligence) x Business #1 InsurTech_03_Regression model</h1>
+<p class="lead">We build a <b>regression model</b> that predicts <b>one-year medical costs (claim amounts)</b> from the age, sex, BMI, number of children, smoking status, and region of 1,337 health insurance subscribers, from start to finish. The six parts are: the averages trap → data cleaning that protects the tail → curves of five models → safety margin and cost → moving the best model into a rule table → an estimate app for the counseling desk. Every part can be followed just by pressing buttons, and the same code can be run as is in Colab. The "Will we pay the claim?" (classification) of the previous series (Insurtech_01 · 02) becomes "How much?" (regression) this time.</p>
+<p class="bigq">Can we know someone's 1-year medical costs (claim amount) in advance, just from their insurance profile?</p>
+<div class="chat"><div class="say bomi"><div class="av" data-face="smile" aria-hidden="true"><img src="assets/av_bomi_smile.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>TA</b><p>Hello, Doctor, I'm the lab assistant. This time it's not "who will claim?" but "how much will they claim?" Can we predict the amount too?</p></div></div><div class="say actuary"><div class="av" data-face="explain" aria-hidden="true"><img src="assets/av_actuary_explain.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>Doctor<span class="npc" title="NPC">NPC</span></b><p>(Raises a palm) …Yes, we can. But first we have to beat saying the average, $13,279, to everyone. Let's look at the baseline first.</p></div></div></div><div class="say robo robo-w" id="robo-i" data-st="idle" aria-live="polite"><div class="av" data-rs="idle" aria-hidden="true"><img src="assets/av_robo_idle.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="thinking" hidden aria-hidden="true"><img src="assets/av_robo_thinking.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="wrong" hidden aria-hidden="true"><img src="assets/av_robo_wrong.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="confused" hidden aria-hidden="true"><img src="assets/av_robo_confused.webp" alt="" width="160" height="160" loading="lazy"></div><div class="av" data-rs="success" hidden aria-hidden="true"><img src="assets/av_robo_success.webp" alt="" width="160" height="160" loading="lazy"></div><div class="sbub"><b>AbaBot</b><p data-rs="idle">Beep. AbaBot here. This time we predict amounts. If I underquote, my screen turns red.</p><p data-rs="thinking" hidden>Beep, estimating…</p><p data-rs="wrong" hidden>You underquoted the big claims!</p><p data-rs="confused" hidden>Just the average for everyone…</p><p data-rs="success" hidden>The error dropped sharply!</p></div></div><div class="btns"><a class="btn primary" href="1_charges_question.html">Start with Episode 1</a><a class="btn" href="#map">Research map</a><a class="btn" href="data/insurance.csv">Data CSV</a><a class="btn" href="https://adminmrobo.github.io/ai-biz-insurtech-04/">Part 2 (practice): InsurTech_04</a></div>
+<p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · CC BY-NC 4.0</p></div></header><main><section class="part" id="crew"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">♥</div><h2>The crew<span class="en">The crew</span></h2><p>Same crew as InsurTech_01 · 02. Press the figure buttons to change their looks.</p></div><div class="body"><div class="crewgrid"><div class="card crew bomi"><div class="faces"><div class="cf on" data-face="smile"><img src="assets/bomi_smile.webp" alt="Assistant · smile" width="320" height="440" loading="lazy"></div><div class="cf" data-face="curious"><img src="assets/bomi_curious.webp" alt="Assistant · curious" width="320" height="440" loading="lazy"></div><div class="cf" data-face="surprised"><img src="assets/bomi_surprised.webp" alt="Assistant · surprised" width="320" height="440" loading="lazy"></div><div class="cf" data-face="worried"><img src="assets/bomi_worried.webp" alt="Assistant · uneasy" width="320" height="440" loading="lazy"></div><div class="cf" data-face="proud"><img src="assets/bomi_proud.webp" alt="Assistant · proud" width="320" height="440" loading="lazy"></div></div><h3>Assistant · lab assistant to the Doctor</h3>
+<p><span class="tagx">역할</span> 학습자 대신 &quot;왜요?&quot;를 묻고, 박사님 말에 제일 먼저 반응한다</p><p><span class="tagx">Personality</span> An assistant who pictures the policyholder's face before the numbers. Can't resist curiosity, and when the Doctor says the same thing again, "again?" comes out right away.</p><p class="cline">"The average is $13,279, yet almost nobody pays that? …Doctor, is this the baseline again?"</p>
+<div class="moods" role="group" aria-label="Change the assistant's look"><button data-fb="smile" aria-pressed="true" title="Smile"><img src="assets/av_bomi_smile.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="curious" aria-pressed="false" title="Curious"><img src="assets/av_bomi_curious.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="surprised" aria-pressed="false" title="Surprised"><img src="assets/av_bomi_surprised.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="worried" aria-pressed="false" title="Uneasy"><img src="assets/av_bomi_worried.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="proud" aria-pressed="false" title="Proud"><img src="assets/av_bomi_proud.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew actuary"><div class="faces"><div class="cf on" data-face="front"><img src="assets/actuary_front.webp" alt="Doctor · front view" width="320" height="440" loading="lazy"></div><div class="cf" data-face="explain"><img src="assets/actuary_explain.webp" alt="Doctor · explaining" width="320" height="440" loading="lazy"></div><div class="cf" data-face="calc"><img src="assets/actuary_calc.webp" alt="Doctor · calculating" width="320" height="440" loading="lazy"></div><div class="cf" data-face="note"><img src="assets/actuary_note.webp" alt="Doctor · note-taking" width="320" height="440" loading="lazy"></div></div><h3>Doctor<span class="npc" title="NPC">NPC</span> · Doctor of the health-insurance data lab</h3>
+<p><span class="tagx">Role</span> Explains with analogies and real numbers, and ends each episode with three key lines</p><p><span class="tagx">Personality</span> An NPC who always stands in the lab. Each time you talk to them, they calmly repeat the same principle. Raising one palm starts the explanation.</p><p class="cline">"(You talk to them) …Let's look at the baseline first. (You talk again) …Let's look at the baseline first."</p>
+<div class="moods" role="group" aria-label="Change the Doctor's look"><button data-fb="front" aria-pressed="true" title="Front view"><img src="assets/av_actuary_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="explain" aria-pressed="false" title="Explaining"><img src="assets/av_actuary_explain.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="calc" aria-pressed="false" title="Computation"><img src="assets/av_actuary_calc.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="note" aria-pressed="false" title="Notes"><img src="assets/av_actuary_note.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew fly"><div class="faces"><div class="cf on" data-face="front"><img src="assets/fly_front.webp" alt="Fruit Fly Researcher · front view" width="320" height="440" loading="lazy"></div><div class="cf" data-face="side"><img src="assets/fly_side.webp" alt="Fruit Fly Researcher · side view" width="320" height="440" loading="lazy"></div><div class="cf" data-face="idea"><img src="assets/fly_idea.webp" alt="Fruit Fly Researcher · bright idea" width="320" height="440" loading="lazy"></div><div class="cf" data-face="cry"><img src="assets/fly_cry.webp" alt="Fruit Fly Researcher · tearful" width="320" height="440" loading="lazy"></div></div><h3>Fruit Fly Researcher · next-question duty</h3>
+<p><span class="tagx">Role</span> Ends each episode by posing the next episode's question</p><p><span class="tagx">Personality</span> Originally a lab subject, promoted to researcher. Short and offbeat, but the questions always hit the mark.</p><p class="cline">"But can that amount be written on one sheet of paper?"</p>
+<div class="moods" role="group" aria-label="Change the Fruit Fly Researcher's look"><button data-fb="front" aria-pressed="true" title="Front view"><img src="assets/av_fly_front.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="side" aria-pressed="false" title="Side view"><img src="assets/av_fly_side.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="idea" aria-pressed="false" title="Bright idea"><img src="assets/av_fly_idea.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="cry" aria-pressed="false" title="Tearful"><img src="assets/av_fly_cry.webp" alt="" width="36" height="36" loading="lazy"></button></div></div><div class="card crew robo"><div class="faces"><div class="cf on" data-face="idle"><img src="assets/robo_idle.webp" alt="AbaBot · idle" width="320" height="440" loading="lazy"></div><div class="cf" data-face="thinking"><img src="assets/robo_thinking.webp" alt="AbaBot · calculating" width="320" height="440" loading="lazy"></div><div class="cf" data-face="wrong"><img src="assets/robo_wrong.webp" alt="AbaBot · underestimating" width="320" height="440" loading="lazy"></div><div class="cf" data-face="confused"><img src="assets/robo_confused.webp" alt="AbaBot · average only" width="320" height="440" loading="lazy"></div><div class="cf" data-face="success"><img src="assets/robo_success.webp" alt="AbaBot · error reduced" width="320" height="440" loading="lazy"></div></div><h3>AbaBot · AbaBot · quote robot (status character)</h3>
+<p><span class="tagx">Role</span> Shows the current model state on its face display</p><p><span class="tagx">Personality</span> Beep. The abacus beads click, but it takes no money. The lamp lights up whenever "cost" comes up, and the display turns red when big claims are underquoted.</p><p class="cline">"Beep, estimating… underestimation alert!"</p>
+<div class="moods" role="group" aria-label="Change AbaBot's look"><button data-fb="idle" aria-pressed="true" title="Idle"><img src="assets/av_robo_idle.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="thinking" aria-pressed="false" title="Calculating"><img src="assets/av_robo_thinking.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="wrong" aria-pressed="false" title="Underestimate"><img src="assets/av_robo_wrong.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="confused" aria-pressed="false" title="Average only"><img src="assets/av_robo_confused.webp" alt="" width="36" height="36" loading="lazy"></button><button data-fb="success" aria-pressed="false" title="Error reduced"><img src="assets/av_robo_success.webp" alt="" width="36" height="36" loading="lazy"></button></div></div></div></div></div></section><section class="part" id="data"><div class="wrap"><div class="part-head" style="--kc:var(--data)"><div class="hex">◆</div><h2>Shared data<span class="en">The shared data</span></h2><p>Health insurance subscribers, 1,337 people; the target is one-year medical costs.</p></div><div class="body"><p>Every episode uses the same data and the same train/test split. This is <b>public real-world learning data</b>; no synthetic data is created and no rows are added by augmentation. Only one fully identical row is removed (Episode 2), and the amounts to predict are not trimmed or altered.</p><div class="tblwrap"><table><thead><tr><th>Group</th><th>smoker</th><th class="r">Policyholders</th><th class="r">Average cost</th><th class="r">Median</th><th class="r">Average age</th><th class="r">Average BMI</th><th>Role in the series</th></tr></thead><tbody><tr><td>Non-smoker</td><td>no</td><td class="r">1,063</td><td class="r">$8,441</td><td class="r">$7,346</td><td class="r">39.4</td><td class="r">30.7</td><td>79.5% — the lower band, rising gently with age</td></tr><tr><td>Smoker</td><td>yes</td><td class="r">274</td><td class="r">$32,050</td><td class="r">$34,456</td><td class="r">38.5</td><td class="r">30.7</td><td>20.5% — the two upper bands, 49.5% of total costs</td></tr></tbody></table></div><div class="cols"><div class="card"><h3>Shared coordinate plane</h3><p>x = age, y = 1-year medical cost. The figures in Episodes 1 and 3 are drawn on this plane. On this plane the points appear as <b>three bands</b>.</p></div><div class="card"><h3>Hidden key</h3><p><b>Smoking status.</b> 20.5% of policyholders, yet average cost is 3.8 times that of non-smokers, and they account for 49.5% of total costs. This information is not on the plane; it becomes the first question of the Episode 5 quote guideline.</p></div><div class="card"><h3>Baseline</h3><p>모두에게 학습 데이터 평균 <b>$13,250</b> 만 답하기. 시험 데이터에서 MAE <b>$9,151</b>, R² <b>0</b> 근처, 고액 고객 MAE <b>$28,371</b>. 모든 점수는 이 숫자와 함께 읽습니다.</p></div></div><p class="cap">Data: public learning Medical Cost data (<a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">original CSV</a>, repository copy md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>) · training 1,069 / test 268 (stratified 80:20 by 10 deciles of charges, random_state=42, <a href="data/split.csv">data/split.csv</a>) · processing rules in Episode 2, code in <a href="code/common.py">code/common.py</a></p></div></div></section><section class="part" id="map"><div class="wrap"><div class="part-head" style="--kc:var(--core)"><div class="hex">★</div><h2>Research map: six episodes<span class="en">Research map</span></h2><p>The question that stalls in one episode is the starting point of the next.</p></div><div class="body"><div class="guide"><span style="--c:var(--core)">Principles</span><span style="--c:var(--data)">Performance · data</span><span style="--c:var(--seq)">Hands-on experiments</span></div><div class="stops"><a class="card stop" href="1_charges_question.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c1.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 1 · explainer · principles</span><h3>Average for everyone: the mean trap</h3><p class="cap">모두에게 평균 $13,250 만 말해도 예측 합계는 −1.1% 로 맞는다. 그래도 한 사람당 $9,151 씩 틀리는 이유와, 대신 봐야 할 숫자.</p><p><span class="tagx">What you'll try</span> Change the rule buttons and watch how MAE and high-cost error move</p></a><a class="card stop" href="2_data_cleaning.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c2.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 2 · method · performance · data</span><h3>Keep, don't cut: duplicates · outliers · log</h3><p class="cap">One identical row, 139 IQR outliers, a long right tail. Choose by numbers what to remove and what to keep.</p><p><span class="tagx">What you'll try</span> Change the outlier-handling method and compare high-cost error on test data</p></a><a class="card stop" href="3_five_models.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c3.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 3 · animation · principles</span><h3>Five models, five curves</h3><p class="cap">Train linear, ridge, decision tree, KNN, and gradient boosting on the same plane at once and compare their curve shapes.</p><p><span class="tagx">What you'll try</span> Raise complexity with the player and watch how the five curves change</p></a><a class="card stop" href="4_margin_lab.html" style="--kc:var(--seq);text-decoration:none;color:inherit"><img class="pic" src="assets/c4.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 4 · lab · hands-on experiments</span><h3>Margin and cost lab</h3><p class="cap">If under-quoting costs three times as much, how much buffer should go into the quote? Find the minimum-cost point with the dial.</p><p><span class="tagx">What you'll try</span> Change the dials one at a time and compare them in the experiment log table</p></a><a class="card stop" href="5_surrogate_tree.html" style="--kc:var(--core);text-decoration:none;color:inherit"><img class="pic" src="assets/c5.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 5 · explainer · principles</span><h3>A tree that imitates the best model</h3><p class="cap">Train a tree to match the final model's quotes. With how few rules can it reproduce the quotes, and how closely?</p><p><span class="tagx">What you'll try</span> Change the tree size and find the balance between fidelity and readability</p></a><a class="card stop" href="6_quote_app.html" style="--kc:var(--data);text-decoration:none;color:inherit"><img class="pic" src="assets/c6.webp" alt="" width="720" height="660" loading="lazy">
+<span class="no">EPISODE 6 · summary · performance · data</span><h3>The standard is the quote: a medical cost estimator app</h3><p class="cap">Compare four deployment options, and verify the app that quotes from the rule table against the 268 test policyholders.</p><p><span class="tagx">What you'll try</span> Enter policyholder details, read the basis of the quote, and check that it matches the notebook</p></a></div><h3>Questions linking one episode to the next</h3><ul><li><b>1 → 2</b> · But the same person appears twice, right? And the $63,770 one is called an outlier. Are we deleting it? I'm sensitive about tails since I'm two months old and the oldest in the lab.</li><li><b>2 → 3</b> · Now that we've kept the data, how many models are we bringing? I have six legs, so I can carry up to five.</li><li><b>3 → 4</b> · But even the final model underquotes 19.4%, right? Can't we quote a bit generously? If I'm one piece of fruit short, it's a disaster.</li><li><b>4 → 5</b> · Can this quote be written on one sheet of paper without the formula? The counter has no Python, apparently. My hands are too small to press a calculator either.</li><li><b>5 → 6</b> · Is one sheet of paper the end? What if we make it an app? What if the internet goes down? I worry a lot, since I blow away in a breeze.</li></ul></div></div></section><section class="part" id="how"><div class="wrap"><div class="part-head" style="--kc:var(--seq)"><div class="hex">?</div><h2>How to use<span class="en">How to use</span></h2><p>A guide for first-time visitors.</p></div><div class="body"><ul><li><b>Just press buttons:</b> every figure and table moves with buttons and sliders. You can get through it without knowing any code.</li><li><b>How to read numbers:</b> every score is read alongside the baseline (average for everyone: MAE $9,151, R² 0). Amounts are in dollars, and the main metric is MAE, the average error per person.</li><li><b>Colors:</b> orange = underquoted (underestimation), blue = overquoted (overestimation). The smoker highlight is also in the orange family.</li><li><b>Running in Colab:</b> in each episode's "Connecting to practice" code box, download the .py or .ipynb and run it in Colab. The beginner version (e) has no functions, loops, if, or indentation; the full code (f) uses the shared common.py.</li><li><b>Numbers on the page:</b> all come from actually running the full code. Flat plots using only one feature are marked as teaching models right there.</li><li><b>If you teach this:</b> each episode's "Educator answers" link has answers, grading criteria, lecture lines for each section, and sample answers to the experiment tasks.</li><li><b>Next step:</b> after Part 1, <a href="https://adminmrobo.github.io/ai-biz-insurtech-04/">Part 2 (practice)</a> continues with tasks on the same data.</li><li><b>On a phone:</b> everything can be viewed, but PC screens are recommended for Episode 3 (training five models at once) and Episode 4 (the lab).</li></ul></div></div></section></main><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">All concepts, methods, biological mappings, claims, and open questions from this page in one place. Search, tap an item to see its neighbors, and use "Go to explanation" to return to the main text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index with sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:term/insurtech", "type": "Term", "label": {"ko": "인슈어테크", "en": "insurtech"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "건강보험 가입자 1,337명의 1년 의료비를 맞히는 공개 학습용 실제 데이터로 보험 예측을 다루는 시리즈의 주제이다.", "en": "This is the topic of a series on insurance prediction, using public learning data of actual one-year medical costs for 1,337 health insurance subscribers."}}, {"id": "lab:concept/baseline-mean-prediction", "type": "Concept", "label": {"ko": "기준선(모두에게 평균)", "en": "baseline-mean-prediction"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다."}}, {"id": "lab:metric/mae", "type": "Metric", "label": {"ko": "평균 절대 오차(MAE)", "en": "mean absolute error"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "한 사람당 평균 오차를 나타내는 이 시리즈의 주지표이며 기준선은 시험 데이터에서 $9,151이다.", "en": "The main metric for average error per person in this series; the test-data baseline is $9,151."}}, {"id": "lab:metric/r-squared", "type": "Metric", "label": {"ko": "결정계수(R²)", "en": "r-squared"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "기준선에서는 0 근처로 나타나는, 모델이 설명하는 정도를 보여 주는 점수이다.", "en": "A score showing how much the model explains, which comes out close to 0 for the baseline."}}, {"id": "lab:concept/train-test-split", "type": "Concept", "label": {"ko": "학습/시험 나누기", "en": "train-test-split"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모든 편이 같은 데이터와 같은 학습/시험 나누기를 사용해 결과를 비교할 수 있게 한다.", "en": "Every part uses the same data and the same train/test split so that the results can be compared."}}, {"id": "lab:concept/mean-trap", "type": "Limitation", "label": {"ko": "평균의 함정", "en": "mean trap"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "stats"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "모두에게 평균만 말해도 예측 합계는 맞지만 한 사람당 $9,151씩 틀리는 문제이다.", "en": "Telling everyone just the average gets the total right, but each person is off by $9,151."}}, {"id": "lab:term/outlier", "type": "Term", "label": {"ko": "이상치", "en": "outlier"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["stats", "ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "IQR 기준으로 139건이 나오는 값으로, 무엇을 빼고 무엇을 지킬지 숫자로 판단해야 한다.", "en": "A value that gives 139 cases by the IQR criterion, so you must decide with numbers what to remove and what to protect."}}, {"id": "lab:concept/model-comparison", "type": "Concept", "label": {"ko": "모델 다섯 곡선 비교", "en": "model-comparison"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "선형·릿지·의사결정나무·KNN·그래디언트 부스팅을 같은 평면에서 학습시켜 곡선 모양을 비교한다.", "en": "Train linear, ridge, decision tree, KNN, and gradient boosting on the same plane and compare the shapes of their curves."}}, {"id": "lab:concept/asymmetric-cost", "type": "Concept", "label": {"ko": "여유분과 비용", "en": "asymmetric-cost"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["biz", "ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "적게 잡으면 3배 비싸다면 견적에 여유분을 얼마나 얹어야 하는지 최소 비용점을 찾는 문제이다.", "en": "If underestimating costs 3 times more, this is the problem of finding the minimum-cost point for how much margin to add to the quote."}}, {"id": "lab:concept/smoker-hidden-key", "type": "Concept", "label": {"ko": "숨은 열쇠: 흡연 여부", "en": "smoker-hidden-key"}, "page": "index", "anchor": "#data", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "흡연자는 가입자의 20.5%인데 평균 의료비가 비흡연자의 3.8배이고 전체 의료비의 49.5%를 차지한다.", "en": "Smokers are 20.5% of members, yet their average medical cost is 3.8 times that of non-smokers and they account for 49.5% of all medical costs."}}, {"id": "lab:concept/underestimation-overestimation", "type": "Concept", "label": {"ko": "과소 추정과 과대 추정", "en": "under-over-estimation"}, "page": "index", "anchor": "#how", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml", "biz"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "주황은 적게 잡은 과소 추정, 파랑은 많이 잡은 과대 추정을 뜻하는 색 규칙이다.", "en": "A color rule: orange means underestimation (guessing too low), and blue means overestimation (guessing too high)."}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/confounding", "type": "Topic", "label": {"ko": "교란", "en": "Confounding"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/data-driven-management", "type": "Topic", "label": {"ko": "데이터 기반 경영", "en": "Data-driven management"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/data-splitting", "type": "Topic", "label": {"ko": "훈련·검증·시험 분리", "en": "Train/validation/test split"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}], "edges": [{"s": "lab:term/insurtech", "p": "lab:broader", "o": "lab:topic/data-driven-management", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#data", "confidence": "low"}, {"s": "lab:metric/mae", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#how", "confidence": "low"}, {"s": "lab:metric/r-squared", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/train-test-split", "p": "lab:broader", "o": "lab:topic/data-splitting", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/mean-trap", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#map", "confidence": "low"}, {"s": "lab:term/outlier", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/model-comparison", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/asymmetric-cost", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/smoker-hidden-key", "p": "lab:broader", "o": "lab:topic/confounding", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/underestimation-overestimation", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#how", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:hasLimitation", "o": "lab:concept/mean-trap", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:prerequisiteOf", "o": "lab:concept/model-comparison", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/baseline-mean-prediction", "p": "lab:measuredBy", "o": "lab:metric/mae", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/train-test-split", "p": "lab:prerequisiteOf", "o": "lab:metric/mae", "anchor": "#data", "confidence": "low"}, {"s": "lab:concept/mean-trap", "p": "lab:addressedBy", "o": "lab:concept/smoker-hidden-key", "anchor": "#map", "confidence": "low"}, {"s": "lab:concept/asymmetric-cost", "p": "lab:relatedTo", "o": "lab:concept/underestimation-overestimation", "anchor": "#map", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"인슈어테크 #3 | 처음 화면","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"인슈어테크 #3 | 처음 화면","schema:about":[{"@id":"lab:term/insurtech"},{"@id":"lab:concept/baseline-mean-prediction"},{"@id":"lab:metric/mae"},{"@id":"lab:metric/r-squared"},{"@id":"lab:concept/train-test-split"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:term/insurtech","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"인슈어테크","@language":"ko"},{"@value":"insurtech","@language":"en"}],"skos:definition":[{"@value":"건강보험 가입자 1,337명의 1년 의료비를 맞히는 공개 학습용 실제 데이터로 보험 예측을 다루는 시리즈의 주제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/data-driven-management"}],"skos:broader":[{"@id":"lab:topic/data-driven-management"}]},{"@id":"lab:concept/baseline-mean-prediction","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기준선(모두에게 평균)","@language":"ko"},{"@value":"baseline-mean-prediction","@language":"en"}],"skos:definition":[{"@value":"모든 가입자에게 학습 데이터 평균 $13,250만 답하는 방식으로, 모든 점수를 이 숫자와 함께 읽는 비교 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}],"lab:hasLimitation":[{"@id":"lab:concept/mean-trap"}],"lab:prerequisiteOf":[{"@id":"lab:concept/model-comparison"}],"lab:measuredBy":[{"@id":"lab:metric/mae"}]},{"@id":"lab:metric/mae","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"평균 절대 오차(MAE)","@language":"ko"},{"@value":"mean absolute error","@language":"en"}],"skos:definition":[{"@value":"한 사람당 평균 오차를 나타내는 이 시리즈의 주지표이며 기준선은 시험 데이터에서 $9,151이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:metric/r-squared","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"결정계수(R²)","@language":"ko"},{"@value":"r-squared","@language":"en"}],"skos:definition":[{"@value":"기준선에서는 0 근처로 나타나는, 모델이 설명하는 정도를 보여 주는 점수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:concept/train-test-split","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"학습/시험 나누기","@language":"ko"},{"@value":"train-test-split","@language":"en"}],"skos:definition":[{"@value":"모든 편이 같은 데이터와 같은 학습/시험 나누기를 사용해 결과를 비교할 수 있게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/data-splitting"}],"skos:broader":[{"@id":"lab:topic/data-splitting"}],"lab:prerequisiteOf":[{"@id":"lab:metric/mae"}]},{"@id":"lab:concept/mean-trap","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"평균의 함정","@language":"ko"},{"@value":"mean trap","@language":"en"}],"skos:definition":[{"@value":"모두에게 평균만 말해도 예측 합계는 맞지만 한 사람당 $9,151씩 틀리는 문제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}],"lab:addressedBy":[{"@id":"lab:concept/smoker-hidden-key"}]},{"@id":"lab:term/outlier","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"이상치","@language":"ko"},{"@value":"outlier","@language":"en"}],"skos:definition":[{"@value":"IQR 기준으로 139건이 나오는 값으로, 무엇을 빼고 무엇을 지킬지 숫자로 판단해야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/model-comparison","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"모델 다섯 곡선 비교","@language":"ko"},{"@value":"model-comparison","@language":"en"}],"skos:definition":[{"@value":"선형·릿지·의사결정나무·KNN·그래디언트 부스팅을 같은 평면에서 학습시켜 곡선 모양을 비교한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/asymmetric-cost","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"여유분과 비용","@language":"ko"},{"@value":"asymmetric-cost","@language":"en"}],"skos:definition":[{"@value":"적게 잡으면 3배 비싸다면 견적에 여유분을 얼마나 얹어야 하는지 최소 비용점을 찾는 문제이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:relatedTo":[{"@id":"lab:concept/underestimation-overestimation"}],"skos:related":[{"@id":"lab:concept/underestimation-overestimation"}]},{"@id":"lab:concept/smoker-hidden-key","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"숨은 열쇠: 흡연 여부","@language":"ko"},{"@value":"smoker-hidden-key","@language":"en"}],"skos:definition":[{"@value":"흡연자는 가입자의 20.5%인데 평균 의료비가 비흡연자의 3.8배이고 전체 의료비의 49.5%를 차지한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#data","lab:broader":[{"@id":"lab:topic/confounding"}],"skos:broader":[{"@id":"lab:topic/confounding"}]},{"@id":"lab:concept/underestimation-overestimation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"과소 추정과 과대 추정","@language":"ko"},{"@value":"under-over-estimation","@language":"en"}],"skos:definition":[{"@value":"주황은 적게 잡은 과소 추정, 파랑은 많이 잡은 과대 추정을 뜻하는 색 규칙이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"index","lab:anchor":"#how","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/confounding","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"교란","@language":"ko"},{"@value":"Confounding","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/data-driven-management","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"데이터 기반 경영","@language":"ko"},{"@value":"Data-driven management","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/data-splitting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"훈련·검증·시험 분리","@language":"ko"},{"@value":"Train/validation/test split","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "InsurTech #3 | Home", "number": "01", "series": "InsurTech #3 | Home", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:term/insurtech", "lab:concept/baseline-mean-prediction", "lab:metric/mae", "lab:metric/r-squared", "lab:concept/train-test-split"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/insurtech__case_regreesion_model_01/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Insurtech #3 | Start screen.", "title_ko": "인슈어테크 #3 | 처음 화면", "series_ko": "인슈어테크 #3 | 처음 화면", "suggestedCitation_ko": "안상선 (2026). 인슈어테크 #3 | 처음 화면.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><p><b>AI (artificial intelligence) x Business #1 InsurTech_03_Regression model</b> · Article · Ahn Sangsun (CEO, M-Robo Inc.)</p><p><b>What makes this an explanatory model:</b> this series uses the public learning dataset of health insurance medical costs (1,338 rows) as is. It does not create synthetic data or augment the data. Apart from one completely identical row, the target (charges) is neither trimmed nor altered.</p><p><b>Caution:</b> This series is educational. It is not advice on buying insurance, premiums, claim review, investments, or medical care. The data is the original public learning dataset and does not represent any real insurer's current premium or underwriting rules. Health information (smoking, BMI) is for explanation only and is not medical advice. In real premium setting, using traits such as sex, region, or age may be prohibited or restricted under regulation.</p><p><b>Data:</b> <a href="https://raw.githubusercontent.com/fintech-data/Revolution/main/data/insurance.csv">original CSV</a> · repository copy <a href="data/insurance.csv">data/insurance.csv</a> (md5 <span class="mono">d5364d06246fb4bfa4cc7d1ee89ebd0d</span>)</p><p><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a> — Attribution example: "AI (Artificial Intelligence) x Business #1 InsurTech_03_Regression Models, written by Ahn Sangsun (CEO, M-Robo Inc.), CC BY-NC 4.0"</p></div></footer>
+<p id="lang-note" class="note" hidden style="position:fixed;bottom:12px;left:12px;right:12px;z-index:30"></p>
+<script>const SITE="https://adminmrobo.github.io/ai-biz-insurtech-03/";
+// ---------- 공통: 테마 색 읽기 ----------
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+const REDRAW=[];function onTheme(f){REDRAW.push(f)}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>REDRAW.forEach(f=>f()))}catch(e){}
+new MutationObserver(()=>REDRAW.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// 캔버스 준비 (선명하게)
+function prep(cv,h){const r=cv.getBoundingClientRect();const w=Math.max(200,r.width||cv.parentNode.clientWidth||600);const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h}}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>REDRAW.forEach(f=>f()),150)});
+const fmtP=(x,d=1)=>(x*100).toFixed(d)+'%';
+const nf=n=>Number(n).toLocaleString('en-US');
+// ---------- 확인 문제 ----------
+document.querySelectorAll('.q').forEach(q=>{const ok=q.dataset.ok,fb=q.querySelector('.fb');q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ q.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+ if(b.dataset.i===ok){b.classList.add('right');fb.innerHTML='<b>Correct.</b> '+q.dataset.ex}else{b.classList.add('wrong');fb.innerHTML='<b>Think again.</b> '+(b.dataset.why||'')}}))});
+// ---------- 복사 · 내려받기 ----------
+function copyTxt(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1300)};try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='Select and copy manually'})}catch(e){btn.textContent='Select and copy manually'}}
+function saveFile(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}
+function toIpynb(src,formal){const lines=src.split('\n');const cells=[];let cur=[];
+ lines.forEach(l=>{if(/^# [①-⑳]/.test(l)&&cur.join('').trim()){cells.push(cur);cur=[]}cur.push(l)});if(cur.join('').trim())cells.push(cur);
+ const mk=a=>{while(a.length&&!a[a.length-1].trim())a.pop();return {cell_type:'code',metadata:{},execution_count:null,outputs:[],source:a.map((l,i)=>i<a.length-1?l+'\n':l)}};
+ const out=cells.map(mk).filter(c=>c.source.join('').trim());
+ if(formal)out.unshift(mk(['# Download the common code (Colab)','!wget -q -O common.py '+SITE+'code/common.py']));
+ return JSON.stringify({cells:out,metadata:{kernelspec:{name:'python3',display_name:'Python 3'},language_info:{name:'python'}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codebox').forEach(box=>{const tabs=[...box.querySelectorAll('.tabs button')];const pre=box.querySelector('pre code');const info=box.querySelector('.tools span');
+ let curId=null;function show(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));curId=b.dataset.src;const s=document.getElementById(curId);pre.textContent=s.textContent.replace(/^\n/,'');info.textContent=b.dataset.info||''}
+ tabs.forEach(t=>t.addEventListener('click',()=>show(t)));if(tabs[0])show(tabs[0]);
+ box.querySelector('[data-act=copy]').addEventListener('click',e=>copyTxt(pre.textContent,e.currentTarget));
+ box.querySelector('[data-act=py]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file,pre.textContent,'text/x-python')});
+ box.querySelector('[data-act=nb]').addEventListener('click',()=>{const s=document.getElementById(curId);saveFile(s.dataset.file.replace(/\.py$/,'.ipynb'),toIpynb(pre.textContent,s.dataset.formal==='1'),'application/json')})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copyTxt(document.getElementById(b.dataset.copy).textContent,e.currentTarget)));
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveFile(b.dataset.name,document.getElementById(b.dataset.save).textContent)));
+// ---------- 상태 캐릭터 ----------
+function robo(id,st){const w=document.getElementById(id);if(!w||w.dataset.st===st)return;w.dataset.st=st;w.querySelectorAll('[data-rs]').forEach(e=>e.hidden=e.dataset.rs!==st)}
+// ---------- 식구 카드: 모습 바꾸기 ----------
+document.querySelectorAll('.crew .moods button').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.crew');
+ card.querySelectorAll('.moods button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ card.querySelectorAll('.cf').forEach(f=>f.classList.toggle('on',f.dataset.face===b.dataset.fb))}));
+// ---------- 막대 (기준선 포함) ----------
+function setBar(el,v,base){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,v))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+base*100+'% - 1px)'}}el.querySelector('.v').textContent=fmtP(v)}
+
+// ---------- 회귀용 도우미 ----------
+const fmtD=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(x,d=3)=>Number(x).toFixed(d);
+function setBarV(el,frac,base,txt){el.querySelector('.fill').style.width=Math.max(0,Math.min(1,frac))*100+'%';const bl=el.querySelector('.base');if(bl){if(base==null)bl.hidden=true;else{bl.hidden=false;bl.style.left='calc('+Math.max(0,Math.min(1,base))*100+'% - 1px)'}}el.querySelector('.v').textContent=txt}
+// 간단한 좌표 그림: plot(cv,{h,x:[min,max],y:[min,max],xt:[...],yt:[...],xl,yl,xf,yf,draw:(c,X,Y)=>{}})
+function plot(cv,o){const {c,w,h}=prep(cv,o.h||320);const L=o.left||62,R=12,T=12,B=o.bottom||40;const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R);const Y=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-T-B);
+ c.clearRect(0,0,w,h);c.font='11px '+cssv('--f-mono');c.lineWidth=1;
+ (o.yt||[]).forEach(t=>{c.strokeStyle=cssv('--grid');c.beginPath();c.moveTo(L,Math.round(Y(t))+.5);c.lineTo(w-R,Math.round(Y(t))+.5);c.stroke();c.fillStyle=cssv('--muted');c.textAlign='right';c.fillText((o.yf||String)(t),L-6,Y(t)+4)});
+ (o.xt||[]).forEach(t=>{c.fillStyle=cssv('--muted');c.textAlign='center';c.fillText((o.xf||String)(t),X(t),h-B+16)});
+ c.strokeStyle=cssv('--line');c.strokeRect(L+.5,T+.5,w-L-R-1,h-T-B-1);
+ c.fillStyle=cssv('--muted');c.textAlign='center';if(o.xl)c.fillText(o.xl,L+(w-L-R)/2,h-6);
+ if(o.yl){c.save();c.translate(12,T+(h-T-B)/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore()}
+ c.save();c.beginPath();c.rect(L,T,w-L-R,h-T-B);c.clip();if(o.draw)o.draw(c,X,Y,w,h);c.restore();return {c,X,Y,w,h,L,R,T,B}}
+function dot(c,x,y,r,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1}
+function line(c,pts,col,lw,dash){c.strokeStyle=col;c.lineWidth=lw||2;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);c.lineWidth=1}
+const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(0)+'k':'$'+v;
+
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
