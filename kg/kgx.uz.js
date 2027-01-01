@@ -131,20 +131,10 @@ function makeZip(files){
   parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
   return new Blob(parts,{type:'application/zip'});
 }
-/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
-var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
-var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+/* 내려받기: 브라우저의 일반 내려받기 */
 function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
   document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
-function download(blob,name){
-  return DLP.then(function(d){
-    if(!d){anchorSave(blob,name); return;}
-    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
-    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
-      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
-      else console.warn('Saqlash muvaffaqiyatsiz',e&&e.code);});
-  });
-}
+function download(blob,name){anchorSave(blob,name); return Promise.resolve();}
 function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
 
 /* ── 범위 ───────────────────────────────────────────── */
@@ -385,7 +375,7 @@ function mountExport(root){
     '<h3>Ushbu sahifadan iqtibos keltirish</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#13733a);border-color:var(--gfp,#13733a);color:var(--bg,#ffffff)">Oddiy matn</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">Nusxalash</button></div><pre class="cite pc"></pre>'+
     '<h3>Adabiyotlar — tasdiq belgisi va qo‘llab-quvvatlaydigan tushunchalar</h3><div class="refs list"></div>'+
     '<h3>Qamrov va formatni tanlash</h3><div class="tools sc" role="group" aria-label="Qamrov"></div><div class="tools"><button class="bt primary zip" type="button">To‘plam ZIP ni yuklab olish</button><span class="note zc"></span></div>'+
-    '<div class="files"></div><p class="note">claude.ai sahifasida alohida fayllarni yuklab olsangiz, .bib, .ris, .ttl, .jsonld nomlarining oxiriga .txt qo‘shiladi (oxiridagi .txt ni o‘chirsangiz, asl format qaytadi). ZIP ichidagi fayllar asl nomida qoladi.</p>'+
+    '<div class="files"></div>'+
     (META.seeAlso?'<p class="note">Bir nechta sahifa to‘plamlarini birlashtirib, soha xaritasi bilan solishtirish uchun → <a style="color:var(--gfp,#13733a)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>Soha xaritasini birlashtirish (KG_00)</a></p>':'')+
     '<h3>Inson tekshirishi kerak bo‘lgan elementlar</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<p class="note">To‘plam versiyasi 1.0 · yaratilgan sana '+esc(META.date)+' · reyestr '+esc(META.registry||'KG_00_registry (prototip)')+' · lab: prefiksi '+NS+' (vaqtinchalik) · Asosiy mavzular (lab:topic/*) muallif qoralamasi</p>';

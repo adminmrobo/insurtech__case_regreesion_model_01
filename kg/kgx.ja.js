@@ -131,20 +131,10 @@ function makeZip(files){
   parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
   return new Blob(parts,{type:'application/zip'});
 }
-/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
-var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
-var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+/* 내려받기: 브라우저의 일반 내려받기 */
 function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
   document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
-function download(blob,name){
-  return DLP.then(function(d){
-    if(!d){anchorSave(blob,name); return;}
-    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
-    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
-      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
-      else console.warn('保存に失敗しました',e&&e.code);});
-  });
-}
+function download(blob,name){anchorSave(blob,name); return Promise.resolve();}
 function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
 
 /* ── 범위 ───────────────────────────────────────────── */
@@ -385,7 +375,7 @@ function mountExport(root){
     '<h3>このページを引用する</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#13733a);border-color:var(--gfp,#13733a);color:var(--bg,#ffffff)">通常の文</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">コピー</button></div><pre class="cite pc"></pre>'+
     '<h3>参考文献 — 確認バッジと裏付ける概念</h3><div class="refs list"></div>'+
     '<h3>範囲と形式を選ぶ</h3><div class="tools sc" role="group" aria-label="範囲"></div><div class="tools"><button class="bt primary zip" type="button">パッケージZIPをダウンロード</button><span class="note zc"></span></div>'+
-    '<div class="files"></div><p class="note">claude.aiの画面で個別ファイルをダウンロードすると、.bib・.ris・.ttl・.jsonld の名前の末尾に .txt が付きます(末尾の .txt を消せば元の形式です)。ZIP内のファイルは元の名前のままです。</p>'+
+    '<div class="files"></div>'+
     (META.seeAlso?'<p class="note">複数ページのパッケージをまとめて領域マップと突き合わせるには → <a style="color:var(--gfp,#13733a)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>領域マップを統合する (KG_00)</a></p>':'')+
     '<h3>人が確認する項目</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<p class="note">パッケージバージョン 1.0 · 作成日 '+esc(META.date)+' · 登録簿 '+esc(META.registry||'KG_00_registry (試作品)')+' · lab: 接頭辞 '+NS+' (暫定) · 骨格トピック(lab:topic/*)は作成者の草稿です</p>';

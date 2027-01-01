@@ -131,20 +131,10 @@ function makeZip(files){
   parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
   return new Blob(parts,{type:'application/zip'});
 }
-/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
-var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
-var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+/* 내려받기: 브라우저의 일반 내려받기 */
 function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
   document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
-function download(blob,name){
-  return DLP.then(function(d){
-    if(!d){anchorSave(blob,name); return;}
-    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
-    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
-      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
-      else console.warn('保存失败',e&&e.code);});
-  });
-}
+function download(blob,name){anchorSave(blob,name); return Promise.resolve();}
 function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
 
 /* ── 범위 ───────────────────────────────────────────── */
@@ -385,7 +375,7 @@ function mountExport(root){
     '<h3>引用本页面</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#13733a);border-color:var(--gfp,#13733a);color:var(--bg,#ffffff)">普通文句</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">复制</button></div><pre class="cite pc"></pre>'+
     '<h3>参考文献 — 确认徽章与所支撑的概念</h3><div class="refs list"></div>'+
     '<h3>选择范围与格式</h3><div class="tools sc" role="group" aria-label="范围"></div><div class="tools"><button class="bt primary zip" type="button">下载资料包 ZIP</button><span class="note zc"></span></div>'+
-    '<div class="files"></div><p class="note">在 claude.ai 页面下载单个文件时,.bib·.ris·.ttl·.jsonld 文件名末尾会被加上 .txt(只需删去末尾的 .txt 即可恢复原格式)。ZIP 中的文件保持原名。</p>'+
+    '<div class="files"></div>'+
     (META.seeAlso?'<p class="note">若要合并多个页面的资料包并与领域地图对照 → <a style="color:var(--gfp,#13733a)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>合并领域地图 (KG_00)</a></p>':'')+
     '<h3>需人工确认的事项</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<p class="note">资料包版本 1.0 · 创建日期 '+esc(META.date)+' · 登记册 '+esc(META.registry||'KG_00_registry (原型)')+' · lab: 前缀 '+NS+' (临时) · 骨架主题(lab:topic/*)为作者草稿</p>';
